@@ -1220,7 +1220,7 @@ function tickCarrera(e) {
 }
 function terminar(t) {
   car.t = t; car.final = 0.001; piloto = crearPiloto(P, 0.6); Sonido.meta(); car.graba.push({ p: auto.p.clone(), f: auto.f.clone(), u: auto.u.clone() }); const def = P.def, n = miPiloto().nombre, R = recs(def.id), ant = R[n]?.t, nuevo = ant == null || t < ant; const refs = car.ref;
-  if (nuevo) { R[n] = { t, c: car.cps, f: codificar(car.graba) }; guardarDatos(); Red.subir(def.id, n); }
+  if (nuevo) { if (Copa.activa) Copa.marca = { t, ant }; R[n] = { t, c: car.cps, f: codificar(car.graba) }; guardarDatos(); Red.subir(def.id, n); }
   const cs = [C('#ff4a35'), C('#ffb52e'), C('#12b8a6'), C('#ffffff')]; for (let i = 0; i < Math.min(260, cal().part); i++) part.emitir(auto.p.clone().addScaledVector(auto.f, 14 + Math.random() * 30).add(V((Math.random() - 0.5) * 16, 6 + Math.random() * 7, (Math.random() - 0.5) * 16)), V((Math.random() - 0.5) * 9, 3 + Math.random() * 6, (Math.random() - 0.5) * 9), { tipo: 'papel', vida: 2.5 + Math.random() * 2, t0: 0.34, t1: 0.34, c: cs[i % 4], g: 5, r: 0.8 });
   setTimeout(() => { if (car.final && modo === 'carrera') Copa.activa ? Copa.cerrar(t) : resultados(t, ant, nuevo, refs); }, 1300);
 }
@@ -1621,17 +1621,18 @@ $('#bNoEntrar').addEventListener('click', () => Red.llamar(null));
 const COPA_N = 64, VUELTAS_CLASI = 3;
 // ritmo: rango del tiempo normal del bot, en veces el tiempo de referencia de la pista. ruido: cuánto varía de una vuelta a otra. error: probabilidad de equivocarse.
 const TIPOS = {
-  novato: { nombre: 'Novato', ritmo: [1.07, 1.2], ruido: 0.016, error: 0.12, abandono: 0.02 },
-  intermedio: { nombre: 'Intermedio', ritmo: [1.015, 1.07], ruido: 0.009, error: 0.07, abandono: 0.008 },
-  experto: { nombre: 'Experto', ritmo: [0.985, 1.02], ruido: 0.006, error: 0.05, abandono: 0.003 },
+  novato: { nombre: 'Novato', ritmo: [1.03, 1.11], ruido: 0.013, error: 0.1, abandono: 0.02 },
+  intermedio: { nombre: 'Intermedio', ritmo: [0.99, 1.03], ruido: 0.007, error: 0.05, abandono: 0.008 },
+  experto: { nombre: 'Experto', ritmo: [0.973, 0.995], ruido: 0.004, error: 0.03, abandono: 0.003 },
 };
 // mezcla: probabilidad de que cada bot salga novato, intermedio o experto. extra: ajuste parejo para todos.
 const DIFICULTADES = {
-  facil: { nombre: 'Fácil', mezcla: [0.62, 0.3, 0.08], extra: 0.03 },
-  medio: { nombre: 'Medio', mezcla: [0.34, 0.42, 0.24], extra: 0.01 },
-  dificil: { nombre: 'Difícil', mezcla: [0.12, 0.36, 0.52], extra: 0 },
+  facil: { nombre: 'Fácil', mezcla: [0.62, 0.3, 0.08], extra: 0.018 },
+  medio: { nombre: 'Medio', mezcla: [0.34, 0.42, 0.24], extra: 0.006 },
+  dificil: { nombre: 'Difícil', mezcla: [0.12, 0.36, 0.52], extra: 0.003 },
 };
 const APODOS = 'Tuerca Zorzal Chispa Pistón Rayito Cometín Bujía Turbina Canela Trueno Pelusa Bólido Mostaza Veloz Tornillo Ráfaga Cóndor Pimienta Embrague Lince Merengue Radar Chicharra Brújula Galope Mandarina Centella Volantín Pantruca Quiltro Ventisca Carburo Perdigón Tomatito Halcón Neblina Trompo Cascabel Patín Huracán Limonada Clutch Relincho Panqueque Satélite Cilindro Avellana Zigzag Torque Charquicán Guepardo Bengala Copihue Manubrio Meteoro Alfajor Diésel Cachirulo Puelche Sopaipilla Remolino Pantera Chirimoya Bocina Colibrí Terremoto Escape Garúa'.split(' ');
+const MEJORA = 0.006; // cuánto baja el tiempo de cada bot, de la primera ronda a la final: también le van agarrando la mano a la pista
 const azarN = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * Math.random()); }; // campana normal
 const caenEn = (n) => (n > 16 ? 4 : n > 8 ? 2 : 1);
 function pistaDeHoy() { const d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), L = PISTAS.filter((p) => !p.mia); return L[(n * 3 + 1) % L.length].id; }
@@ -1645,8 +1646,8 @@ const Copa = {
     return Array.from({ length: COPA_N - 1 }, (_, i) => { const u = Math.random(), tipo = u < D.mezcla[0] ? 'novato' : u < D.mezcla[0] + D.mezcla[1] ? 'intermedio' : 'experto', T = TIPOS[tipo]; return { n: nom[i], tipo, base: lerp(T.ritmo[0], T.ritmo[1], Math.random()) + D.extra, ruido: T.ruido * (0.7 + Math.random() * 0.6), mejor: Infinity }; });
   },
   // Una vuelta de un bot: su tiempo en cada control. Infinity = no terminó.
-  vueltaBot(b) {
-    const T = TIPOS[b.tipo], total = P.def.ref * Math.max(0.965, b.base + b.ruido * azarN()), f = this.fr, w = f.map((x, i) => (x - (i ? f[i - 1] : 0)) * (1 + 0.012 * azarN())), s = w.reduce((a, x) => a + x, 0), m = Math.random() < T.error ? Math.floor(Math.random() * w.length) : -1, q = Math.random() < T.abandono ? Math.floor(Math.random() * w.length) : 99;
+  vueltaBot(b, ronda = this.ronda) {
+    const T = TIPOS[b.tipo], total = P.def.ref * Math.max(0.96, b.base - MEJORA * Math.min(1, ronda / 23) + b.ruido * azarN()), f = this.fr, w = f.map((x, i) => (x - (i ? f[i - 1] : 0)) * (1 + 0.012 * azarN())), s = w.reduce((a, x) => a + x, 0), m = Math.random() < T.error ? Math.floor(Math.random() * w.length) : -1, q = Math.random() < T.abandono ? Math.floor(Math.random() * w.length) : 99;
     let t = 0; return w.map((x, i) => { t += (x / s) * total + (i === m ? 400 + Math.random() * 2200 : 0); return i >= q ? Infinity : Math.round(t); });
   },
   async empezar(dif, id) {
@@ -1657,6 +1658,7 @@ const Copa = {
     this.fuera = false; this.puesto = 0; for (const b of this.vivos) if (!b.yo) b.c = this.vueltaBot(b); this.yo.c = null; const clasi = this.fase === 'clasi', n = this.vivos.length; this.caen = clasi || this.ronda === 0 ? 0 : caenEn(n);
     this.pasan = n - this.caen; const F = this.vivos.filter((b) => !b.yo).map((b) => b.c); this.ordenCp = this.fr.map((_, k) => F.map((c) => c[k]).sort((a, b) => a - b)); // tiempos de los bots en cada control, ya ordenados
     this.tope = this.caen ? this.ordenCp.at(-1)[this.pasan - 1] : Infinity; // cuando entra el último que se salva, ya no quedan cupos
+    const m = recs(P.def.id)[miPiloto().nombre]?.t; this.limite = Math.max(this.tope, m ?? this.tope + 20000); this.sinCupo = false; this.marca = null; // si aún puede romper su mejor tiempo, se le deja terminar la vuelta
     this.corriendo = false; correr(); this.corriendo = true; this.pintarPuesto();
   },
   titulo() { return this.fase === 'clasi' ? `Clasificación, vuelta ${this.vuelta} de ${VUELTAS_CLASI}` : this.ronda === 0 ? 'Ronda de calentamiento' : `Ronda ${this.ronda} de ${this.rondas()}`; },
@@ -1666,7 +1668,12 @@ const Copa = {
   alPunto() { if (car.cuenta > 0 || car.final) return; if (car.punto) restaurar(auto, car.punto, P); else ponerEn(auto, P, P.inicio, 0); copiar(antes, auto); camReset(); },
   // Al pasar un control: puesto en ese momento y diferencia con el último que se salva
   control(t, k) { const L = this.ordenCp[k]; let p = 0; while (p < L.length && L[p] < t) p++; this.puesto = p + 1; this.pintarPuesto(); const c = L[this.caen ? this.pasan - 1 : 0]; return Number.isFinite(c) ? c : null; },
-  tick() { if (this.corriendo && !this.fuera && car.t > this.tope && !car.final) { this.fuera = true; aviso('Ya no quedan cupos'); car.final = 0.001; piloto = crearPiloto(P, 0.6); setTimeout(() => { aviso(''); if (this.activa && this.fuera) this.cerrar(Infinity); }, 1500); } },
+  tick() {
+    if (!this.corriendo || this.fuera || car.final || car.t <= this.tope + 17) return; if (!this.sinCupo) { this.sinCupo = true; aviso('Ya no quedan cupos'); setTimeout(() => aviso(''), 1500); }
+    if (car.t > this.limite + 17) { // ya no alcanza ni para pasar ni para mejorar su propio tiempo
+      this.fuera = true; aviso('Ya no quedan cupos'); car.final = 0.001; piloto = crearPiloto(P, 0.6); setTimeout(() => { aviso(''); if (this.activa && this.fuera) this.cerrar(Infinity); }, 1500);
+    }
+  },
   pintarPuesto() {
     const e = $('#puesto'); e.hidden = !this.activa; if (!this.activa) return; const n = this.vivos.length, mal = this.caen && this.puesto > this.pasan;
     e.innerHTML = `<b>${this.puesto ? this.puesto + '.º' : '–'}</b> de ${n}<small>${esc(this.titulo())}${this.caen ? ` · ${this.caen === 1 ? 'cae el último' : `caen los últimos ${this.caen}`}` : ''}</small>`; e.classList.toggle('mal', !!mal);
@@ -1682,7 +1689,7 @@ const Copa = {
   // El resto de la copa se simula aparte, sin tocar b.t, que es lo que muestra la tabla
   terminarCopa(p) {
     this.fase = 'fin'; this.final = p; const S = ((datos.copas ||= {})[this.dif] ||= { mejor: 99, jugadas: 0, ganadas: 0 }); this.record = S.jugadas > 0 && p < S.mejor; S.mejor = Math.min(S.mejor, p); S.jugadas++; if (p === 1) S.ganadas++; guardarDatos();
-    let V1 = this.vivos.filter((b) => !this.caidos.includes(b)); while (V1.length > 1) { const T = new Map(V1.map((b) => [b, this.vueltaBot(b).at(-1)])); V1.sort((a, b) => T.get(a) - T.get(b)); V1 = V1.slice(0, V1.length - caenEn(V1.length)); } this.campeon = V1[0]; if (p === 1) Sonido.meta(); this.mostrarRonda();
+    let V1 = this.vivos.filter((b) => !this.caidos.includes(b)); let r = this.ronda; while (V1.length > 1) { r++; const T = new Map(V1.map((b) => [b, this.vueltaBot(b, r).at(-1)])); V1.sort((a, b) => T.get(a) - T.get(b)); V1 = V1.slice(0, V1.length - caenEn(V1.length)); } this.campeon = V1[0]; if (p === 1) Sonido.meta(); this.mostrarRonda();
   },
   seguir() {
     if (!this.activa) return; if (this.fase === 'fin') return this.menu();
@@ -1695,6 +1702,7 @@ const Copa = {
     $('#copaR h2').textContent = fin ? (this.final === 1 ? '¡Ganaste la copa!' : `Terminaste ${this.final}.º`) : clasi ? `Vas ${p}.º de ${n}` : this.ronda === 0 ? `${p}.º de ${n}` : this.vivos.length === 2 ? '¡A la final!' : `Pasas: ${p}.º de ${n}`;
     $('#copaR h2').className = fin && this.final > 1 ? 'mal' : 'bien';
     const lin = [`${DIFICULTADES[this.dif].nombre} · ${PISTAS[datos.pista].nombre}. ${this.titulo()}.`]; if (this.ult === Infinity) lin.push('No alcanzaste a llegar antes de que se acabaran los cupos.');
+    if (this.marca) lin.push(`¡Nuevo mejor tiempo tuyo! ${fmt(this.marca.t)}${this.marca.ant ? `, antes ${fmt(this.marca.ant)}` : ''}. Ya cuenta en la tabla de tiempos.`);
     if (fin) { lin.push(this.final === 1 ? 'Les ganaste a los 63 rivales.' : `Campeón: ${this.campeon.n} (${TIPOS[this.campeon.tipo].nombre.toLowerCase()}).`); if (this.record) lin.push('Es tu mejor resultado en esta dificultad.'); }
     else if (clasi) lin.push('Cuenta tu mejor vuelta. En la eliminación, el puesto de clasificación desempata.'); else if (this.ronda === 0) lin.push(`Nadie quedó fuera. Desde ahora caen los últimos ${nCaen} de cada ronda.`); else lin.push(`Quedan ${this.vivos.length}. En la próxima ${nCaen === 1 ? 'cae el último' : `caen los últimos ${nCaen}`}.`);
     $('#copaR .txt').textContent = lin.join(' ');
