@@ -87,7 +87,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
 @media(pointer:coarse) and (orientation:portrait){#crono{bottom:auto;top:74px}#cp{bottom:auto;top:124px}#delta{top:20vh}#vel{bottom:130px}}
 @media(max-width:760px) and (max-height:560px){#tDer{top:164px}}
 .cab{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.cab>:first-child{flex:1 1 auto}.btn.pc{flex:none;width:44px;height:44px;padding:10px;display:grid;place-items:center}.btn.pc:hover{transform:none;background:#ffffff33}.btn.pc svg,#taller .btn.pc svg{width:24px;height:24px;max-height:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:miter;stroke-linecap:butt}.pc .sale,.pc.si .entra{display:none}.pc.si .sale{display:inline}
-#cNivel{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}#cNivel input[type=range]{grid-column:1/-1;margin:0;height:44px}#cNivel small{font-size:14px;color:#c9ced4}#cNum{justify-self:end;font:800 34px/1 var(--tit);width:3.1em;min-height:48px;padding:4px 8px;text-align:center;background:#0b0d10;color:#fff;border:1px solid #ffffff55;user-select:text;-webkit-user-select:text}
+.cNivel{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}.cNivel input[type=range]{grid-column:1/-1;margin:0;height:36px}.cNivel small{font-size:14px;color:#c9ced4}.cNivel input[type=number]{justify-self:end;font:800 30px/1 var(--tit);width:3.1em;min-height:44px;height:44px;padding:4px 8px;text-align:center;background:#0b0d10;color:#fff;border:1px solid #ffffff55;user-select:text;-webkit-user-select:text}
 #copa p,#copaR p,#copaS p{margin:0}#cMsg:empty,#sMsg:empty,#cSalas:empty{display:none}#cMsg{color:#ffc46b}#sMsg{user-select:text;-webkit-user-select:text;word-break:break-all;color:#8fd6ac}#cSalas div{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#ffffff14;padding:8px 8px 8px 12px;margin-bottom:6px}#cSalas .btn{font-size:20px;padding:8px 16px;flex:none}#copaS ol{max-height:none;flex:none}#copaS em,#copaR em{font:600 17px/1 var(--tit)}#copaR li.amigo{background:#1f8a5b55}#cEspera{font-weight:600}#copa label{display:flex;gap:12px;align-items:center}#copa select{flex:1}#copaR .panel{width:min(560px,100%);overflow:hidden}#copaR h2.mal{color:#ff8a7a}#copaR ol{max-height:none;flex:1 1 auto;min-height:90px}#copaR li.cae{opacity:.55;background:#c8281c55}#copaR li.yo{outline:2px solid var(--sol);outline-offset:-2px;opacity:1}#copaR em{font:600 17px/1 var(--tit)}#copaR li span{min-width:4.4em;text-align:right}
 #sectores{position:absolute;left:2.4vw;top:4vh;font:600 23px/1.2 var(--tit);font-variant-numeric:tabular-nums;background:#14171cb0;padding:8px 14px}#sectores:empty{display:none}#sectores div{display:flex;gap:10px;align-items:baseline}#sectores i,.secs i{font-style:normal;opacity:.75;min-width:1.4em}#sectores b{font-weight:800;min-width:3em;text-align:right}#sectores u{min-width:3.2em;text-align:right}#sectores .bien,.secs .bien{color:#7fe0ab}#sectores .mal,.secs .mal{color:#ff9a8c}
 #delta small{display:block;font-size:22px;font-weight:600;line-height:1.1;text-align:center}
@@ -97,7 +97,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
 #puesto{position:absolute;right:3vw;top:4vh;text-align:right;font-weight:600;font-size:24px;line-height:1.1;background:#14171cb0;padding:8px 14px}#puesto b{font-size:46px;font-weight:800;line-height:.9}#puesto small{display:block;font-size:18px}#puesto.mal{background:#c8281ce0}
 @media(pointer:coarse){#puesto{right:auto;left:calc(2.4vw + 114px);top:12px;max-width:40vw;text-align:left;font-size:19px;padding:6px 10px}#puesto b{font-size:34px}#puesto small{font-size:15px}}
 @media(pointer:coarse) and (orientation:portrait){#puesto{left:12px;top:158px;max-width:48vw;padding:5px 8px}#sectores{left:auto;right:12px;top:158px}#delta{top:284px}#puesto b{font-size:30px}#puesto small{font-size:12.5px;letter-spacing:-.01em}}
-@media(max-height:560px){#cNivel input[type=range]{height:30px}#cNum{font-size:26px;min-height:44px;height:44px}#copa .fila,#copaS .fila{position:sticky;bottom:-14px;background:#0f1115;padding:8px 0;margin:-4px 0}#copaR h2,#copa h2,#copaS h2{font-size:36px}#copaR .panel,#copa .panel,#copaS .panel{padding:14px 18px;gap:9px}#copa p,#copaR p,#copaS p{font-size:14px}}
+@media(max-height:560px){.cNivel input[type=range]{height:30px}.cNivel input[type=number]{font-size:26px;min-height:44px;height:44px}#copa .fila,#copaS .fila{position:sticky;bottom:-14px;background:#0f1115;padding:8px 0;margin:-4px 0}#copaR h2,#copa h2,#copaS h2{font-size:36px}#copaR .panel,#copa .panel,#copaS .panel{padding:14px 18px;gap:9px}#copa p,#copaR p,#copaS p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.btn,#tarjetas button{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js"}}</script>
@@ -123,8 +123,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
   <div class="panel"><div id="tarjetas"></div><div><div id="tabla"></div><div class="fila chicos"><button class="btn" id="bEditar"></button><button class="btn" id="bMandar">Compartir pista</button><button class="btn" id="bBorrar">Borrar</button></div><p id="pMsg" role="status"></p></div><div class="pie"><label for="rival">Fantasma rival <select id="rival"></select></label><button class="btn" id="bImp">Pegar código</button><button class="btn sol" id="bJuntos" hidden>Correr juntos</button><button class="btn fuerte" id="bCorrer">Correr</button></div></div>
 </section>
 <section class="pantalla" id="fin" hidden><div class="panel"><h2></h2><div class="res"></div><p class="sig"></p><div class="secs" aria-label="Tiempos por sector"></div><ol></ol><p id="finJuntos" role="status"></p><p id="finRed" role="status"></p><div class="fila"><button class="btn fuerte" id="bOtra">Otra vez</button><button class="btn sol" id="bSig">Siguiente</button><button class="btn" id="bPistas">Pistas</button><button class="btn" id="bCopiar">Desafiar a un amigo</button><button class="btn" id="bGrupo3">Tabla del grupo</button><button class="btn" id="bEd2">Editar pista</button></div><p id="copiado" role="status"></p></div></section>
-<section class="pantalla centro" id="copa" hidden><div class="panel"><h2>Copa</h2><p>64 pilotos en la misma pista: tú contra 63 rivales. Primero hay 3 vueltas de clasificación. Después, en cada ronda quedan fuera los más lentos, hasta que gana uno.</p>
-  <div id="cSalas"></div><div id="cNivel"><label for="cDif">Dificultad</label><input type="number" id="cNum" min="0" max="100" step="1" inputmode="numeric" aria-label="Dificultad, de 0 a 100"><input type="range" id="cDif" min="0" max="100" step="1"><small>0, muy fácil</small><small>100, casi imposible</small></div><p id="cInfo" role="status"></p><label for="cPista">Pista <select id="cPista"></select></label><div class="fila"><button class="btn fuerte" id="cEmpezar">Empezar</button><button class="btn sol" id="cAmigos">Con amigos</button><button class="btn" id="cVolver">Volver</button></div><p id="cMsg" role="status"></p><p>No verás fantasmas en la pista, solo tu puesto en cada control. En las rondas no se puede partir de nuevo: Reiniciar (R) te devuelve al último control.</p></div></section>
+<section class="pantalla centro" id="copa" hidden><div class="panel"><h2>Copa</h2><p>Todos en la misma pista. Primero hay 3 vueltas de clasificación. Después, en cada ronda quedan fuera los más lentos, hasta que gana uno.</p>
+  <div id="cSalas"></div><div class="cNivel"><label for="cDif">Dificultad</label><input type="number" id="cNum" min="0" max="100" step="1" inputmode="numeric" aria-label="Dificultad, de 0 a 100"><input type="range" id="cDif" min="0" max="100" step="1"><small>0, muy fácil</small><small>100, casi imposible</small></div><div class="cNivel"><label for="cCant">Pilotos en total</label><input type="number" id="cTot" min="8" max="64" step="1" inputmode="numeric" aria-label="Pilotos en total, de 8 a 64"><input type="range" id="cCant" min="8" max="64" step="1"><small>8, copa corta</small><small>64, copa completa</small></div><p id="cInfo" role="status"></p><label for="cPista">Pista <select id="cPista"></select></label><div class="fila"><button class="btn fuerte" id="cEmpezar">Empezar</button><button class="btn sol" id="cAmigos">Con amigos</button><button class="btn" id="cVolver">Volver</button></div><p id="cMsg" role="status"></p><p>No verás fantasmas en la pista, solo tu puesto en cada control. En las rondas no se puede partir de nuevo: Reiniciar (R) te devuelve al último control.</p></div></section>
 <section class="pantalla centro" id="copaS" hidden><div class="panel"><h2>Copa con amigos</h2><p class="txt" role="status"></p><ol></ol><div class="fila"><button class="btn fuerte" id="sEmpezar">Empezar</button><button class="btn sol" id="sInvitar">Copiar link</button><button class="btn" id="sSalir">Salir</button></div><p id="sEspera"></p><p id="sMsg" role="status"></p></div></section>
 <section class="pantalla centro" id="copaR" hidden><div class="panel"><h2></h2><p class="txt" role="status"></p><div class="secs" aria-label="Tiempos por sector"></div><ol></ol><p id="cEspera" role="status" hidden></p><div class="fila"><button class="btn fuerte" id="cSeguir"></button><button class="btn sol" id="cPasar">Ir a la eliminación</button><button class="btn" id="cSalir">Salir de la copa</button></div></div></section>
 <section class="pantalla centro" id="pausa" hidden><div class="panel"><h2>Pausa</h2><button class="btn fuerte" id="bSeguir">Seguir</button><button class="btn sol" id="bRe">Reiniciar</button><button class="btn" id="bPA">Ajustes y controles</button><button class="btn" id="bEd1">Editar pista</button><button class="btn" id="bSalir">Salir a las pistas</button></div></section>
@@ -1779,12 +1779,13 @@ $('#bNoEntrar').addEventListener('click', () => Red.llamar(null));
 // Formato de la Cup of the Day de Trackmania: todos en la misma pista, clasificación, una ronda sin eliminados y después
 // caen los últimos de cada ronda (4 mientras queden más de 16, 2 mientras queden más de 8 y luego 1) hasta que gana uno.
 // Los bots son solo tiempos: no se dibujan ni se simulan mientras corres, así la copa no cuesta ni un cuadro por segundo.
-const COPA_N = 64, VUELTAS_CLASI = 3;
+const COPA_MIN = 8, COPA_MAX = 64, VUELTAS_CLASI = 3; // cuántos compiten en total, contando a las personas, lo elige quien juega
 // Cada bot tiene un nivel de 0 a 100. La persona elige la dificultad y los niveles se sortean a no más de 10 puntos de ella.
 const DESVIO = 10, rangoNivel = (d) => [Math.max(0, d - DESVIO), Math.min(100, d + DESVIO)];
 // Qué significa un nivel. ritmo: su tiempo normal, en veces el tiempo de referencia de la pista. ruido: cuánto varía de una vuelta a otra. error y abandono: probabilidad por vuelta.
 const nivelBot = (n) => { const k = n / 100; return { ritmo: lerp(1.2, 0.978, k), ruido: lerp(0.016, 0.004, k), error: lerp(0.14, 0.025, k), abandono: lerp(0.02, 0.002, k) }; };
 const dificultad = (d) => (Number.isFinite(d) ? clamp(Math.round(d), 0, 100) : 50); // las copas de antes guardaban «facil», «medio» o «dificil»
+const cantidad = (n) => (Number.isFinite(n) ? clamp(Math.round(n), COPA_MIN, COPA_MAX) : COPA_MAX);
 const APODOS = 'Tuerca Zorzal Chispa Pistón Rayito Cometín Bujía Turbina Canela Trueno Pelusa Bólido Mostaza Veloz Tornillo Ráfaga Cóndor Pimienta Embrague Lince Merengue Radar Chicharra Brújula Galope Mandarina Centella Volantín Pantruca Quiltro Ventisca Carburo Perdigón Tomatito Halcón Neblina Trompo Cascabel Patín Huracán Limonada Clutch Relincho Panqueque Satélite Cilindro Avellana Zigzag Torque Charquicán Guepardo Bengala Copihue Manubrio Meteoro Alfajor Diésel Cachirulo Puelche Sopaipilla Remolino Pantera Chirimoya Bocina Colibrí Terremoto Escape Garúa'.split(' ');
 const MEJORA = 0.006; // cuánto baja el tiempo de cada bot, de la primera ronda a la final: también le van agarrando la mano a la pista
 const azarN = (az) => { let s = -6; for (let i = 0; i < 12; i++) s += az(); return s; }; // campana normal, solo con sumas para que dé lo mismo en cualquier navegador (la copa con amigos lo necesita)
@@ -1794,23 +1795,24 @@ function pistaDeHoy() { const d = new Date(), n = Math.floor(Date.UTC(d.getFullY
 function parcialesRef() { const c = crearAuto(P), b = crearPiloto(P, 0.85), a = V(), L = []; for (let i = 0; i < 120 * 240 && L.length < P.puertas.length; i++) { a.copy(c.p); paso(c, b(c), P, piso()); if (cruza(P, P.puertas[L.length], a, c.p)) L.push(i + 1); } const f = L.at(-1); return L.length === P.puertas.length ? L.map((x) => x / f) : P.puertas.map((g, i) => (i + 1) / P.puertas.length); }
 
 const Copa = {
-  activa: false, multi: false, corriendo: false, dif: 50, fase: '', ronda: 0, vuelta: 0, bots: [], vivos: [], yo: null, orden: [], hist: [], puesto: 0, puestoClasi: 0, fuera: false,
-  crearBots(dif, cuantos = COPA_N - 1, az = Math.random, personas = [miPiloto().nombre]) {
+  activa: false, multi: false, corriendo: false, dif: 50, total: COPA_MAX, fase: '', ronda: 0, vuelta: 0, bots: [], vivos: [], yo: null, orden: [], hist: [], puesto: 0, puestoClasi: 0, fuera: false,
+  crearBots(dif, cuantos = this.total - 1, az = Math.random, personas = [miPiloto().nombre]) {
     const [lo, hi] = rangoNivel(dif), usados = personas.map(claveNombre), nom = APODOS.filter((n) => !usados.includes(claveNombre(n))); for (let i = nom.length - 1; i > 0; i--) { const j = Math.floor(az() * (i + 1)); [nom[i], nom[j]] = [nom[j], nom[i]]; }
     return Array.from({ length: cuantos }, (_, i) => { const nivel = lo + Math.floor(az() * (hi - lo + 1)), T = nivelBot(nivel); return { ...T, n: nom[i], nivel, ruido: T.ruido * (0.7 + az() * 0.6), mejor: Infinity }; });
   },
   // Una vuelta de un bot: su tiempo en cada control. Infinity = no terminó.
   vueltaBot(b, ronda = this.ronda, az = Math.random, ref = P.def.ref) {
-    const total = ref * Math.max(0.96, b.ritmo - MEJORA * Math.min(1, ronda / 23) + b.ruido * azarN(az)), f = this.fr, w = f.map((x, i) => (x - (i ? f[i - 1] : 0)) * (1 + 0.012 * azarN(az))), s = w.reduce((a, x) => a + x, 0), m = az() < b.error ? Math.floor(az() * w.length) : -1, pierde = m < 0 ? 0 : 400 + az() * 2200, q = az() < b.abandono ? Math.floor(az() * w.length) : 99;
+    const total = ref * Math.max(0.96, b.ritmo - MEJORA * Math.min(1, ronda / this.rondas()) + b.ruido * azarN(az)), f = this.fr, w = f.map((x, i) => (x - (i ? f[i - 1] : 0)) * (1 + 0.012 * azarN(az))), s = w.reduce((a, x) => a + x, 0), m = az() < b.error ? Math.floor(az() * w.length) : -1, pierde = m < 0 ? 0 : 400 + az() * 2200, q = az() < b.abandono ? Math.floor(az() * w.length) : 99;
     let t = 0; return w.map((x, i) => { t += (x / s) * total; return i >= q ? Infinity : Math.round((i === w.length - 1 ? total : t) + (m >= 0 && i >= m ? pierde : 0)); });
   },
   menor: (a, b) => (a === b ? 0 : a - b), // Infinity contra Infinity es empate
   ordenar(L, clasi) { return [...L].sort(clasi ? (a, b) => this.menor(a.mejor, b.mejor) || this.menor(a.t, b.t) : (a, b) => this.menor(a.t, b.t) || (a.semilla ?? 0) - (b.semilla ?? 0)); },
   // Simula lo que queda de la copa entre bots y dice quién la gana
   resto(L, r, az = Math.random, ref = P.def.ref) { let V1 = [...L]; while (V1.length > 1) { r++; const T = new Map(V1.map((b) => [b, this.vueltaBot(b, r, az, ref).at(-1)])); V1.sort((a, b) => this.menor(T.get(a), T.get(b))); V1 = V1.slice(0, V1.length - caenEn(V1.length)); } return V1[0]; },
-  anotar(p) { const S = ((datos.copas ||= {})[this.dif] ||= { mejor: 99, jugadas: 0, ganadas: 0 }); this.record = S.jugadas > 0 && p < S.mejor; S.mejor = Math.min(S.mejor, p); S.jugadas++; if (p === 1) S.ganadas++; guardarDatos(); },
-  async empezar(dif, id) {
-    const i = Math.max(0, PISTAS.findIndex((p) => p.id === id)); this.dif = dif; datos.copaDif = dif; guardarDatos(); await cargarPista(i); // la carga usa el modo del menú
+  claveCopa: (d, n) => (n === COPA_MAX ? String(d) : `${d}/${n}`), // los resultados se guardan por dificultad y cantidad: ganarles a 7 no es ganarles a 63
+  anotar(p) { const S = ((datos.copas ||= {})[this.claveCopa(this.dif, this.total)] ||= { mejor: 99, jugadas: 0, ganadas: 0 }); this.record = S.jugadas > 0 && p < S.mejor; S.mejor = Math.min(S.mejor, p); S.jugadas++; if (p === 1) S.ganadas++; guardarDatos(); },
+  async empezar(dif, id, total = COPA_MAX) {
+    const i = Math.max(0, PISTAS.findIndex((p) => p.id === id)); this.dif = dif; datos.copaDif = dif; this.total = datos.copaN = total; guardarDatos(); await cargarPista(i); // la carga usa el modo del menú
     this.fr = parcialesRef(); this.frDe = P; this.bots = this.crearBots(dif); this.yo = { yo: true, n: miPiloto().nombre, mejor: Infinity }; this.vivos = [...this.bots, this.yo]; Object.assign(this, { activa: true, fase: 'clasi', ronda: 0, vuelta: 1, hist: [], puesto: 0, puestoClasi: 0 }); this.largar();
   },
   largar() {
@@ -1821,7 +1823,7 @@ const Copa = {
     this.corriendo = false; correr(); this.corriendo = true; this.pintarPuesto();
   },
   titulo() { return this.fase === 'clasi' ? `Clasificación, vuelta ${this.vuelta} de ${VUELTAS_CLASI}` : this.ronda === 0 ? 'Ronda de calentamiento' : `Ronda ${this.ronda} de ${this.rondas()}`; },
-  rondas() { let n = COPA_N, r = 0; while (n > 1) { n -= caenEn(n); r++; } return r; },
+  rondas() { let n = this.total, r = 0; while (n > 1) { n -= caenEn(n); r++; } return r; },
   // En eliminación no se parte de nuevo: se vuelve al último control con el reloj andando, como en Trackmania
   sinReinicio() { return this.activa && this.corriendo && this.fase === 'copa'; },
   alPunto() { if (car.cuenta > 0 || car.final) return; if (car.punto) restaurar(auto, car.punto, P); else ponerEn(auto, P, P.inicio, 0); copiar(antes, auto); camReset(); },
@@ -1862,7 +1864,7 @@ const Copa = {
     $('#copaR h2').className = fin && this.final > 1 ? 'mal' : 'bien';
     const lin = [`Dificultad ${this.dif} · ${PISTAS[datos.pista].nombre}. ${this.titulo()}.`]; if (this.ult === Infinity) lin.push('No alcanzaste a llegar antes de que se acabaran los cupos.');
     if (this.marca) lin.push(`¡Nuevo mejor tiempo tuyo! ${fmt(this.marca.t)}${this.marca.ant ? `, antes ${fmt(this.marca.ant)}` : ''}. Ya cuenta en la tabla de tiempos.`);
-    if (fin) { lin.push(this.final === 1 ? 'Les ganaste a los 63 rivales.' : `Campeón: ${this.campeon.n} (nivel ${this.campeon.nivel}).`); if (this.record) lin.push('Es tu mejor resultado en esta dificultad.'); }
+    if (fin) { lin.push(this.final === 1 ? `Les ganaste a los ${this.total - 1} rivales.` : `Campeón: ${this.campeon.n} (nivel ${this.campeon.nivel}).`); if (this.record) lin.push('Es tu mejor resultado con esta dificultad y cantidad.'); }
     else if (clasi) lin.push('Cuenta tu mejor vuelta. En la eliminación, el puesto de clasificación desempata.'); else if (this.ronda === 0) lin.push(`Nadie quedó fuera. Desde ahora caen los últimos ${nCaen} de cada ronda.`); else lin.push(`Quedan ${this.vivos.length}. En la próxima ${nCaen === 1 ? 'cae el último' : `caen los últimos ${nCaen}`}.`);
     $('#copaR .txt').textContent = lin.join(' '); Sectores.resumen($('#copaR .secs'));
     $('#copaR ol').innerHTML = this.orden.map((b, i) => this.fila(b, i, clasi ? b.mejor : b.t, !clasi && i >= corte)).join('');
@@ -1875,32 +1877,35 @@ const Copa = {
   },
   salir() { Sala.salir(); this.activa = this.corriendo = this.multi = false; this.fase = ''; $('#puesto').hidden = true; },
   pintarDif() {
-    const d = datos.copaDif, [lo, hi] = rangoNivel(d), S = datos.copas || {}, s = S[d], g = Object.keys(S).filter((k) => /^\d+$/.test(k) && S[k].ganadas).map(Number); $('#cDif').value = d; if (document.activeElement !== $('#cNum')) $('#cNum').value = d;
-    $('#cInfo').textContent = `Rivales de nivel ${lo} a ${hi}, sorteados en cada copa.` + (s ? ` Con ${d}, tu mejor puesto es ${s.mejor}.º y ganaste ${s.ganadas} de ${s.jugadas}.` : '') + (g.length ? ` La más difícil que ganaste: ${Math.max(...g)}.` : '');
+    const d = datos.copaDif, N = datos.copaN, [lo, hi] = rangoNivel(d), S = datos.copas || {}, s = S[this.claveCopa(d, N)], g = Object.keys(S).filter((k) => /^\d/.test(k) && S[k].ganadas).map((k) => k.split('/').map(Number)).filter(([, n = COPA_MAX]) => n === N).map(([k]) => k); $('#cCant').value = N; if (document.activeElement !== $('#cTot')) $('#cTot').value = N; $('#cDif').value = d; if (document.activeElement !== $('#cNum')) $('#cNum').value = d;
+    $('#cInfo').textContent = `${N - 1} rivales de nivel ${lo} a ${hi}, sorteados en cada copa.` + (s ? ` Así, tu mejor puesto es ${s.mejor}.º y ganaste ${s.ganadas} de ${s.jugadas}.` : '') + (g.length ? ` La más difícil que ganaste con ${N} pilotos: ${Math.max(...g)}.` : '');
   },
   menu() {
-    this.salir(); ir('pistas'); datos.copaDif = dificultad(datos.copaDif); this.pintarDif(); $('#cMsg').textContent = '';
+    this.salir(); ir('pistas'); datos.copaDif = dificultad(datos.copaDif); datos.copaN = cantidad(datos.copaN); this.pintarDif(); $('#cMsg').textContent = '';
     const hoy = pistaDeHoy(), sel = $('#cPista').value || hoy; $('#cPista').innerHTML = PISTAS.map((p) => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${esc(p.nombre)}${p.id === hoy ? ' (pista de hoy)' : ''}</option>`).join(''); mostrar('#copa');
   },
 };
 clic('#bCopa', () => conNombre(() => Copa.menu())); clic('#bCopa2', () => Copa.menu()); clic('#cVolver', () => ir('pistas')); clic('#cSalir', () => ir('pistas')); clic('#cSeguir', () => Copa.seguir()); clic('#cPasar', () => (Copa.multi ? Sala.pasar() : Copa.aEliminacion()));
-clic('#cEmpezar', () => Copa.empezar(datos.copaDif, $('#cPista').value));
+clic('#cEmpezar', () => Copa.empezar(datos.copaDif, $('#cPista').value, datos.copaN));
 $('#cDif').addEventListener('input', (e) => { datos.copaDif = dificultad(+e.target.value); $('#cNum').value = datos.copaDif; Copa.pintarDif(); }); $('#cDif').addEventListener('change', guardarDatos);
 $('#cNum').addEventListener('input', (e) => { if (e.target.value === '') return; datos.copaDif = dificultad(+e.target.value); Copa.pintarDif(); }); $('#cNum').addEventListener('change', (e) => { e.target.value = datos.copaDif; guardarDatos(); });
+$('#cCant').addEventListener('input', (e) => { datos.copaN = cantidad(+e.target.value); $('#cTot').value = datos.copaN; Copa.pintarDif(); }); $('#cCant').addEventListener('change', guardarDatos);
+$('#cTot').addEventListener('input', (e) => { if (e.target.value === '') return; datos.copaN = cantidad(+e.target.value); Copa.pintarDif(); }); $('#cTot').addEventListener('change', (e) => { e.target.value = datos.copaN; guardarDatos(); });
 // ───────────────────────── Copa con amigos ─────────────────────────
-// Hasta 10 personas en la misma copa y bots hasta completar 64. Todo viaja en la ficha de presencia de cada equipo (campo cp).
+// Hasta 10 personas en la misma copa y bots hasta completar la cantidad elegida (8 a 64). Todo viaja en la ficha de presencia de cada equipo (campo cp).
 // Un equipo hace de anfitrión: publica el estado `h` (semilla, participantes, tanda y tiempos oficiales). Con esa semilla, cada equipo
-// calcula por su cuenta los mismos bots y los mismos eliminados, así que no hace falta mandar los tiempos de los 63 rivales.
+// calcula por su cuenta los mismos bots y los mismos eliminados, así que no hace falta mandar los tiempos de los rivales.
 // Si el anfitrión se va, sigue el próximo de la lista con el último estado que recibió.
 const Sala = {
   MAX: 10, PAUSA: 9000, id: null, u: null, h: null, anf: false, mios: [], parc: null, clave: '', firma: '', desde: 0, sinAnf: 0, entre: 0, reloj: 0, pendiente: null, vistas: new Set(), idos: new Map(), cargando: null,
   azarId: () => Math.random().toString(36).slice(2, 8), semilla: () => Math.floor(Math.random() * 2 ** 31),
   // ── Lo que llega de afuera se valida entero ──
   leer(h) {
-    const ent = (x, a, b) => Number.isInteger(x) && x >= a && x <= b; if (!h || typeof h !== 'object' || !ent(h.ep, 1, 1e6) || !ent(h.d, 0, 100) || !ent(h.s, 0, 2 ** 31) || !ent(h.k, 0, 40) || !ent(h.q, 1, VUELTAS_CLASI) || !ent(h.rf, 3000, 6e5) || typeof h.pi !== 'string' || !['sala', 'corre', 'pausa', 'fin'].includes(h.e)) return null;
-    if (!Array.isArray(h.L) || !h.L.length || h.L.length > this.MAX || !h.L.every((x) => Array.isArray(x) && typeof x[0] === 'string' && x[0].length < 12 && nombreOk(x[1]))) return null;
+    const ent = (x, a, b) => Number.isInteger(x) && x >= a && x <= b; if (!h || typeof h !== 'object' || !ent(h.ep, 1, 1e6) || !ent(h.d, 0, 100) || !ent(h.n, COPA_MIN, COPA_MAX) || !ent(h.s, 0, 2 ** 31) || !ent(h.k, 0, 40) || !ent(h.q, 1, VUELTAS_CLASI) || !ent(h.rf, 3000, 6e5) || typeof h.pi !== 'string' || !['sala', 'corre', 'pausa', 'fin'].includes(h.e)) return null;
+    if (!Array.isArray(h.L) || !h.L.length || h.L.length > this.cupo(h) || !h.L.every((x) => Array.isArray(x) && typeof x[0] === 'string' && x[0].length < 12 && nombreOk(x[1]))) return null;
     const T = h.T || []; return Array.isArray(T) && T.length <= 41 && T.every((x) => Array.isArray(x) && x.length <= this.MAX && x.every((t) => t === null || ent(t, 0, 6e5))) ? { ...h, T } : null;
   },
+  cupo: (h) => Math.min(Sala.MAX, h.n),
   copas() { return Red.gente.map((x) => ({ x, id: x.cp?.id, h: this.leer(x.cp?.h) })).filter((c) => typeof c.id === 'string' && c.h); },
   gente() { return Red.gente.filter((x) => x.cp?.id === this.id && typeof x.cp.u === 'string'); },
   de(u) { return this.gente().find((x) => x.cp.u === u); },
@@ -1911,7 +1916,7 @@ const Sala = {
   abrir(id, h) { Copa.salir(); ir('pistas'); Object.assign(this, { id, u: this.azarId(), h, anf: false, mios: [], parc: null, clave: '', firma: '', sinAnf: 0, entre: performance.now(), desde: performance.now() }); this.idos.clear(); clearInterval(this.reloj); this.reloj = setInterval(() => this.latido(), 250); Red.llamar(null); $('#sMsg').textContent = ''; mostrar('#copaS'); },
   async crear() {
     if (!Red.sala) { $('#cMsg').textContent = 'Para jugar con amigos necesitas conexión. Abre el juego desde el link.'; return; }
-    const def = PISTAS.find((p) => p.id === $('#cPista').value) || PISTAS[0]; this.abrir(this.azarId(), null); this.anf = true; this.h = { ep: 1, d: datos.copaDif, pi: def.id, m: pistaMini(def), rf: Math.round(def.ref), s: this.semilla(), e: 'sala', k: 0, q: VUELTAS_CLASI, L: [[this.u, miPiloto().nombre]], T: [] }; this.vistas.add(this.id); this.publicar(); this.latido(); this.preparar();
+    const def = PISTAS.find((p) => p.id === $('#cPista').value) || PISTAS[0]; this.abrir(this.azarId(), null); this.anf = true; this.h = { ep: 1, d: datos.copaDif, n: datos.copaN, pi: def.id, m: pistaMini(def), rf: Math.round(def.ref), s: this.semilla(), e: 'sala', k: 0, q: VUELTAS_CLASI, L: [[this.u, miPiloto().nombre]], T: [] }; this.vistas.add(this.id); this.publicar(); this.latido(); this.preparar();
   },
   entrar(id) {
     const c = this.copas().find((q) => q.id === id); this.pendiente = null; if (!c || c.h.e !== 'sala') { Copa.menu(); $('#cMsg').textContent = c ? 'Esa copa ya partió. Espera a que termine o arma otra.' : 'Esa copa ya se cerró. Arma otra o pide una invitación nueva.'; return; }
@@ -1922,7 +1927,7 @@ const Sala = {
   preparar() { const pi = this.h.pi; if (P?.def.id === pi && Copa.frDe === P) return Promise.resolve(); return (this.cargando ||= (async () => { try { await cargarPista(Math.max(0, PISTAS.findIndex((p) => p.id === pi))); Copa.fr = parcialesRef(); Copa.frDe = P; } finally { this.cargando = null; } })()); },
   // ── Reglas de la copa a partir del estado: mismo resultado en todos los equipos ──
   simular(h) {
-    const hum = h.L.map(([u, n], i) => ({ hum: true, i, u, n, yo: u === this.u, mejor: Infinity })), S = { hum, vivos: [...Copa.crearBots(h.d, COPA_N - hum.length, rng(h.s), h.L.map((x) => x[1])), ...hum], orden: [], caidos: [], corre: false, fin: false };
+    Copa.total = h.n; const hum = h.L.map(([u, n], i) => ({ hum: true, i, u, n, yo: u === this.u, mejor: Infinity })), S = { hum, vivos: [...Copa.crearBots(h.d, h.n - hum.length, rng(h.s), h.L.map((x) => x[1])), ...hum], orden: [], caidos: [], corre: false, fin: false };
     for (let j = 0; j <= h.k; j++) {
       const clasi = j < h.q, ronda = clasi ? 0 : j - h.q, az = rng(h.s + (j + 1) * 7919), T = h.T[j]; for (const b of S.vivos) if (!b.hum) b.c = Copa.vueltaBot(b, ronda, az, h.rf);
       Object.assign(S, { clasi, ronda, vuelta: j + 1, caen: clasi || !ronda ? 0 : caenEn(S.vivos.length) }); if (!T) { S.corre = true; break; }
@@ -1942,7 +1947,7 @@ const Sala = {
     else if (ahora - this.sinAnf > 3000) { // el anfitrión se fue
       const quien = this.h.L.find(([u]) => u === this.u || this.de(u)); if (quien?.[0] === this.u) { this.anf = true; this.h = { ...this.h, ep: this.h.ep + 1 }; this.desde = ahora; this.publicar(); } else if (ahora - this.sinAnf > 12000) return this.echar('La copa se cerró porque se fue quien la armó.');
     }
-    if (this.h.e === 'sala' && !this.anf && ahora - this.entre > 7000 && idx(this.u) === 99) return this.echar(this.h.L.length >= this.MAX ? 'Esa copa ya está llena.' : 'No se pudo entrar: ya hay alguien con tu mismo nombre en esa copa.');
+    if (this.h.e === 'sala' && !this.anf && ahora - this.entre > 7000 && idx(this.u) === 99) return this.echar(this.h.L.length >= this.cupo(this.h) ? 'Esa copa ya está llena.' : 'No se pudo entrar: ya hay alguien con tu mismo nombre en esa copa.');
     if (this.h.e !== 'sala' && idx(this.u) === 99) return this.echar('Esa copa partió antes de que alcanzaras a entrar.');
     if (this.anf) this.mandar(ahora); this.aplicar(); this.cuentaAtras(ahora);
   },
@@ -1950,7 +1955,7 @@ const Sala = {
   cambiar(x) { this.h = { ...this.h, ...x }; if (x.e) this.desde = performance.now(); this.publicar(); },
   mandar(ahora) {
     const h = this.h; if (h.e === 'sala') {
-      const G = this.gente(), L = h.L.filter(([u]) => u === this.u || G.some((x) => x.cp.u === u)); for (const x of G) if (L.length < this.MAX && L.every(([u, n]) => u !== x.cp.u && claveNombre(n) !== claveNombre(x.d.nombre))) L.push([x.cp.u, x.d.nombre]); if (JSON.stringify(L) !== JSON.stringify(h.L)) this.cambiar({ L }); return;
+      const G = this.gente(), L = h.L.filter(([u]) => u === this.u || G.some((x) => x.cp.u === u)); for (const x of G) if (L.length < this.cupo(h) && L.every(([u, n]) => u !== x.cp.u && claveNombre(n) !== claveNombre(x.d.nombre))) L.push([x.cp.u, x.d.nombre]); if (JSON.stringify(L) !== JSON.stringify(h.L)) this.cambiar({ L }); return;
     }
     if (h.e === 'corre') {
       const S = this.simular(h), T = h.L.map(() => null); let falta = false; const tarde = ahora - this.desde > Math.max(90000, h.rf * 2.5) + 10000; // alguien que no llega nunca no puede dejar a los demás esperando
@@ -1980,7 +1985,7 @@ const Sala = {
   nombres: (L) => (L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' y ' + L.at(-1)),
   pintarSala() {
     const h = this.h, n = h.L.length, f = JSON.stringify([h.L, this.anf]); if (f === this.firma) return; this.firma = f; const [lo, hi] = rangoNivel(h.d), pista = PISTAS.find((p) => p.id === h.pi)?.nombre || '';
-    $('#copaS .txt').textContent = `${pista}, dificultad ${h.d}. ${n === 1 ? 'Por ahora estás solo tú' : `Son ${n} amigos`} contra ${COPA_N - n} bots de nivel ${lo} a ${hi}.`;
+    $('#copaS .txt').textContent = `${pista}, dificultad ${h.d}. ${n === 1 ? 'Por ahora estás solo tú' : `Son ${n} amigos`} ${h.n > n ? `contra ${h.n - n} ${h.n - n === 1 ? 'bot' : 'bots'} de nivel ${lo} a ${hi}` : 'y no quedan cupos para bots'}.`;
     $('#copaS ol').innerHTML = h.L.map(([u, q], i) => `<li class="${u === this.u ? 'yo' : ''}"><i>${i + 1}</i><b>${esc(q)}</b>${i ? '' : '<em>Arma la copa</em>'}</li>`).join(''); $('#sEmpezar').hidden = !this.anf; $('#sEspera').textContent = this.anf ? 'Tus amigos en línea ven la invitación en su pantalla. A los demás mándales el link. Entran hasta que aprietes Empezar.' : `Esperando a que ${h.L[0][1]} empiece.`;
   },
   // Resultados de la tanda; mientras otros siguen corriendo, muestra lo que ya se sabe
@@ -2007,7 +2012,7 @@ const Sala = {
     const L = this.copas().filter((c) => c.h.e === 'sala'); if (this.pendiente && !this.id) { const c = L.find((q) => q.id === this.pendiente); if (c) { const id = this.pendiente; this.pendiente = null; this.vistas.add(id); conNombre(() => this.entrar(id)); } }
     if (Red.llamada?.copa && !L.some((c) => c.id === Red.llamada.copa)) Red.llamar(null);
     for (const c of L) if (!this.vistas.has(c.id)) { this.vistas.add(c.id); if (this.id || Copa.activa || !datos.nombre) continue; const i = traerPista(c.h.pi, c.h.m); if (i >= 0) Red.llamar({ copa: c.id, i, q: c.x.d.nombre, hora: performance.now() + 30000 }); }
-    const f = JSON.stringify(L.map((c) => [c.id, c.x.d.nombre, c.h.pi, c.h.d, c.h.L.length])); if (f !== this.fL) { this.fL = f; $('#cSalas').innerHTML = L.map((c) => `<div><span>Copa de ${esc(c.x.d.nombre)}: ${esc(PISTAS.find((p) => p.id === c.h.pi)?.nombre || 'pista nueva')}, dificultad ${c.h.d}, ${c.h.L.length === 1 ? '1 amigo' : c.h.L.length + ' amigos'}</span><button class="btn sol" data-id="${esc(c.id)}">Entrar</button></div>`).join(''); }
+    const f = JSON.stringify(L.map((c) => [c.id, c.x.d.nombre, c.h.pi, c.h.d, c.h.n, c.h.L.length])); if (f !== this.fL) { this.fL = f; $('#cSalas').innerHTML = L.map((c) => `<div><span>Copa de ${esc(c.x.d.nombre)}: ${esc(PISTAS.find((p) => p.id === c.h.pi)?.nombre || 'pista nueva')}, dificultad ${c.h.d}, ${c.h.n} pilotos, ${c.h.L.length === 1 ? '1 amigo' : c.h.L.length + ' amigos'}</span><button class="btn sol" data-id="${esc(c.id)}">Entrar</button></div>`).join(''); }
   },
   async invitar() { const l = location.origin + location.pathname.replace(/[^/]*$/, '') + '#copa=' + this.id, m = $('#sMsg'); try { await navigator.clipboard.writeText(l); m.textContent = 'Link copiado. Pégalo en el chat y entran directo a esta copa.'; } catch { m.textContent = 'Manda este link: ' + l; } },
   porLink() { const m = /^#copa=([a-z0-9]{1,12})$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname + location.search); this.pendiente = m[1]; setTimeout(() => { if (this.pendiente && !this.id && !Copa.activa) { this.pendiente = null; conNombre(() => { Copa.menu(); $('#cMsg').textContent = 'No se encontró la copa de ese link: puede que ya haya partido o que quien la armó se haya ido.'; }); } }, 12000); },
