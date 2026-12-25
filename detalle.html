@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/saira-extra-condensed@5.3.1/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/saira@5.3.1/500.css">
 <script>/* Épico y Realista viven en detalle.html: cada página se asegura de ser la que corresponde a la calidad guardada */
-(function () { try { var c = JSON.parse(localStorage.getItem('apurate-que-te-pillan') || '{}').cal, d = c === 'epico' || c === 'realista'; if (/\.github\.io$|^localhost$/.test(location.hostname) && d !== true) { window.__salto = 1; location.replace(d ? 'detalle.html' : './'); } } catch (e) {} })();</script>
+(function () { try { var c = JSON.parse(localStorage.getItem('apurate-que-te-pillan') || '{}').cal, d = c === 'epico' || c === 'realista'; if (/\.github\.io$|^localhost$/.test(location.hostname) && d !== true) { window.__salto = 1; location.replace((d ? 'detalle.html' : './') + location.hash); } } catch (e) {} })();</script>
 <style>
 :root{color-scheme:dark;--papel:#f4f4f2;--tinta:#f4f4f2;--fondo:#101216;--coral:#c8281c;--teal:#1f8a5b;--sol:#e8b64a;--boton:#ffffff17;--tit:"Saira Extra Condensed","Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -88,7 +88,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
 @media(max-width:760px) and (max-height:560px){#tDer{top:164px}}
 .cab{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.cab>:first-child{flex:1 1 auto}.btn.pc{flex:none;width:44px;height:44px;padding:10px;display:grid;place-items:center}.btn.pc:hover{transform:none;background:#ffffff33}.btn.pc svg,#taller .btn.pc svg{width:24px;height:24px;max-height:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:miter;stroke-linecap:butt}.pc .sale,.pc.si .entra{display:none}.pc.si .sale{display:inline}
 #cNivel{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}#cNivel input[type=range]{grid-column:1/-1;margin:0;height:44px}#cNivel small{font-size:14px;color:#c9ced4}#cNum{justify-self:end;font:800 34px/1 var(--tit);width:3.1em;min-height:48px;padding:4px 8px;text-align:center;background:#0b0d10;color:#fff;border:1px solid #ffffff55;user-select:text;-webkit-user-select:text}
-#copa p,#copaR p{margin:0}#copa label{display:flex;gap:12px;align-items:center}#copa select{flex:1}#copaR .panel{width:min(560px,100%);overflow:hidden}#copaR h2.mal{color:#ff8a7a}#copaR ol{max-height:none;flex:1 1 auto;min-height:90px}#copaR li.cae{opacity:.55;background:#c8281c55}#copaR li.yo{outline:2px solid var(--sol);outline-offset:-2px;opacity:1}#copaR em{font:600 17px/1 var(--tit)}#copaR li span{min-width:4.4em;text-align:right}
+#copa p,#copaR p,#copaS p{margin:0}#cMsg:empty,#sMsg:empty,#cSalas:empty{display:none}#cMsg{color:#ffc46b}#sMsg{user-select:text;-webkit-user-select:text;word-break:break-all;color:#8fd6ac}#cSalas div{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#ffffff14;padding:8px 8px 8px 12px;margin-bottom:6px}#cSalas .btn{font-size:20px;padding:8px 16px;flex:none}#copaS ol{max-height:none;flex:none}#copaS em,#copaR em{font:600 17px/1 var(--tit)}#copaR li.amigo{background:#1f8a5b55}#cEspera{font-weight:600}#copa label{display:flex;gap:12px;align-items:center}#copa select{flex:1}#copaR .panel{width:min(560px,100%);overflow:hidden}#copaR h2.mal{color:#ff8a7a}#copaR ol{max-height:none;flex:1 1 auto;min-height:90px}#copaR li.cae{opacity:.55;background:#c8281c55}#copaR li.yo{outline:2px solid var(--sol);outline-offset:-2px;opacity:1}#copaR em{font:600 17px/1 var(--tit)}#copaR li span{min-width:4.4em;text-align:right}
 #sectores{position:absolute;left:2.4vw;top:4vh;font:600 23px/1.2 var(--tit);font-variant-numeric:tabular-nums;background:#14171cb0;padding:8px 14px}#sectores:empty{display:none}#sectores div{display:flex;gap:10px;align-items:baseline}#sectores i,.secs i{font-style:normal;opacity:.75;min-width:1.4em}#sectores b{font-weight:800;min-width:3em;text-align:right}#sectores u{min-width:3.2em;text-align:right}#sectores .bien,.secs .bien{color:#7fe0ab}#sectores .mal,.secs .mal{color:#ff9a8c}
 #delta small{display:block;font-size:22px;font-weight:600;line-height:1.1;text-align:center}
 .secs{display:flex;flex-wrap:wrap;gap:3px 16px;font:600 18px/1.25 var(--tit);font-variant-numeric:tabular-nums;max-height:92px;overflow:auto;flex:none}.secs div{display:flex;gap:6px}
@@ -97,7 +97,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
 #puesto{position:absolute;right:3vw;top:4vh;text-align:right;font-weight:600;font-size:24px;line-height:1.1;background:#14171cb0;padding:8px 14px}#puesto b{font-size:46px;font-weight:800;line-height:.9}#puesto small{display:block;font-size:18px}#puesto.mal{background:#c8281ce0}
 @media(pointer:coarse){#puesto{right:auto;left:calc(2.4vw + 114px);top:12px;max-width:40vw;text-align:left;font-size:19px;padding:6px 10px}#puesto b{font-size:34px}#puesto small{font-size:15px}}
 @media(pointer:coarse) and (orientation:portrait){#puesto{left:12px;top:158px;max-width:48vw;padding:5px 8px}#sectores{left:auto;right:12px;top:158px}#delta{top:284px}#puesto b{font-size:30px}#puesto small{font-size:12.5px;letter-spacing:-.01em}}
-@media(max-height:560px){#cNivel input[type=range]{height:30px}#cNum{font-size:26px;min-height:44px;height:44px}#copa .fila{position:sticky;bottom:-14px;background:#0f1115;padding:8px 0;margin:-4px 0}#copaR h2,#copa h2{font-size:36px}#copaR .panel,#copa .panel{padding:14px 18px;gap:9px}#copa p,#copaR p{font-size:14px}}
+@media(max-height:560px){#cNivel input[type=range]{height:30px}#cNum{font-size:26px;min-height:44px;height:44px}#copa .fila,#copaS .fila{position:sticky;bottom:-14px;background:#0f1115;padding:8px 0;margin:-4px 0}#copaR h2,#copa h2,#copaS h2{font-size:36px}#copaR .panel,#copa .panel,#copaS .panel{padding:14px 18px;gap:9px}#copa p,#copaR p,#copaS p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.btn,#tarjetas button{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js"}}</script>
@@ -124,8 +124,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
 </section>
 <section class="pantalla" id="fin" hidden><div class="panel"><h2></h2><div class="res"></div><p class="sig"></p><div class="secs" aria-label="Tiempos por sector"></div><ol></ol><p id="finJuntos" role="status"></p><p id="finRed" role="status"></p><div class="fila"><button class="btn fuerte" id="bOtra">Otra vez</button><button class="btn sol" id="bSig">Siguiente</button><button class="btn" id="bPistas">Pistas</button><button class="btn" id="bCopiar">Desafiar a un amigo</button><button class="btn" id="bGrupo3">Tabla del grupo</button><button class="btn" id="bEd2">Editar pista</button></div><p id="copiado" role="status"></p></div></section>
 <section class="pantalla centro" id="copa" hidden><div class="panel"><h2>Copa</h2><p>64 pilotos en la misma pista: tú contra 63 rivales. Primero hay 3 vueltas de clasificación. Después, en cada ronda quedan fuera los más lentos, hasta que gana uno.</p>
-  <div id="cNivel"><label for="cDif">Dificultad</label><input type="number" id="cNum" min="0" max="100" step="1" inputmode="numeric" aria-label="Dificultad, de 0 a 100"><input type="range" id="cDif" min="0" max="100" step="1"><small>0, muy fácil</small><small>100, casi imposible</small></div><p id="cInfo" role="status"></p><label for="cPista">Pista <select id="cPista"></select></label><div class="fila"><button class="btn fuerte" id="cEmpezar">Empezar</button><button class="btn" id="cVolver">Volver</button></div><p>No verás fantasmas en la pista, solo tu puesto en cada control. En las rondas no se puede partir de nuevo: Reiniciar (R) te devuelve al último control.</p></div></section>
-<section class="pantalla centro" id="copaR" hidden><div class="panel"><h2></h2><p class="txt" role="status"></p><div class="secs" aria-label="Tiempos por sector"></div><ol></ol><div class="fila"><button class="btn fuerte" id="cSeguir"></button><button class="btn sol" id="cPasar">Ir a la eliminación</button><button class="btn" id="cSalir">Salir de la copa</button></div></div></section>
+  <div id="cSalas"></div><div id="cNivel"><label for="cDif">Dificultad</label><input type="number" id="cNum" min="0" max="100" step="1" inputmode="numeric" aria-label="Dificultad, de 0 a 100"><input type="range" id="cDif" min="0" max="100" step="1"><small>0, muy fácil</small><small>100, casi imposible</small></div><p id="cInfo" role="status"></p><label for="cPista">Pista <select id="cPista"></select></label><div class="fila"><button class="btn fuerte" id="cEmpezar">Empezar</button><button class="btn sol" id="cAmigos">Con amigos</button><button class="btn" id="cVolver">Volver</button></div><p id="cMsg" role="status"></p><p>No verás fantasmas en la pista, solo tu puesto en cada control. En las rondas no se puede partir de nuevo: Reiniciar (R) te devuelve al último control.</p></div></section>
+<section class="pantalla centro" id="copaS" hidden><div class="panel"><h2>Copa con amigos</h2><p class="txt" role="status"></p><ol></ol><div class="fila"><button class="btn fuerte" id="sEmpezar">Empezar</button><button class="btn sol" id="sInvitar">Copiar link</button><button class="btn" id="sSalir">Salir</button></div><p id="sEspera"></p><p id="sMsg" role="status"></p></div></section>
+<section class="pantalla centro" id="copaR" hidden><div class="panel"><h2></h2><p class="txt" role="status"></p><div class="secs" aria-label="Tiempos por sector"></div><ol></ol><p id="cEspera" role="status" hidden></p><div class="fila"><button class="btn fuerte" id="cSeguir"></button><button class="btn sol" id="cPasar">Ir a la eliminación</button><button class="btn" id="cSalir">Salir de la copa</button></div></div></section>
 <section class="pantalla centro" id="pausa" hidden><div class="panel"><h2>Pausa</h2><button class="btn fuerte" id="bSeguir">Seguir</button><button class="btn sol" id="bRe">Reiniciar</button><button class="btn" id="bPA">Ajustes y controles</button><button class="btn" id="bEd1">Editar pista</button><button class="btn" id="bSalir">Salir a las pistas</button></div></section>
 <section class="pantalla centro" id="compartir" hidden><div class="panel"><h2>Pegar código</h2><p style="margin:0">Pega lo que te mandó un amigo: su vuelta, una pista o los tiempos de su equipo.</p><textarea id="codigo" aria-label="Código" spellcheck="false"></textarea><p id="msgImp" role="status" style="margin:0"></p><div class="fila"><button class="btn fuerte" id="bCargar">Cargar código</button><button class="btn sol" id="bCopia2">Copiar mi vuelta</button><button class="btn" id="bVolverP">Volver</button></div></div></section>
 <section class="pantalla centro" id="ajustes" hidden><div class="panel"><h2>Ajustes</h2>
@@ -1355,7 +1356,7 @@ const Sectores = {
 };
 function correr() { modo = 'carrera'; ponerModeloSi(); preparar(); if (fantasmas.length) precalentar(); mostrar(null); $('#hud').hidden = false; $('#tactil').hidden = !esTactil; reiniciar(); lienzoGL.focus?.(); }
 let modeloDe = -1; const ponerModeloSi = () => { if (modelo.d !== miPiloto()) ponerModelo(); };
-function reiniciar() { if (Copa.sinReinicio()) { if (modo === 'pausa') pausa(false); return Copa.alPunto(); } if (Copa.activa && modo === 'fin') return Copa.seguir(); if (car.juntos && car.cuenta > 1.5) return; modo = 'carrera'; mostrar(null); $('#hud').hidden = false; ponerEn(auto, P, P.inicio, 0); copiar(antes, auto); Object.assign(car, { t: 0, ticks: 0, cuenta: 1.5, sig: 0, cps: [], punto: null, graba: [], final: 0, juntos: null, luz: 3 }); huellas.borrar(); camReset(); piloto = null; aviso(''); $('#delta').textContent = ''; Sectores.partir(); mundo.puertas.forEach((g) => { g.vel.visible = true; }); luzSalida(3); }
+function reiniciar() { if (Copa.sinReinicio()) { if (modo === 'pausa') pausa(false); return Copa.alPunto(); } if (Copa.activa && modo === 'fin') return Copa.multi ? undefined : Copa.seguir(); if (car.juntos && car.cuenta > 1.5) return; modo = 'carrera'; mostrar(null); $('#hud').hidden = false; ponerEn(auto, P, P.inicio, 0); copiar(antes, auto); Object.assign(car, { t: 0, ticks: 0, cuenta: 1.5, sig: 0, cps: [], punto: null, graba: [], final: 0, juntos: null, luz: 3 }); huellas.borrar(); camReset(); piloto = null; aviso(''); $('#delta').textContent = ''; Sectores.partir(); mundo.puertas.forEach((g) => { g.vel.visible = true; }); luzSalida(3); }
 function luzSalida(n) { const e = $('#cuenta'); e.textContent = n > 0 ? n : '¡YA!'; e.className = ''; void e.offsetWidth; e.className = n > 0 ? 'on' : 'on ya'; Sonido.luz(n); }
 function volver() { if (car.cuenta > 0 || car.final) return; if (!car.punto) return reiniciar(); restaurar(auto, car.punto, P); copiar(antes, auto); camReset(); }
 function tickCarrera(e) {
@@ -1459,7 +1460,7 @@ function bucle(t) {
 // ───────────────────────── Menús ─────────────────────────
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 function mostrar(id) { document.querySelectorAll('.pantalla').forEach((p) => { p.hidden = '#' + p.id !== id; }); if (id && !['#pausa', '#fin'].includes(id)) { $('#hud').hidden = true; $('#tactil').hidden = true; } }
-function ir(m) { if (Copa.activa) Copa.salir(); if (m === 'pistas' && !datos.nombre) m = 'garaje'; modo = m; if (bajarNivel && P && m !== 'taller') cargarPista(datos.pista); if (m === 'inicio' || m === 'pistas') { mostrar('#' + m); if (P) demo(); } if (m === 'garaje') { mostrar('#garaje'); huellas.borrar(); pintarGaraje(); } if (m === 'pistas') pintarPistas(); quitarFantasmas(); cc.corte = true; }
+function ir(m) { if (Copa.activa || Sala.id) Copa.salir(); if (m === 'pistas' && !datos.nombre) m = 'garaje'; modo = m; if (bajarNivel && P && m !== 'taller') cargarPista(datos.pista); if (m === 'inicio' || m === 'pistas') { mostrar('#' + m); if (P) demo(); } if (m === 'garaje') { mostrar('#garaje'); huellas.borrar(); pintarGaraje(); } if (m === 'pistas') pintarPistas(); quitarFantasmas(); cc.corte = true; }
 function pintarGaraje() {
   const d = miPiloto(); $('#ficha').style.setProperty('--c1', d.c1); $('#ficha').style.setProperty('--c2', d.txt); $('#ficha .num').textContent = d.num; $('#ficha h2').textContent = datos.nombre || 'Tu nombre'; $('#ficha .num').hidden = !datos.nombre; $('#nMsg').textContent = '';
   if (document.activeElement !== $('#nombre')) $('#nombre').value = datos.nombre || ''; pintarLista();
@@ -1563,7 +1564,7 @@ function iconoPieza(c) { // dibujo de la pieza: de perfil si sube o salta, desde
 }
 const ICONO = {};
 const defTaller = () => crearDef(taller.nombre, taller.tema, taller.cod);
-function abrirTaller(def) { if (Copa.activa) Copa.salir();
+function abrirTaller(def) { if (Copa.activa || Sala.id) Copa.salir();
   const b = datos.borrador; if (def) Object.assign(taller, { cod: codigos(def), tema: def.tema, nombre: def.mia ? def.nombre : (def.nombre + ' 2').slice(0, 24), viejo: def.mia ? def.id : null });
   else if (b && codValido(b.c) && LUGARES[b.t]) Object.assign(taller, { cod: b.c ? b.c.split(' ') : [], tema: b.t, nombre: limpiarNombre(b.n), viejo: b.v || null }); else Object.assign(taller, { cod: ['rl', 'cd', 'rc'], tema: 'costa', nombre: '', viejo: null });
   taller.sel = taller.cod.length - 1; taller.hist = []; modo = 'taller'; quitarFantasmas(); huellas.borrar(); mostrar('#taller'); $('#tNombre').value = taller.nombre; $('#tMsg').textContent = '';
@@ -1653,16 +1654,17 @@ const Nube = {
     const vivos = () => { const h = Date.now() + (desfase ?? 0), L = []; junto = false; for (const [k, v] of Object.entries(D)) { if (k === yo || !v || typeof v.t !== 'number') continue; if (desfase !== null && h - v.t > 30000) { if (h - v.t > 90000 && !fuera.has(k)) { fuera.add(k); this.pedir('sala/' + k, { method: 'DELETE' }).catch(() => {}); } continue; } let e; try { e = JSON.parse(v.e); } catch { continue; } if (!e || typeof e !== 'object') continue; if (e.m === 'carrera' && mio.m === 'carrera' && e.pi === mio.pi) junto = true; L.push({ peer: k, isMe: false, presence: e }); } return L; };
     const contar = () => f?.({ peers: vivos() });
     const mandar = async () => {
-      reloj = 0; if (document.hidden && !sucia) return; if (ocupada) { sucia = true; return; } ocupada = true; sucia = false; ult = performance.now();
-      try { await this.pedir(ficha, { method: 'PUT', body: JSON.stringify({ e: JSON.stringify(mio), t: { '.sv': 'timestamp' } }) }); } catch {} ocupada = false; if (sucia) programar();
+      reloj = 0; if (document.hidden && !sucia && !mio.cp) return; if (ocupada) { sucia = true; return; } ocupada = true; sucia = false; ult = performance.now();
+      try { await this.pedir(ficha, { method: 'PUT', body: JSON.stringify({ e: JSON.stringify(mio), t: { '.sv': 'timestamp' } }) }); } catch {} ocupada = false; if (sucia) programar(true);
+      /* lo que cambió durante el envío sale enseguida */
     };
     const programar = (ya) => { const espera = Math.max(0, (ya ? 0 : junto ? 200 : 8000) - (performance.now() - ult)); clearTimeout(reloj); reloj = setTimeout(mandar, espera); };
     this.seguir('sala', (d) => { D = d; if (d[yo]?.t && d[yo].t !== miT) { miT = d[yo].t; desfase = miT - Date.now(); } contar(); }, () => {});
-    setInterval(() => { contar(); if (!document.hidden && performance.now() - ult > 9000) mandar(); }, 5000);
+    setInterval(() => { contar(); if ((!document.hidden || mio.cp) && performance.now() - ult > 9000) mandar(); }, 5000);
     addEventListener('pagehide', () => { try { fetch(this.dir(ficha), { method: 'DELETE', keepalive: true }); } catch {} }); addEventListener('pageshow', (e) => { if (e.persisted) mandar(); });
     return {
       onPeers: (g) => { f = g; contar(); },
-      presence: async (p) => { mio = Object.fromEntries(Object.entries({ ...mio, ...p }).filter(([, v]) => v !== null)); const q = JSON.stringify([mio.n, mio.pi, mio.m, mio.j, mio.fin, mio.inv?.id]); const ya = q !== firma; firma = q; if (ya || (junto && !reloj)) programar(ya); },
+      presence: async (p) => { mio = Object.fromEntries(Object.entries({ ...mio, ...p }).filter(([, v]) => v !== null)); const q = JSON.stringify([mio.n, mio.pi, mio.m, mio.j, mio.fin, mio.inv?.id, mio.cp]); const ya = q !== firma; firma = q; if (ya || (junto && !reloj)) programar(ya); },
     };
   },
 };
@@ -1715,13 +1717,13 @@ const Red = {
     const vivos = new Set(), g = [], ahora = performance.now();
     for (const p of peers) {
       if (p.isMe) continue; const e = p.presence; if (!e || typeof e !== 'object') continue; const d = sumarPiloto(e.n); if (!d) continue; const id = String(p.peer); vivos.add(id);
-      const x = { id, d, pi: String(e.pi || ''), m: String(e.m || ''), t: Number.isFinite(e.t) ? e.t : 0, j: e.j ? String(e.j) : '', fin: Number.isFinite(e.fin) ? e.fin : 0 }; g.push(x);
+      const x = { id, d, pi: String(e.pi || ''), m: String(e.m || ''), t: Number.isFinite(e.t) ? e.t : 0, j: e.j ? String(e.j) : '', fin: Number.isFinite(e.fin) ? e.fin : 0, cp: e.cp && typeof e.cp === 'object' ? e.cp : null }; g.push(x);
       if (Array.isArray(e.a) && e.a.length === 9 && e.a.every(Number.isFinite)) { let A = this.autos.get(id); if (!A) this.autos.set(id, (A = { L: [] })); A.x = x; if (A.k !== e.k) { A.k = e.k; const a = e.a; A.L.push({ h: ahora, p: V(a[0], a[1], a[2]), f: V(a[3], a[4], a[5]).normalize(), u: V(a[6], a[7], a[8]).normalize() }); if (A.L.length > 8) A.L.shift(); } } else if (this.autos.has(id)) this.autos.get(id).x = x;
-      const v = e.inv; if (v && typeof v.id === 'string' && v.r > 1500 && v.r < 20000 && !this.vistas.has(v.id)) { this.vistas.add(v.id); const i = this.oculta(v.pi) ? -1 : traerPista(String(v.pi), v.d); if (i >= 0) this.llamar({ id: v.id, i, q: d.nombre, hora: ahora + v.r }); }
+      const v = e.inv; if (v && typeof v.id === 'string' && v.r > 1500 && v.r < 20000 && !this.vistas.has(v.id)) { this.vistas.add(v.id); if (Sala.id) continue; const i = this.oculta(v.pi) ? -1 : traerPista(String(v.pi), v.d); if (i >= 0) this.llamar({ id: v.id, i, q: d.nombre, hora: ahora + v.r }); }
       // Tiempos de quien puede mirar pero no guardar: los guarda por él cualquiera que sí pueda
       if (this.escribe && this.listo && e.rec) { const r = this.valido(e.rec), k = r && claveT(r.pista, r.p); if (r && !(this.nube.get(k)?.t <= r.t)) { delete r.f; const i = traerPista(r.pista, e.rec.d); if (i >= 0 && r.t > PISTAS[i].ref * 0.8) { const R = recs(r.pista); if (!(R[r.p]?.t <= r.t)) { R[r.p] = { t: r.t, c: r.c }; guardarDatos(); this.refrescar(); } this.subir(r.pista, r.p); } } }
     }
-    for (const [id, A] of this.autos) if (!vivos.has(id)) { this.quitar(A); this.autos.delete(id); } const f = JSON.stringify(g.map((x) => [x.id, x.d.nombre, x.pi, x.m, x.fin, x.j])); this.gente = g; if (f !== this.firma) { this.firma = f; this.pintar(); }
+    for (const [id, A] of this.autos) if (!vivos.has(id)) { this.quitar(A); this.autos.delete(id); } const f = JSON.stringify(g.map((x) => [x.id, x.d.nombre, x.pi, x.m, x.fin, x.j])); this.gente = g; if (f !== this.firma) { this.firma = f; this.pintar(); } Sala.oir();
   },
   quitar(A) { if (A.o) { escena.remove(A.o.G); A.o.liberar(); A.o = null; } },
   cuadro(dt) {
@@ -1735,7 +1737,7 @@ const Red = {
     }
     const L = [...this.autos.values()], h = ahora - (this.web ? 380 : 170); // por la web llegan menos posiciones por segundo
     L.forEach((A, i) => {
-      const v = corre && !Copa.activa && A.x.m === 'carrera' && A.x.pi === P.def.id && A.L.length && ahora - A.L.at(-1).h < 4000; if (!v) { if (A.o) A.o.G.visible = false; return; }
+      const v = corre && (!Copa.activa || Sala.mostrarCar(A.x)) && A.x.m === 'carrera' && A.x.pi === P.def.id && A.L.length && ahora - A.L.at(-1).h < 4000; if (!v) { if (A.o) A.o.G.visible = false; return; }
       if (A.o && A.o.d !== A.x.d) this.quitar(A); if (!A.o) { A.o = crearFantasma(A.x.d, null, true); A.o.d = A.x.d; escena.add(A.o.G); }
       let b = A.L.findIndex((q) => q.h >= h); if (b < 0) b = A.L.length - 1; const q1 = A.L[b], q0 = A.L[Math.max(0, b - 1)], k = q1 === q0 ? 1 : clamp((h - q0.h) / Math.max(1, q1.h - q0.h), 0, 1.6), s = { p: V(), f: V(), u: V() };
       if (q0.p.distanceTo(q1.p) > 40) copiar(s, q1); else { s.p.lerpVectors(q0.p, q1.p, k); s.f.lerpVectors(q0.f, q1.f, k).normalize(); s.u.lerpVectors(q0.u, q1.u, k).normalize(); }
@@ -1743,11 +1745,11 @@ const Red = {
       orientar(A.o.G, s); A.o.G.visible = s.p.distanceTo(dib.p) > 1.9; const vel = A.pa ? A.pa.distanceTo(s.p) / Math.max(dt, 0.001) : 0; A.pa = s.p.clone(); A.gi = (A.gi || 0) + giroVisible(Math.min(vel, 60)) * dt; for (const r of A.o.ruedas) r.gi.rotation.x = A.gi * r.s;
     });
     if (car.juntos && car.cuenta > 1.5 && modo === 'carrera') aviso(`Largan juntos en ${Math.ceil(car.cuenta)}`); else if (this.avisado) aviso(''); this.avisado = !!(car.juntos && car.cuenta > 1.5);
-    if (this.llamada) { const q = Math.ceil((this.llamada.hora - ahora) / 1000); if (q < 2 || modo === 'taller') this.llamar(null); else if (q !== this.llamada.q0) { this.llamada.q0 = q; $('#llamada span').textContent = `${this.llamada.q} larga en ${PISTAS[this.llamada.i].nombre} en ${q} s`; } }
+    if (this.llamada) { const q = Math.ceil((this.llamada.hora - ahora) / 1000); if (q < 2 || modo === 'taller') this.llamar(null); else if (q !== this.llamada.q0) { this.llamada.q0 = q; $('#llamada span').textContent = this.llamada.copa ? `${this.llamada.q} te invita a una copa en ${PISTAS[this.llamada.i].nombre}` : `${this.llamada.q} larga en ${PISTAS[this.llamada.i].nombre} en ${q} s`; } }
   },
   salida() { if (this.sP !== P) { this.sP = P; const a = crearAuto(P); ponerEn(a, P, P.inicio, 0); this.sV = a.p.clone(); } return this.sV; },
   llamar(l) { this.llamada = l; $('#llamada').hidden = !l; if (l) Sonido.luz(1); },
-  async juntos(l) { if (!datos.nombre) return conNombre(() => this.juntos(l)); // l: invitación aceptada; sin ella, este equipo invita
+  async juntos(l) { if (!datos.nombre) return conNombre(() => this.juntos(l)); if (Sala.id || Copa.activa) Copa.salir(); // l: invitación aceptada; sin ella, este equipo invita
     const i = l ? l.i : datos.pista, def = PISTAS[i], hora = l ? l.hora : performance.now() + 12000, id = l ? l.id : Math.random().toString(36).slice(2, 10); this.llamar(null); if (!l) { this.inv = { id, pi: def.id, hora, d: pistaMini(def) }; this.vistas.add(id); this.tEnv = 9; }
     if (modo === 'carrera' || modo === 'pausa') ir('pistas'); datos.pista = i; await cargarPista(i); correr(); car.juntos = id; car.hora = hora; car.cuenta = Math.max(1.5, (hora - performance.now()) / 1000); car.luz = 99; if (car.cuenta > 1.6) { $('#cuenta').className = ''; }
   },
@@ -1771,7 +1773,7 @@ const Red = {
   refrescar() { if (modo === 'garaje') { pintarLista(); if ($('#nombre').value.trim()) avisarRepetido(); } if (modo === 'pistas') { const a = document.activeElement, i = a?.dataset?.i; pintarPistas(); if (i != null) $(`#tarjetas [data-i="${i}"]`)?.focus(); } if (!$('#grupo').hidden) pintarGrupo(); if (modo === 'fin') { const yo = miPiloto().nombre; $('#fin ol').innerHTML = filas(orden(P.def.id), yo); } },
 };
 $('#bJuntos').addEventListener('click', () => { Sonido.iniciar(); Red.juntos(); });
-$('#bEntrar').addEventListener('click', () => { Sonido.iniciar(); if (Red.llamada) Red.juntos(Red.llamada); });
+$('#bEntrar').addEventListener('click', () => { Sonido.iniciar(); const l = Red.llamada; if (l) l.copa ? conNombre(() => Sala.entrar(l.copa)) : Red.juntos(l); });
 $('#bNoEntrar').addEventListener('click', () => Red.llamar(null));
 // ───────────────────────── Copa contra bots ─────────────────────────
 // Formato de la Cup of the Day de Trackmania: todos en la misma pista, clasificación, una ronda sin eliminados y después
@@ -1785,31 +1787,36 @@ const nivelBot = (n) => { const k = n / 100; return { ritmo: lerp(1.2, 0.978, k)
 const dificultad = (d) => (Number.isFinite(d) ? clamp(Math.round(d), 0, 100) : 50); // las copas de antes guardaban «facil», «medio» o «dificil»
 const APODOS = 'Tuerca Zorzal Chispa Pistón Rayito Cometín Bujía Turbina Canela Trueno Pelusa Bólido Mostaza Veloz Tornillo Ráfaga Cóndor Pimienta Embrague Lince Merengue Radar Chicharra Brújula Galope Mandarina Centella Volantín Pantruca Quiltro Ventisca Carburo Perdigón Tomatito Halcón Neblina Trompo Cascabel Patín Huracán Limonada Clutch Relincho Panqueque Satélite Cilindro Avellana Zigzag Torque Charquicán Guepardo Bengala Copihue Manubrio Meteoro Alfajor Diésel Cachirulo Puelche Sopaipilla Remolino Pantera Chirimoya Bocina Colibrí Terremoto Escape Garúa'.split(' ');
 const MEJORA = 0.006; // cuánto baja el tiempo de cada bot, de la primera ronda a la final: también le van agarrando la mano a la pista
-const azarN = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * Math.random()); }; // campana normal
+const azarN = (az) => { let s = -6; for (let i = 0; i < 12; i++) s += az(); return s; }; // campana normal, solo con sumas para que dé lo mismo en cualquier navegador (la copa con amigos lo necesita)
 const caenEn = (n) => (n > 16 ? 4 : n > 8 ? 2 : 1);
 function pistaDeHoy() { const d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), L = PISTAS.filter((p) => !p.mia); return L[(n * 3 + 1) % L.length].id; }
 // Reparte el tiempo de referencia entre los controles, para saber en qué puesto vas en cada uno
 function parcialesRef() { const c = crearAuto(P), b = crearPiloto(P, 0.85), a = V(), L = []; for (let i = 0; i < 120 * 240 && L.length < P.puertas.length; i++) { a.copy(c.p); paso(c, b(c), P, piso()); if (cruza(P, P.puertas[L.length], a, c.p)) L.push(i + 1); } const f = L.at(-1); return L.length === P.puertas.length ? L.map((x) => x / f) : P.puertas.map((g, i) => (i + 1) / P.puertas.length); }
 
 const Copa = {
-  activa: false, corriendo: false, dif: 50, fase: '', ronda: 0, vuelta: 0, bots: [], vivos: [], yo: null, orden: [], hist: [], puesto: 0, puestoClasi: 0, fuera: false,
-  crearBots(dif) {
-    const [lo, hi] = rangoNivel(dif), nom = APODOS.filter((n) => claveNombre(n) !== claveNombre(miPiloto().nombre)).sort(() => Math.random() - 0.5);
-    return Array.from({ length: COPA_N - 1 }, (_, i) => { const nivel = lo + Math.floor(Math.random() * (hi - lo + 1)), T = nivelBot(nivel); return { ...T, n: nom[i], nivel, ruido: T.ruido * (0.7 + Math.random() * 0.6), mejor: Infinity }; });
+  activa: false, multi: false, corriendo: false, dif: 50, fase: '', ronda: 0, vuelta: 0, bots: [], vivos: [], yo: null, orden: [], hist: [], puesto: 0, puestoClasi: 0, fuera: false,
+  crearBots(dif, cuantos = COPA_N - 1, az = Math.random, personas = [miPiloto().nombre]) {
+    const [lo, hi] = rangoNivel(dif), usados = personas.map(claveNombre), nom = APODOS.filter((n) => !usados.includes(claveNombre(n))); for (let i = nom.length - 1; i > 0; i--) { const j = Math.floor(az() * (i + 1)); [nom[i], nom[j]] = [nom[j], nom[i]]; }
+    return Array.from({ length: cuantos }, (_, i) => { const nivel = lo + Math.floor(az() * (hi - lo + 1)), T = nivelBot(nivel); return { ...T, n: nom[i], nivel, ruido: T.ruido * (0.7 + az() * 0.6), mejor: Infinity }; });
   },
   // Una vuelta de un bot: su tiempo en cada control. Infinity = no terminó.
-  vueltaBot(b, ronda = this.ronda) {
-    const total = P.def.ref * Math.max(0.96, b.ritmo - MEJORA * Math.min(1, ronda / 23) + b.ruido * azarN()), f = this.fr, w = f.map((x, i) => (x - (i ? f[i - 1] : 0)) * (1 + 0.012 * azarN())), s = w.reduce((a, x) => a + x, 0), m = Math.random() < b.error ? Math.floor(Math.random() * w.length) : -1, q = Math.random() < b.abandono ? Math.floor(Math.random() * w.length) : 99;
-    let t = 0; return w.map((x, i) => { t += (x / s) * total + (i === m ? 400 + Math.random() * 2200 : 0); return i >= q ? Infinity : Math.round(t); });
+  vueltaBot(b, ronda = this.ronda, az = Math.random, ref = P.def.ref) {
+    const total = ref * Math.max(0.96, b.ritmo - MEJORA * Math.min(1, ronda / 23) + b.ruido * azarN(az)), f = this.fr, w = f.map((x, i) => (x - (i ? f[i - 1] : 0)) * (1 + 0.012 * azarN(az))), s = w.reduce((a, x) => a + x, 0), m = az() < b.error ? Math.floor(az() * w.length) : -1, pierde = m < 0 ? 0 : 400 + az() * 2200, q = az() < b.abandono ? Math.floor(az() * w.length) : 99;
+    let t = 0; return w.map((x, i) => { t += (x / s) * total; return i >= q ? Infinity : Math.round((i === w.length - 1 ? total : t) + (m >= 0 && i >= m ? pierde : 0)); });
   },
+  menor: (a, b) => (a === b ? 0 : a - b), // Infinity contra Infinity es empate
+  ordenar(L, clasi) { return [...L].sort(clasi ? (a, b) => this.menor(a.mejor, b.mejor) || this.menor(a.t, b.t) : (a, b) => this.menor(a.t, b.t) || (a.semilla ?? 0) - (b.semilla ?? 0)); },
+  // Simula lo que queda de la copa entre bots y dice quién la gana
+  resto(L, r, az = Math.random, ref = P.def.ref) { let V1 = [...L]; while (V1.length > 1) { r++; const T = new Map(V1.map((b) => [b, this.vueltaBot(b, r, az, ref).at(-1)])); V1.sort((a, b) => this.menor(T.get(a), T.get(b))); V1 = V1.slice(0, V1.length - caenEn(V1.length)); } return V1[0]; },
+  anotar(p) { const S = ((datos.copas ||= {})[this.dif] ||= { mejor: 99, jugadas: 0, ganadas: 0 }); this.record = S.jugadas > 0 && p < S.mejor; S.mejor = Math.min(S.mejor, p); S.jugadas++; if (p === 1) S.ganadas++; guardarDatos(); },
   async empezar(dif, id) {
     const i = Math.max(0, PISTAS.findIndex((p) => p.id === id)); this.dif = dif; datos.copaDif = dif; guardarDatos(); await cargarPista(i); // la carga usa el modo del menú
-    this.fr = parcialesRef(); this.bots = this.crearBots(dif); this.yo = { yo: true, n: miPiloto().nombre, mejor: Infinity }; this.vivos = [...this.bots, this.yo]; Object.assign(this, { activa: true, fase: 'clasi', ronda: 0, vuelta: 1, hist: [], puesto: 0, puestoClasi: 0 }); this.largar();
+    this.fr = parcialesRef(); this.frDe = P; this.bots = this.crearBots(dif); this.yo = { yo: true, n: miPiloto().nombre, mejor: Infinity }; this.vivos = [...this.bots, this.yo]; Object.assign(this, { activa: true, fase: 'clasi', ronda: 0, vuelta: 1, hist: [], puesto: 0, puestoClasi: 0 }); this.largar();
   },
   largar() {
-    this.fuera = false; this.puesto = 0; for (const b of this.vivos) if (!b.yo) b.c = this.vueltaBot(b); this.yo.c = null; const clasi = this.fase === 'clasi', n = this.vivos.length; this.caen = clasi || this.ronda === 0 ? 0 : caenEn(n);
-    this.pasan = n - this.caen; const F = this.vivos.filter((b) => !b.yo).map((b) => b.c); this.ordenCp = this.fr.map((_, k) => F.map((c) => c[k]).sort((a, b) => a - b)); // tiempos de los bots en cada control, ya ordenados
-    this.tope = this.caen ? this.ordenCp.at(-1)[this.pasan - 1] : Infinity; // cuando entra el último que se salva, ya no quedan cupos
+    this.fuera = false; this.puesto = 0; if (!this.multi) for (const b of this.vivos) if (!b.yo) b.c = this.vueltaBot(b); this.yo.c = null; const clasi = this.fase === 'clasi', n = this.vivos.length; this.caen = clasi || this.ronda === 0 ? 0 : caenEn(n);
+    this.pasan = n - this.caen; const F = this.vivos.filter((b) => !b.yo && !b.hum).map((b) => b.c); this.ordenCp = this.fr.map((_, k) => F.map((c) => c[k]).sort(this.menor)); // tiempos de los bots en cada control, ya ordenados
+    this.tope = this.caen ? this.ordenCp.at(-1)[this.pasan - 1] ?? Infinity : Infinity; // cuando entra el último que se salva, ya no quedan cupos
     const m = recs(P.def.id)[miPiloto().nombre]?.t; this.limite = Math.max(this.tope, m ?? this.tope + 20000); this.sinCupo = false; this.marca = null; // si aún puede romper su mejor tiempo, se le deja terminar la vuelta
     this.corriendo = false; correr(); this.corriendo = true; this.pintarPuesto();
   },
@@ -1819,7 +1826,8 @@ const Copa = {
   sinReinicio() { return this.activa && this.corriendo && this.fase === 'copa'; },
   alPunto() { if (car.cuenta > 0 || car.final) return; if (car.punto) restaurar(auto, car.punto, P); else ponerEn(auto, P, P.inicio, 0); copiar(antes, auto); camReset(); },
   // Al pasar un control: puesto en ese momento y diferencia con el último que se salva
-  control(t, k) { const L = this.ordenCp[k]; let p = 0; while (p < L.length && L[p] < t) p++; this.puesto = p + 1; this.pintarPuesto(); const c = L[this.caen ? this.pasan - 1 : 0]; return Number.isFinite(c) ? c : null; },
+  control(t, k) { if (this.multi) Sala.parcial(); return this.contar(t, k); },
+  contar(t, k) { const L = this.multi ? [...this.ordenCp[k], ...Sala.parciales(k)].sort(this.menor) : this.ordenCp[k]; let p = 0; while (p < L.length && L[p] < t) p++; this.puesto = p + 1; this.pintarPuesto(); const c = L[this.caen ? this.pasan - 1 : 0]; return Number.isFinite(c) ? c : null; },
   tick() {
     if (!this.corriendo || this.fuera || car.final || car.t <= this.tope + 17) return; if (!this.sinCupo) { this.sinCupo = true; aviso('Ya no quedan cupos'); setTimeout(() => aviso(''), 1500); }
     if (car.t > this.limite + 17) { // ya no alcanza ni para pasar ni para mejorar su propio tiempo
@@ -1832,25 +1840,24 @@ const Copa = {
   },
   // Terminó la vuelta: ordena a todos y decide quién sigue
   cerrar(t) {
-    if (!this.activa) return; this.corriendo = false; const yo = this.yo, fin = (b) => (b.yo ? t : b.c.at(-1)); this.ult = t; for (const b of this.vivos) { b.t = fin(b); b.mejor = Math.min(b.mejor, b.t); }
-    const clasi = this.fase === 'clasi', L = [...this.vivos].sort(clasi ? (a, b) => a.mejor - b.mejor || a.t - b.t : (a, b) => a.t - b.t || (a.semilla ?? 0) - (b.semilla ?? 0)); this.orden = L; const p = L.indexOf(yo) + 1; this.puesto = p;
+    if (!this.activa || (this.multi && !this.corriendo)) return; this.corriendo = false; if (this.multi) return Sala.llegue(t); const yo = this.yo, fin = (b) => (b.yo ? t : b.c.at(-1)); this.ult = t; for (const b of this.vivos) { b.t = fin(b); b.mejor = Math.min(b.mejor, b.t); }
+    const clasi = this.fase === 'clasi', L = this.ordenar(this.vivos, clasi); this.orden = L; const p = L.indexOf(yo) + 1; this.puesto = p;
     if (clasi) this.puestoClasi = p; else { this.caidos = this.caen ? L.slice(-this.caen) : []; this.caidos.forEach((b) => { b.fuera = this.ronda; }); this.hist.push(p); }
     if (!clasi && this.caidos.includes(yo)) return this.terminarCopa(p); if (!clasi) { this.vivos = this.vivos.filter((b) => !this.caidos.includes(b)); if (this.vivos.length === 1) return this.terminarCopa(1); }
     this.mostrarRonda();
   },
   // El resto de la copa se simula aparte, sin tocar b.t, que es lo que muestra la tabla
   terminarCopa(p) {
-    this.fase = 'fin'; this.final = p; const S = ((datos.copas ||= {})[this.dif] ||= { mejor: 99, jugadas: 0, ganadas: 0 }); this.record = S.jugadas > 0 && p < S.mejor; S.mejor = Math.min(S.mejor, p); S.jugadas++; if (p === 1) S.ganadas++; guardarDatos();
-    let V1 = this.vivos.filter((b) => !this.caidos.includes(b)); let r = this.ronda; while (V1.length > 1) { r++; const T = new Map(V1.map((b) => [b, this.vueltaBot(b, r).at(-1)])); V1.sort((a, b) => T.get(a) - T.get(b)); V1 = V1.slice(0, V1.length - caenEn(V1.length)); } this.campeon = V1[0]; if (p === 1) Sonido.meta(); this.mostrarRonda();
+    this.fase = 'fin'; this.final = p; this.anotar(p); this.campeon = this.resto(this.vivos.filter((b) => !this.caidos.includes(b)), this.ronda); if (p === 1) Sonido.meta(); this.mostrarRonda();
   },
   seguir() {
-    if (!this.activa) return; if (this.fase === 'fin') return this.menu();
+    if (this.multi) return Sala.seguir(); if (!this.activa) return; if (this.fase === 'fin') return this.menu();
     if (this.fase === 'clasi') { if (this.vuelta < VUELTAS_CLASI) { this.vuelta++; return this.largar(); } return this.aEliminacion(); }
     this.ronda++; this.largar();
   },
   aEliminacion() { this.orden.forEach((b, i) => { b.semilla = i; }); this.fase = 'copa'; this.ronda = 0; this.largar(); },
   mostrarRonda() {
-    modo = 'fin'; const f = this.fase, clasi = f === 'clasi', fin = f === 'fin', p = this.puesto, n = this.orden.length, corte = n - (this.caidos?.length || 0), nCaen = !clasi && !fin ? caenEn(this.vivos.length) : 0;
+    const f = this.fase, clasi = f === 'clasi', fin = f === 'fin', p = this.puesto, n = this.orden.length, corte = n - (this.caidos?.length || 0), nCaen = !clasi && !fin ? caenEn(this.vivos.length) : 0;
     $('#copaR h2').textContent = fin ? (this.final === 1 ? '¡Ganaste la copa!' : `Terminaste ${this.final}.º`) : clasi ? `Vas ${p}.º de ${n}` : this.ronda === 0 ? `${p}.º de ${n}` : this.vivos.length === 2 ? '¡A la final!' : `Pasas: ${p}.º de ${n}`;
     $('#copaR h2').className = fin && this.final > 1 ? 'mal' : 'bien';
     const lin = [`Dificultad ${this.dif} · ${PISTAS[datos.pista].nombre}. ${this.titulo()}.`]; if (this.ult === Infinity) lin.push('No alcanzaste a llegar antes de que se acabaran los cupos.');
@@ -1858,29 +1865,159 @@ const Copa = {
     if (fin) { lin.push(this.final === 1 ? 'Les ganaste a los 63 rivales.' : `Campeón: ${this.campeon.n} (nivel ${this.campeon.nivel}).`); if (this.record) lin.push('Es tu mejor resultado en esta dificultad.'); }
     else if (clasi) lin.push('Cuenta tu mejor vuelta. En la eliminación, el puesto de clasificación desempata.'); else if (this.ronda === 0) lin.push(`Nadie quedó fuera. Desde ahora caen los últimos ${nCaen} de cada ronda.`); else lin.push(`Quedan ${this.vivos.length}. En la próxima ${nCaen === 1 ? 'cae el último' : `caen los últimos ${nCaen}`}.`);
     $('#copaR .txt').textContent = lin.join(' '); Sectores.resumen($('#copaR .secs'));
-    $('#copaR ol').innerHTML = this.orden.map((b, i) => { const t = clasi ? b.mejor : b.t; return `<li class="${b.yo ? 'yo ' : ''}${!clasi && i >= corte ? 'cae' : ''}"><i>${i + 1}</i><b>${esc(b.n)}</b>${b.yo ? '' : `<em>Nivel ${b.nivel}</em>`}<span>${Number.isFinite(t) ? fmt(t) : 'No llegó'}</span></li>`; }).join('');
+    $('#copaR ol').innerHTML = this.orden.map((b, i) => this.fila(b, i, clasi ? b.mejor : b.t, !clasi && i >= corte)).join('');
     $('#cSeguir').textContent = fin ? 'Otra copa' : clasi && this.vuelta < VUELTAS_CLASI ? 'Otra vuelta' : clasi ? 'Empezar eliminación' : this.ronda === 0 ? 'Empezar ronda 1' : 'Siguiente ronda'; $('#cPasar').hidden = !(clasi && this.vuelta < VUELTAS_CLASI);
-    $('#hud').hidden = true; $('#tactil').hidden = true; $('#puesto').hidden = true; mostrar('#copaR'); const O = $('#copaR ol'), y = $('#copaR li.yo'); O.scrollTop = Math.max(0, y.offsetTop - O.offsetTop - O.clientHeight / 2 + y.offsetHeight / 2); $('#cSeguir').focus();
+    $('#cSeguir').hidden = false; $('#cEspera').hidden = true; this.verTabla(true);
   },
-  salir() { this.activa = this.corriendo = false; this.fase = ''; $('#puesto').hidden = true; },
+  fila(b, i, t, cae) { return `<li class="${b.yo ? 'yo ' : b.hum ? 'amigo ' : ''}${cae ? 'cae' : ''}"><i>${i + 1}</i><b>${esc(b.n)}</b>${b.yo ? '' : `<em>${b.hum ? 'Amigo' : `Nivel ${b.nivel}`}</em>`}<span>${typeof t === 'string' ? t : Number.isFinite(t) ? fmt(t) : 'No llegó'}</span></li>`; },
+  verTabla(centrar) {
+    modo = 'fin'; const nueva = $('#copaR').hidden; $('#hud').hidden = true; $('#tactil').hidden = true; $('#puesto').hidden = true; if (nueva) mostrar('#copaR'); const O = $('#copaR ol'), y = centrar && $('#copaR li.yo'); if (y) O.scrollTop = Math.max(0, y.offsetTop - O.offsetTop - O.clientHeight / 2 + y.offsetHeight / 2); if (nueva && !$('#cSeguir').hidden) $('#cSeguir').focus();
+  },
+  salir() { Sala.salir(); this.activa = this.corriendo = this.multi = false; this.fase = ''; $('#puesto').hidden = true; },
   pintarDif() {
     const d = datos.copaDif, [lo, hi] = rangoNivel(d), S = datos.copas || {}, s = S[d], g = Object.keys(S).filter((k) => /^\d+$/.test(k) && S[k].ganadas).map(Number); $('#cDif').value = d; if (document.activeElement !== $('#cNum')) $('#cNum').value = d;
     $('#cInfo').textContent = `Rivales de nivel ${lo} a ${hi}, sorteados en cada copa.` + (s ? ` Con ${d}, tu mejor puesto es ${s.mejor}.º y ganaste ${s.ganadas} de ${s.jugadas}.` : '') + (g.length ? ` La más difícil que ganaste: ${Math.max(...g)}.` : '');
   },
   menu() {
-    this.salir(); ir('pistas'); datos.copaDif = dificultad(datos.copaDif); this.pintarDif();
+    this.salir(); ir('pistas'); datos.copaDif = dificultad(datos.copaDif); this.pintarDif(); $('#cMsg').textContent = '';
     const hoy = pistaDeHoy(), sel = $('#cPista').value || hoy; $('#cPista').innerHTML = PISTAS.map((p) => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${esc(p.nombre)}${p.id === hoy ? ' (pista de hoy)' : ''}</option>`).join(''); mostrar('#copa');
   },
 };
-clic('#bCopa', () => conNombre(() => Copa.menu())); clic('#bCopa2', () => Copa.menu()); clic('#cVolver', () => ir('pistas')); clic('#cSalir', () => ir('pistas')); clic('#cSeguir', () => Copa.seguir()); clic('#cPasar', () => Copa.aEliminacion());
+clic('#bCopa', () => conNombre(() => Copa.menu())); clic('#bCopa2', () => Copa.menu()); clic('#cVolver', () => ir('pistas')); clic('#cSalir', () => ir('pistas')); clic('#cSeguir', () => Copa.seguir()); clic('#cPasar', () => (Copa.multi ? Sala.pasar() : Copa.aEliminacion()));
 clic('#cEmpezar', () => Copa.empezar(datos.copaDif, $('#cPista').value));
 $('#cDif').addEventListener('input', (e) => { datos.copaDif = dificultad(+e.target.value); $('#cNum').value = datos.copaDif; Copa.pintarDif(); }); $('#cDif').addEventListener('change', guardarDatos);
 $('#cNum').addEventListener('input', (e) => { if (e.target.value === '') return; datos.copaDif = dificultad(+e.target.value); Copa.pintarDif(); }); $('#cNum').addEventListener('change', (e) => { e.target.value = datos.copaDif; guardarDatos(); });
+// ───────────────────────── Copa con amigos ─────────────────────────
+// Hasta 10 personas en la misma copa y bots hasta completar 64. Todo viaja en la ficha de presencia de cada equipo (campo cp).
+// Un equipo hace de anfitrión: publica el estado `h` (semilla, participantes, tanda y tiempos oficiales). Con esa semilla, cada equipo
+// calcula por su cuenta los mismos bots y los mismos eliminados, así que no hace falta mandar los tiempos de los 63 rivales.
+// Si el anfitrión se va, sigue el próximo de la lista con el último estado que recibió.
+const Sala = {
+  MAX: 10, PAUSA: 9000, id: null, u: null, h: null, anf: false, mios: [], parc: null, clave: '', firma: '', desde: 0, sinAnf: 0, entre: 0, reloj: 0, pendiente: null, vistas: new Set(), idos: new Map(), cargando: null,
+  azarId: () => Math.random().toString(36).slice(2, 8), semilla: () => Math.floor(Math.random() * 2 ** 31),
+  // ── Lo que llega de afuera se valida entero ──
+  leer(h) {
+    const ent = (x, a, b) => Number.isInteger(x) && x >= a && x <= b; if (!h || typeof h !== 'object' || !ent(h.ep, 1, 1e6) || !ent(h.d, 0, 100) || !ent(h.s, 0, 2 ** 31) || !ent(h.k, 0, 40) || !ent(h.q, 1, VUELTAS_CLASI) || !ent(h.rf, 3000, 6e5) || typeof h.pi !== 'string' || !['sala', 'corre', 'pausa', 'fin'].includes(h.e)) return null;
+    if (!Array.isArray(h.L) || !h.L.length || h.L.length > this.MAX || !h.L.every((x) => Array.isArray(x) && typeof x[0] === 'string' && x[0].length < 12 && nombreOk(x[1]))) return null;
+    const T = h.T || []; return Array.isArray(T) && T.length <= 41 && T.every((x) => Array.isArray(x) && x.length <= this.MAX && x.every((t) => t === null || ent(t, 0, 6e5))) ? { ...h, T } : null;
+  },
+  copas() { return Red.gente.map((x) => ({ x, id: x.cp?.id, h: this.leer(x.cp?.h) })).filter((c) => typeof c.id === 'string' && c.h); },
+  gente() { return Red.gente.filter((x) => x.cp?.id === this.id && typeof x.cp.u === 'string'); },
+  de(u) { return this.gente().find((x) => x.cp.u === u); },
+  suyo(u) { const c = u === this.u ? { s: this.h.s, T: this.mios } : this.de(u)?.cp; return c && c.s === this.h.s && Array.isArray(c.T) ? c.T : []; }, // tiempos que dice tener, solo de esta copa
+  mostrarCar(x) { return !!this.id && x.cp?.id === this.id && this.h?.e === 'corre'; },
+  // ── Entrar y salir ──
+  publicar() { try { Promise.resolve(Red.sala?.presence({ cp: this.id ? { id: this.id, u: this.u, s: this.h?.s, T: this.mios, c: this.parc, ...(this.anf ? { h: this.h } : {}) } : null })).catch(() => {}); } catch {} },
+  abrir(id, h) { Copa.salir(); ir('pistas'); Object.assign(this, { id, u: this.azarId(), h, anf: false, mios: [], parc: null, clave: '', firma: '', sinAnf: 0, entre: performance.now(), desde: performance.now() }); this.idos.clear(); clearInterval(this.reloj); this.reloj = setInterval(() => this.latido(), 250); Red.llamar(null); $('#sMsg').textContent = ''; mostrar('#copaS'); },
+  async crear() {
+    if (!Red.sala) { $('#cMsg').textContent = 'Para jugar con amigos necesitas conexión. Abre el juego desde el link.'; return; }
+    const def = PISTAS.find((p) => p.id === $('#cPista').value) || PISTAS[0]; this.abrir(this.azarId(), null); this.anf = true; this.h = { ep: 1, d: datos.copaDif, pi: def.id, m: pistaMini(def), rf: Math.round(def.ref), s: this.semilla(), e: 'sala', k: 0, q: VUELTAS_CLASI, L: [[this.u, miPiloto().nombre]], T: [] }; this.vistas.add(this.id); this.publicar(); this.latido(); this.preparar();
+  },
+  entrar(id) {
+    const c = this.copas().find((q) => q.id === id); this.pendiente = null; if (!c || c.h.e !== 'sala') { Copa.menu(); $('#cMsg').textContent = c ? 'Esa copa ya partió. Espera a que termine o arma otra.' : 'Esa copa ya se cerró. Arma otra o pide una invitación nueva.'; return; }
+    if (traerPista(c.h.pi, c.h.m) < 0) { Copa.menu(); $('#cMsg').textContent = 'No se pudo cargar la pista de esa copa.'; return; } this.abrir(id, c.h); this.publicar(); this.latido(); this.preparar();
+  },
+  salir() { if (!this.id) return; clearInterval(this.reloj); this.id = null; this.anf = false; this.h = null; this.publicar(); },
+  // Carga la pista mientras se espera, para que nadie parta tarde
+  preparar() { const pi = this.h.pi; if (P?.def.id === pi && Copa.frDe === P) return Promise.resolve(); return (this.cargando ||= (async () => { try { await cargarPista(Math.max(0, PISTAS.findIndex((p) => p.id === pi))); Copa.fr = parcialesRef(); Copa.frDe = P; } finally { this.cargando = null; } })()); },
+  // ── Reglas de la copa a partir del estado: mismo resultado en todos los equipos ──
+  simular(h) {
+    const hum = h.L.map(([u, n], i) => ({ hum: true, i, u, n, yo: u === this.u, mejor: Infinity })), S = { hum, vivos: [...Copa.crearBots(h.d, COPA_N - hum.length, rng(h.s), h.L.map((x) => x[1])), ...hum], orden: [], caidos: [], corre: false, fin: false };
+    for (let j = 0; j <= h.k; j++) {
+      const clasi = j < h.q, ronda = clasi ? 0 : j - h.q, az = rng(h.s + (j + 1) * 7919), T = h.T[j]; for (const b of S.vivos) if (!b.hum) b.c = Copa.vueltaBot(b, ronda, az, h.rf);
+      Object.assign(S, { clasi, ronda, vuelta: j + 1, caen: clasi || !ronda ? 0 : caenEn(S.vivos.length) }); if (!T) { S.corre = true; break; }
+      for (const b of S.vivos) { b.t = b.hum ? T[b.i] || Infinity : b.c.at(-1); b.mejor = Math.min(b.mejor, b.t); } const L = (S.orden = Copa.ordenar(S.vivos, clasi)); if (clasi) L.forEach((b, i) => { b.semilla = i; });
+      S.caidos = S.caen ? L.slice(-S.caen) : []; for (const b of S.caidos) b.final = L.indexOf(b) + 1; S.vivos = S.vivos.filter((b) => !S.caidos.includes(b)); if (S.vivos.length === 1) S.vivos[0].final = 1;
+      if (S.vivos.length === 1 || !S.vivos.some((b) => b.hum)) { S.fin = true; S.campeon = Copa.resto(S.vivos, ronda, rng(h.s + 999983), h.rf); break; }
+    }
+    return S;
+  },
+  // ── Cuatro veces por segundo: quién manda, qué cambió y, si es el anfitrión, avanzar ──
+  latido() {
+    if (!this.id) return; const ahora = performance.now(), idx = (u) => { const i = this.h?.L.findIndex((x) => x[0] === u) ?? -1; return i < 0 ? 99 : i; };
+    let mejor = null; for (const x of this.gente()) { const h = this.leer(x.cp.h); if (h && (!mejor || h.ep > mejor.h.ep || (h.ep === mejor.h.ep && idx(x.cp.u) < idx(mejor.u)))) mejor = { h, u: x.cp.u }; }
+    if (this.anf) { if (mejor && (mejor.h.ep > this.h.ep || (mejor.h.ep === this.h.ep && idx(mejor.u) < idx(this.u)))) { this.anf = false; this.h = mejor.h; this.publicar(); } }
+    else if (mejor) { this.h = mejor.h; this.sinAnf = 0; }
+    else if (!this.sinAnf) this.sinAnf = ahora;
+    else if (ahora - this.sinAnf > 3000) { // el anfitrión se fue
+      const quien = this.h.L.find(([u]) => u === this.u || this.de(u)); if (quien?.[0] === this.u) { this.anf = true; this.h = { ...this.h, ep: this.h.ep + 1 }; this.desde = ahora; this.publicar(); } else if (ahora - this.sinAnf > 12000) return this.echar('La copa se cerró porque se fue quien la armó.');
+    }
+    if (this.h.e === 'sala' && !this.anf && ahora - this.entre > 7000 && idx(this.u) === 99) return this.echar(this.h.L.length >= this.MAX ? 'Esa copa ya está llena.' : 'No se pudo entrar: ya hay alguien con tu mismo nombre en esa copa.');
+    if (this.h.e !== 'sala' && idx(this.u) === 99) return this.echar('Esa copa partió antes de que alcanzaras a entrar.');
+    if (this.anf) this.mandar(ahora); this.aplicar(); this.cuentaAtras(ahora);
+  },
+  echar(m) { Copa.menu(); $('#cMsg').textContent = m; },
+  cambiar(x) { this.h = { ...this.h, ...x }; if (x.e) this.desde = performance.now(); this.publicar(); },
+  mandar(ahora) {
+    const h = this.h; if (h.e === 'sala') {
+      const G = this.gente(), L = h.L.filter(([u]) => u === this.u || G.some((x) => x.cp.u === u)); for (const x of G) if (L.length < this.MAX && L.every(([u, n]) => u !== x.cp.u && claveNombre(n) !== claveNombre(x.d.nombre))) L.push([x.cp.u, x.d.nombre]); if (JSON.stringify(L) !== JSON.stringify(h.L)) this.cambiar({ L }); return;
+    }
+    if (h.e === 'corre') {
+      const S = this.simular(h), T = h.L.map(() => null); let falta = false; const tarde = ahora - this.desde > Math.max(90000, h.rf * 2.5) + 10000; // alguien que no llega nunca no puede dejar a los demás esperando
+      for (const b of S.vivos) if (b.hum) { const t = this.suyo(b.u)[h.k]; if (Number.isInteger(t) && t >= 0 && t < 6e5) T[b.i] = t; else { let ido = false; if (b.u !== this.u && !this.de(b.u)) { if (!this.idos.has(b.u)) this.idos.set(b.u, ahora); ido = ahora - this.idos.get(b.u) > 5000; } else this.idos.delete(b.u); if (ido || tarde) T[b.i] = 0; else falta = true; } }
+      if (!falta) { const n = { ...h, T: [...h.T.slice(0, h.k), T] }; this.cambiar({ T: n.T, e: this.simular(n).fin ? 'fin' : 'pausa' }); }
+    } else if (h.e === 'pausa' && ahora - this.desde > this.PAUSA) this.cambiar({ e: 'corre', k: h.k + 1 });
+  },
+  // Botón rojo: solo lo tiene el anfitrión
+  seguir() { if (!this.anf) return; const h = this.h; if (h.e === 'sala') this.cambiar({ e: 'corre', k: 0 }); else if (h.e === 'pausa') this.cambiar({ e: 'corre', k: h.k + 1 }); else if (h.e === 'fin') { this.idos.clear(); this.cambiar({ ep: h.ep + 1, e: 'sala', s: this.semilla(), k: 0, q: VUELTAS_CLASI, T: [] }); } this.latido(); },
+  pasar() { if (this.anf && this.h.e === 'pausa' && this.h.k < this.h.q - 1) { this.cambiar({ q: this.h.k + 1, e: 'corre', k: this.h.k + 1 }); this.latido(); } },
+  // ── Llevar el estado a la pantalla ──
+  aplicar() {
+    const h = this.h, clave = [h.s, h.e, h.k].join(); if (clave !== this.clave) {
+      const antes = this.clave; this.clave = clave; this.firma = ''; if (!this.anf) this.desde = performance.now();
+      if (h.e === 'sala') { if (antes) { this.mios = []; this.parc = null; Copa.activa = Copa.corriendo = false; $('#puesto').hidden = true; modo = 'pistas'; this.publicar(); } mostrar('#copaS'); }
+      else { const S = (this.S = this.simular(h)), yo = S.hum.find((b) => b.yo); Object.assign(Copa, { activa: true, multi: true, dif: h.d, bots: S.vivos.filter((b) => !b.hum), vivos: S.vivos, yo, fase: S.clasi ? 'clasi' : 'copa', ronda: S.ronda, vuelta: S.vuelta });
+        if (h.e === 'corre' && S.vivos.includes(yo) && this.mios[h.k] === undefined) return this.largar(clave);
+        if (h.e !== 'corre') { if (Copa.corriendo) { Copa.corriendo = false; aviso(''); } if (yo.final && !this.anotada) { this.anotada = h.s; Copa.anotar(yo.final); if (yo.final === 1) Sonido.meta(); } } }
+    }
+    if (h.e === 'sala') { this.anotada = 0; this.pintarSala(); } else if (!Copa.corriendo && !this.cargando) this.pintarRonda();
+  },
+  async largar(clave) { const lista = P?.def.id === this.h.pi && Copa.frDe === P; Copa.corriendo = true; if (!lista) await this.preparar(); if (this.clave !== clave || !this.id) return; this.parc = null; Copa.largar(); },
+  // La persona terminó su vuelta: 0 es que no llegó
+  llegue(t) { this.mios[this.h.k] = Number.isFinite(t) ? t : 0; for (let i = 0; i < this.h.k; i++) this.mios[i] ??= 0; this.publicar(); this.firma = ''; this.latido(); },
+  parcial() { this.parc = [this.h.k, ...car.cps]; this.publicar(); },
+  parciales(k) { return this.gente().map((x) => x.cp.c).filter((c) => Array.isArray(c) && c[0] === this.h.k && Number.isFinite(c[k + 1])).map((c) => c[k + 1]); },
+  nombres: (L) => (L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' y ' + L.at(-1)),
+  pintarSala() {
+    const h = this.h, n = h.L.length, f = JSON.stringify([h.L, this.anf]); if (f === this.firma) return; this.firma = f; const [lo, hi] = rangoNivel(h.d), pista = PISTAS.find((p) => p.id === h.pi)?.nombre || '';
+    $('#copaS .txt').textContent = `${pista}, dificultad ${h.d}. ${n === 1 ? 'Por ahora estás solo tú' : `Son ${n} amigos`} contra ${COPA_N - n} bots de nivel ${lo} a ${hi}.`;
+    $('#copaS ol').innerHTML = h.L.map(([u, q], i) => `<li class="${u === this.u ? 'yo' : ''}"><i>${i + 1}</i><b>${esc(q)}</b>${i ? '' : '<em>Arma la copa</em>'}</li>`).join(''); $('#sEmpezar').hidden = !this.anf; $('#sEspera').textContent = this.anf ? 'Tus amigos en línea ven la invitación en su pantalla. A los demás mándales el link. Entran hasta que aprietes Empezar.' : `Esperando a que ${h.L[0][1]} empiece.`;
+  },
+  // Resultados de la tanda; mientras otros siguen corriendo, muestra lo que ya se sabe
+  pintarRonda() {
+    const h = this.h, S = this.S, yo = Copa.yo, corre = h.e === 'corre', espera = corre && S.vivos.includes(yo), faltan = corre ? S.vivos.filter((b) => b.hum && !Number.isInteger(this.suyo(b.u)[h.k])) : []; const f = JSON.stringify([this.clave, this.anf, corre && S.vivos.map((b) => (b.hum ? this.suyo(b.u)[h.k] ?? '' : 0))]); if (f === this.firma) return; this.firma = f;
+    let L = S.orden, corte = L.length - S.caidos.length; if (corre) { for (const b of S.vivos) { b.sale = faltan.includes(b); b.v = b.hum ? this.suyo(b.u)[h.k] || Infinity : b.c.at(-1); } L = [...S.vivos].sort((a, b) => a.sale - b.sale || Copa.menor(a.v, b.v)); corte = L.length; }
+    const clasi = S.clasi, p = L.indexOf(yo) + 1, n = L.length, lin = [`Dificultad ${h.d} · ${P.def.nombre}. ${Copa.titulo()}.`], T = $('#copaR h2'); let tit;
+    if (yo.final) tit = yo.final === 1 ? '¡Ganaste la copa!' : `Terminaste ${yo.final}.º`; else if (corre) tit = yo.v === Infinity ? 'No llegaste' : `Llegaste ${p}.º`; else tit = clasi ? `Vas ${p}.º de ${n}` : !S.ronda ? `${p}.º de ${n}` : S.vivos.length === 2 ? '¡A la final!' : `Pasas: ${p}.º de ${n}`;
+    T.textContent = tit; T.className = yo.final > 1 ? 'mal' : 'bien'; if (Copa.marca && S.orden.length && (espera || p)) lin.push(`¡Nuevo mejor tiempo tuyo! ${fmt(Copa.marca.t)}. Ya cuenta en la tabla de tiempos.`);
+    const am = S.vivos.filter((b) => b.hum && !b.yo).map((b) => b.n), cae = S.caidos.filter((b) => b.hum && !b.yo).map((b) => b.n);
+    if (corre) lin.push(faltan.length ? `${faltan.length === 1 ? 'Sigue corriendo' : 'Siguen corriendo'} ${this.nombres(faltan.map((b) => (b.yo ? 'tú' : b.n)))}.` : 'Ya llegaron todos.');
+    else if (S.fin) lin.push(`Campeón: ${S.campeon.n}${S.campeon.hum ? '' : ` (nivel ${S.campeon.nivel})`}. ${this.puestos(S)}`);
+    else { if (cae.length) lin.push(`${cae.length === 1 ? 'Quedó' : 'Quedaron'} fuera ${this.nombres(cae)}.`); const q = caenEn(S.vivos.length); lin.push(clasi ? 'Cuenta la mejor vuelta de cada uno.' : `Quedan ${S.vivos.length}${am.length ? `, entre ellos ${this.nombres(am)}` : ''}. En la próxima ${q === 1 ? 'cae el último' : `caen los últimos ${q}`}.`); }
+    $('#copaR .txt').textContent = lin.join(' '); if (S.vivos.includes(yo) || S.caidos.includes(yo)) Sectores.resumen($('#copaR .secs')); else $('#copaR .secs').hidden = true;
+    $('#copaR ol').innerHTML = L.map((b, i) => Copa.fila(b, i, corre ? (b.sale ? 'Corriendo' : b.v) : clasi ? b.mejor : b.t, !clasi && i >= corte)).join('');
+    const b = $('#cSeguir'); b.hidden = !this.anf || corre; b.textContent = h.e === 'fin' ? 'Otra copa con ellos' : 'Partir ya'; $('#cPasar').hidden = !(this.anf && h.e === 'pausa' && h.k < h.q - 1); Copa.verTabla(L.includes(yo));
+  },
+  puestos(S) { const L = [...S.hum].sort((a, b) => a.final - b.final); return L.length > 1 ? 'Entre ustedes: ' + L.map((b, i) => `${i + 1}.º ${b.n} (${b.final}.º)`).join(', ') + '.' : ''; },
+  cuentaAtras(ahora) {
+    const h = this.h; if (Copa.corriendo) { if (car.cps.length && !car.final) Copa.contar(car.cps.at(-1), car.cps.length - 1); return; } if (h.e === 'sala') return; const s = Math.max(1, Math.ceil((this.PAUSA - (ahora - this.desde)) / 1000)), q = h.e === 'pausa' ? `La próxima vuelta parte en ${s} s.` : h.e === 'fin' && !this.anf ? `Si ${h.L.find(([u]) => this.de(u)?.cp.h)?.[1] || 'quien la armó'} arma otra, entras solo.` : ''; const e = $('#cEspera'); if (e.textContent !== q) e.textContent = q; e.hidden = !q;
+  },
+  // ── Invitaciones ──
+  oir() {
+    const L = this.copas().filter((c) => c.h.e === 'sala'); if (this.pendiente && !this.id) { const c = L.find((q) => q.id === this.pendiente); if (c) { const id = this.pendiente; this.pendiente = null; this.vistas.add(id); conNombre(() => this.entrar(id)); } }
+    if (Red.llamada?.copa && !L.some((c) => c.id === Red.llamada.copa)) Red.llamar(null);
+    for (const c of L) if (!this.vistas.has(c.id)) { this.vistas.add(c.id); if (this.id || Copa.activa || !datos.nombre) continue; const i = traerPista(c.h.pi, c.h.m); if (i >= 0) Red.llamar({ copa: c.id, i, q: c.x.d.nombre, hora: performance.now() + 30000 }); }
+    const f = JSON.stringify(L.map((c) => [c.id, c.x.d.nombre, c.h.pi, c.h.d, c.h.L.length])); if (f !== this.fL) { this.fL = f; $('#cSalas').innerHTML = L.map((c) => `<div><span>Copa de ${esc(c.x.d.nombre)}: ${esc(PISTAS.find((p) => p.id === c.h.pi)?.nombre || 'pista nueva')}, dificultad ${c.h.d}, ${c.h.L.length === 1 ? '1 amigo' : c.h.L.length + ' amigos'}</span><button class="btn sol" data-id="${esc(c.id)}">Entrar</button></div>`).join(''); }
+  },
+  async invitar() { const l = location.origin + location.pathname.replace(/[^/]*$/, '') + '#copa=' + this.id, m = $('#sMsg'); try { await navigator.clipboard.writeText(l); m.textContent = 'Link copiado. Pégalo en el chat y entran directo a esta copa.'; } catch { m.textContent = 'Manda este link: ' + l; } },
+  porLink() { const m = /^#copa=([a-z0-9]{1,12})$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname + location.search); this.pendiente = m[1]; setTimeout(() => { if (this.pendiente && !this.id && !Copa.activa) { this.pendiente = null; conNombre(() => { Copa.menu(); $('#cMsg').textContent = 'No se encontró la copa de ese link: puede que ya haya partido o que quien la armó se haya ido.'; }); } }, 12000); },
+};
+clic('#cAmigos', () => Sala.crear()); clic('#sEmpezar', () => Sala.seguir()); clic('#sInvitar', () => Sala.invitar()); clic('#sSalir', () => ir('pistas')); $('#cSalas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { Sonido.iniciar(); Sala.entrar(b.dataset.id); } });
 // ───────────────────────── Arranque ─────────────────────────
 (async () => {
   Sonido.volE = datos.volE; Sonido.volM = datos.volM; 
   await Promise.race([Promise.all(['800 40px "Saira Extra Condensed"', '700 20px "Saira Extra Condensed"'].map((f) => document.fonts.load(f))).catch(() => {}), new Promise((r) => setTimeout(r, 2500))]);
-  await cargarMaterial(renderer); tamano(); await cargarPista(datos.pista); ir('inicio'); try { if (sessionStorage.getItem('volver')) { sessionStorage.removeItem('volver'); origen = 'inicio'; pintarAjustes(); mostrar('#ajustes'); } } catch {} Red.iniciar(); window.__listo = true; if (!window.__prueba) requestAnimationFrame(bucle); else window.__j = { cuadro, ir, correr, cargarPista, elegir, get auto() { return auto; }, get P() { return P; }, ritmo, precalentar, cal, nivel, tamano, get escalaDin() { return escalaDin; }, get mundo() { return mundo; }, car, cam, cc, datos, setP(n) { piloto = crearPiloto(P, n); return piloto; }, tick: tickCarrera, copiar, antes, dib, renderer, escena, ponerEn, PISTAS, THREE, set modo(m) { modo = m; }, get modo() { return modo; }, codigo, importar, taller, agregarPieza, abrirTaller, codigoTiempos, codigoPista, guardarTaller, CATALOGO, tiempoRef, choque, construirPista, crearDef, Red, Copa, FICHAS, get modeloActual() { return modelo; } };
+  await cargarMaterial(renderer); tamano(); await cargarPista(datos.pista); ir('inicio'); try { if (sessionStorage.getItem('volver')) { sessionStorage.removeItem('volver'); origen = 'inicio'; pintarAjustes(); mostrar('#ajustes'); } } catch {} Red.iniciar(); Sala.porLink(); window.__listo = true; if (!window.__prueba) requestAnimationFrame(bucle); else window.__j = { cuadro, ir, correr, cargarPista, elegir, get auto() { return auto; }, get P() { return P; }, ritmo, precalentar, cal, nivel, tamano, get escalaDin() { return escalaDin; }, get mundo() { return mundo; }, car, cam, cc, datos, setP(n) { piloto = crearPiloto(P, n); return piloto; }, tick: tickCarrera, copiar, antes, dib, renderer, escena, ponerEn, PISTAS, THREE, set modo(m) { modo = m; }, get modo() { return modo; }, codigo, importar, taller, agregarPieza, abrirTaller, codigoTiempos, codigoPista, guardarTaller, CATALOGO, tiempoRef, choque, construirPista, crearDef, Red, Copa, Sala, FICHAS, get modeloActual() { return modelo; } };
 })().catch((e) => { console.error(e); $('#carga').hidden = false; $('#carga b').textContent = 'No se pudo iniciar el juego'; $('#carga span').textContent = 'Necesitas un navegador con WebGL 2 (Chrome, Edge, Firefox o Safari al día) y la aceleración por hardware activada.'; });
 </script>
 </body>
