@@ -87,11 +87,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
 @media(pointer:coarse) and (orientation:portrait){#crono{bottom:auto;top:74px}#cp{bottom:auto;top:124px}#delta{top:20vh}#vel{bottom:130px}}
 @media(max-width:760px) and (max-height:560px){#tDer{top:164px}}
 .cab{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.cab>:first-child{flex:1 1 auto}.btn.pc{flex:none;width:44px;height:44px;padding:10px;display:grid;place-items:center}.btn.pc:hover{transform:none;background:#ffffff33}.btn.pc svg,#taller .btn.pc svg{width:24px;height:24px;max-height:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:miter;stroke-linecap:butt}.pc .sale,.pc.si .entra{display:none}.pc.si .sale{display:inline}
-#copa p,#copaR p{margin:0}#copa label{display:flex;gap:12px;align-items:center}#copa select{flex:1}#copaR .panel{width:min(560px,100%);overflow:hidden}#copaR h2.mal{color:#ff8a7a}#copaR ol{max-height:none;flex:1 1 auto;min-height:90px}#copaR li.cae{opacity:.55;background:#c8281c55}#copaR li.yo{outline:2px solid var(--sol);outline-offset:-2px;opacity:1}#copaR em{font:600 17px/1 var(--tit)}#copaR .novato{color:#9fd8ff}#copaR .intermedio{color:#ffd27a}#copaR .experto{color:#ff9a8c}#copaR li span{min-width:4.4em;text-align:right}
+#cNivel{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}#cNivel input[type=range]{grid-column:1/-1;margin:0;height:44px}#cNivel small{font-size:14px;color:#c9ced4}#cNum{justify-self:end;font:800 34px/1 var(--tit);width:3.1em;min-height:48px;padding:4px 8px;text-align:center;background:#0b0d10;color:#fff;border:1px solid #ffffff55;user-select:text;-webkit-user-select:text}
+#copa p,#copaR p{margin:0}#copa label{display:flex;gap:12px;align-items:center}#copa select{flex:1}#copaR .panel{width:min(560px,100%);overflow:hidden}#copaR h2.mal{color:#ff8a7a}#copaR ol{max-height:none;flex:1 1 auto;min-height:90px}#copaR li.cae{opacity:.55;background:#c8281c55}#copaR li.yo{outline:2px solid var(--sol);outline-offset:-2px;opacity:1}#copaR em{font:600 17px/1 var(--tit)}#copaR li span{min-width:4.4em;text-align:right}
 #puesto{position:absolute;right:3vw;top:4vh;text-align:right;font-weight:600;font-size:24px;line-height:1.1;background:#14171cb0;padding:8px 14px}#puesto b{font-size:46px;font-weight:800;line-height:.9}#puesto small{display:block;font-size:18px}#puesto.mal{background:#c8281ce0}
 @media(pointer:coarse){#puesto{right:auto;left:12px;top:12px;max-width:44vw;text-align:left;font-size:19px;padding:6px 10px}#puesto b{font-size:34px}#puesto small{font-size:15px}}
 @media(pointer:coarse) and (orientation:portrait){#puesto{max-width:48vw;padding:5px 8px}#puesto b{font-size:30px}#puesto small{font-size:12.5px;letter-spacing:-.01em}}
-@media(max-height:560px){#copaR h2,#copa h2{font-size:36px}#copaR .panel,#copa .panel{padding:14px 18px;gap:9px}#copa p,#copaR p{font-size:14px}}
+@media(max-height:560px){#cNivel input[type=range]{height:30px}#cNum{font-size:26px;min-height:44px;height:44px}#copa .fila{position:sticky;bottom:-14px;background:#0f1115;padding:8px 0;margin:-4px 0}#copaR h2,#copa h2{font-size:36px}#copaR .panel,#copa .panel{padding:14px 18px;gap:9px}#copa p,#copaR p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.btn,#tarjetas button{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js"}}</script>
@@ -118,7 +119,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
 </section>
 <section class="pantalla" id="fin" hidden><div class="panel"><h2></h2><div class="res"></div><p class="sig"></p><ol></ol><p id="finJuntos" role="status"></p><p id="finRed" role="status"></p><div class="fila"><button class="btn fuerte" id="bOtra">Otra vez</button><button class="btn sol" id="bSig">Siguiente</button><button class="btn" id="bPistas">Pistas</button><button class="btn" id="bCopiar">Desafiar a un amigo</button><button class="btn" id="bGrupo3">Tabla del grupo</button><button class="btn" id="bEd2">Editar pista</button></div><p id="copiado" role="status"></p></div></section>
 <section class="pantalla centro" id="copa" hidden><div class="panel"><h2>Copa</h2><p>64 pilotos en la misma pista: tú contra 63 rivales. Primero hay 3 vueltas de clasificación. Después, en cada ronda quedan fuera los más lentos, hasta que gana uno.</p>
-  <div class="seg" id="cDif" role="group" aria-label="Dificultad"></div><p id="cInfo" role="status"></p><label for="cPista">Pista <select id="cPista"></select></label><div class="fila"><button class="btn fuerte" id="cEmpezar">Empezar</button><button class="btn" id="cVolver">Volver</button></div><p>No verás fantasmas en la pista, solo tu puesto en cada control. En las rondas no se puede partir de nuevo: Reiniciar (R) te devuelve al último control.</p></div></section>
+  <div id="cNivel"><label for="cDif">Dificultad</label><input type="number" id="cNum" min="0" max="100" step="1" inputmode="numeric" aria-label="Dificultad, de 0 a 100"><input type="range" id="cDif" min="0" max="100" step="1"><small>0, muy fácil</small><small>100, casi imposible</small></div><p id="cInfo" role="status"></p><label for="cPista">Pista <select id="cPista"></select></label><div class="fila"><button class="btn fuerte" id="cEmpezar">Empezar</button><button class="btn" id="cVolver">Volver</button></div><p>No verás fantasmas en la pista, solo tu puesto en cada control. En las rondas no se puede partir de nuevo: Reiniciar (R) te devuelve al último control.</p></div></section>
 <section class="pantalla centro" id="copaR" hidden><div class="panel"><h2></h2><p class="txt" role="status"></p><ol></ol><div class="fila"><button class="btn fuerte" id="cSeguir"></button><button class="btn sol" id="cPasar">Ir a la eliminación</button><button class="btn" id="cSalir">Salir de la copa</button></div></div></section>
 <section class="pantalla centro" id="pausa" hidden><div class="panel"><h2>Pausa</h2><button class="btn fuerte" id="bSeguir">Seguir</button><button class="btn sol" id="bRe">Reiniciar</button><button class="btn" id="bPA">Ajustes y controles</button><button class="btn" id="bEd1">Editar pista</button><button class="btn" id="bSalir">Salir a las pistas</button></div></section>
 <section class="pantalla centro" id="compartir" hidden><div class="panel"><h2>Pegar código</h2><p style="margin:0">Pega lo que te mandó un amigo: su vuelta, una pista o los tiempos de su equipo.</p><textarea id="codigo" aria-label="Código" spellcheck="false"></textarea><p id="msgImp" role="status" style="margin:0"></p><div class="fila"><button class="btn fuerte" id="bCargar">Cargar código</button><button class="btn sol" id="bCopia2">Copiar mi vuelta</button><button class="btn" id="bVolverP">Volver</button></div></div></section>
@@ -1762,18 +1763,11 @@ $('#bNoEntrar').addEventListener('click', () => Red.llamar(null));
 // caen los últimos de cada ronda (4 mientras queden más de 16, 2 mientras queden más de 8 y luego 1) hasta que gana uno.
 // Los bots son solo tiempos: no se dibujan ni se simulan mientras corres, así la copa no cuesta ni un cuadro por segundo.
 const COPA_N = 64, VUELTAS_CLASI = 3;
-// ritmo: rango del tiempo normal del bot, en veces el tiempo de referencia de la pista. ruido: cuánto varía de una vuelta a otra. error: probabilidad de equivocarse.
-const TIPOS = {
-  novato: { nombre: 'Novato', ritmo: [1.03, 1.11], ruido: 0.013, error: 0.1, abandono: 0.02 },
-  intermedio: { nombre: 'Intermedio', ritmo: [0.99, 1.03], ruido: 0.007, error: 0.05, abandono: 0.008 },
-  experto: { nombre: 'Experto', ritmo: [0.973, 0.995], ruido: 0.004, error: 0.03, abandono: 0.003 },
-};
-// mezcla: probabilidad de que cada bot salga novato, intermedio o experto. extra: ajuste parejo para todos.
-const DIFICULTADES = {
-  facil: { nombre: 'Fácil', mezcla: [0.62, 0.3, 0.08], extra: 0.018 },
-  medio: { nombre: 'Medio', mezcla: [0.34, 0.42, 0.24], extra: 0.006 },
-  dificil: { nombre: 'Difícil', mezcla: [0.12, 0.36, 0.52], extra: 0.003 },
-};
+// Cada bot tiene un nivel de 0 a 100. La persona elige la dificultad y los niveles se sortean a no más de 10 puntos de ella.
+const DESVIO = 10, rangoNivel = (d) => [Math.max(0, d - DESVIO), Math.min(100, d + DESVIO)];
+// Qué significa un nivel. ritmo: su tiempo normal, en veces el tiempo de referencia de la pista. ruido: cuánto varía de una vuelta a otra. error y abandono: probabilidad por vuelta.
+const nivelBot = (n) => { const k = n / 100; return { ritmo: lerp(1.2, 0.978, k), ruido: lerp(0.016, 0.004, k), error: lerp(0.14, 0.025, k), abandono: lerp(0.02, 0.002, k) }; };
+const dificultad = (d) => (Number.isFinite(d) ? clamp(Math.round(d), 0, 100) : 50); // las copas de antes guardaban «facil», «medio» o «dificil»
 const APODOS = 'Tuerca Zorzal Chispa Pistón Rayito Cometín Bujía Turbina Canela Trueno Pelusa Bólido Mostaza Veloz Tornillo Ráfaga Cóndor Pimienta Embrague Lince Merengue Radar Chicharra Brújula Galope Mandarina Centella Volantín Pantruca Quiltro Ventisca Carburo Perdigón Tomatito Halcón Neblina Trompo Cascabel Patín Huracán Limonada Clutch Relincho Panqueque Satélite Cilindro Avellana Zigzag Torque Charquicán Guepardo Bengala Copihue Manubrio Meteoro Alfajor Diésel Cachirulo Puelche Sopaipilla Remolino Pantera Chirimoya Bocina Colibrí Terremoto Escape Garúa'.split(' ');
 const MEJORA = 0.006; // cuánto baja el tiempo de cada bot, de la primera ronda a la final: también le van agarrando la mano a la pista
 const azarN = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * Math.random()); }; // campana normal
@@ -1783,14 +1777,14 @@ function pistaDeHoy() { const d = new Date(), n = Math.floor(Date.UTC(d.getFullY
 function parcialesRef() { const c = crearAuto(P), b = crearPiloto(P, 0.85), a = V(), L = []; for (let i = 0; i < 120 * 240 && L.length < P.puertas.length; i++) { a.copy(c.p); paso(c, b(c), P, piso()); if (cruza(P, P.puertas[L.length], a, c.p)) L.push(i + 1); } const f = L.at(-1); return L.length === P.puertas.length ? L.map((x) => x / f) : P.puertas.map((g, i) => (i + 1) / P.puertas.length); }
 
 const Copa = {
-  activa: false, corriendo: false, dif: 'medio', fase: '', ronda: 0, vuelta: 0, bots: [], vivos: [], yo: null, orden: [], hist: [], puesto: 0, puestoClasi: 0, fuera: false,
+  activa: false, corriendo: false, dif: 50, fase: '', ronda: 0, vuelta: 0, bots: [], vivos: [], yo: null, orden: [], hist: [], puesto: 0, puestoClasi: 0, fuera: false,
   crearBots(dif) {
-    const D = DIFICULTADES[dif], nom = APODOS.filter((n) => claveNombre(n) !== claveNombre(miPiloto().nombre)).sort(() => Math.random() - 0.5);
-    return Array.from({ length: COPA_N - 1 }, (_, i) => { const u = Math.random(), tipo = u < D.mezcla[0] ? 'novato' : u < D.mezcla[0] + D.mezcla[1] ? 'intermedio' : 'experto', T = TIPOS[tipo]; return { n: nom[i], tipo, base: lerp(T.ritmo[0], T.ritmo[1], Math.random()) + D.extra, ruido: T.ruido * (0.7 + Math.random() * 0.6), mejor: Infinity }; });
+    const [lo, hi] = rangoNivel(dif), nom = APODOS.filter((n) => claveNombre(n) !== claveNombre(miPiloto().nombre)).sort(() => Math.random() - 0.5);
+    return Array.from({ length: COPA_N - 1 }, (_, i) => { const nivel = lo + Math.floor(Math.random() * (hi - lo + 1)), T = nivelBot(nivel); return { ...T, n: nom[i], nivel, ruido: T.ruido * (0.7 + Math.random() * 0.6), mejor: Infinity }; });
   },
   // Una vuelta de un bot: su tiempo en cada control. Infinity = no terminó.
   vueltaBot(b, ronda = this.ronda) {
-    const T = TIPOS[b.tipo], total = P.def.ref * Math.max(0.96, b.base - MEJORA * Math.min(1, ronda / 23) + b.ruido * azarN()), f = this.fr, w = f.map((x, i) => (x - (i ? f[i - 1] : 0)) * (1 + 0.012 * azarN())), s = w.reduce((a, x) => a + x, 0), m = Math.random() < T.error ? Math.floor(Math.random() * w.length) : -1, q = Math.random() < T.abandono ? Math.floor(Math.random() * w.length) : 99;
+    const total = P.def.ref * Math.max(0.96, b.ritmo - MEJORA * Math.min(1, ronda / 23) + b.ruido * azarN()), f = this.fr, w = f.map((x, i) => (x - (i ? f[i - 1] : 0)) * (1 + 0.012 * azarN())), s = w.reduce((a, x) => a + x, 0), m = Math.random() < b.error ? Math.floor(Math.random() * w.length) : -1, q = Math.random() < b.abandono ? Math.floor(Math.random() * w.length) : 99;
     let t = 0; return w.map((x, i) => { t += (x / s) * total + (i === m ? 400 + Math.random() * 2200 : 0); return i >= q ? Infinity : Math.round(t); });
   },
   async empezar(dif, id) {
@@ -1844,26 +1838,29 @@ const Copa = {
     modo = 'fin'; const f = this.fase, clasi = f === 'clasi', fin = f === 'fin', p = this.puesto, n = this.orden.length, corte = n - (this.caidos?.length || 0), nCaen = !clasi && !fin ? caenEn(this.vivos.length) : 0;
     $('#copaR h2').textContent = fin ? (this.final === 1 ? '¡Ganaste la copa!' : `Terminaste ${this.final}.º`) : clasi ? `Vas ${p}.º de ${n}` : this.ronda === 0 ? `${p}.º de ${n}` : this.vivos.length === 2 ? '¡A la final!' : `Pasas: ${p}.º de ${n}`;
     $('#copaR h2').className = fin && this.final > 1 ? 'mal' : 'bien';
-    const lin = [`${DIFICULTADES[this.dif].nombre} · ${PISTAS[datos.pista].nombre}. ${this.titulo()}.`]; if (this.ult === Infinity) lin.push('No alcanzaste a llegar antes de que se acabaran los cupos.');
+    const lin = [`Dificultad ${this.dif} · ${PISTAS[datos.pista].nombre}. ${this.titulo()}.`]; if (this.ult === Infinity) lin.push('No alcanzaste a llegar antes de que se acabaran los cupos.');
     if (this.marca) lin.push(`¡Nuevo mejor tiempo tuyo! ${fmt(this.marca.t)}${this.marca.ant ? `, antes ${fmt(this.marca.ant)}` : ''}. Ya cuenta en la tabla de tiempos.`);
-    if (fin) { lin.push(this.final === 1 ? 'Les ganaste a los 63 rivales.' : `Campeón: ${this.campeon.n} (${TIPOS[this.campeon.tipo].nombre.toLowerCase()}).`); if (this.record) lin.push('Es tu mejor resultado en esta dificultad.'); }
+    if (fin) { lin.push(this.final === 1 ? 'Les ganaste a los 63 rivales.' : `Campeón: ${this.campeon.n} (nivel ${this.campeon.nivel}).`); if (this.record) lin.push('Es tu mejor resultado en esta dificultad.'); }
     else if (clasi) lin.push('Cuenta tu mejor vuelta. En la eliminación, el puesto de clasificación desempata.'); else if (this.ronda === 0) lin.push(`Nadie quedó fuera. Desde ahora caen los últimos ${nCaen} de cada ronda.`); else lin.push(`Quedan ${this.vivos.length}. En la próxima ${nCaen === 1 ? 'cae el último' : `caen los últimos ${nCaen}`}.`);
     $('#copaR .txt').textContent = lin.join(' ');
-    $('#copaR ol').innerHTML = this.orden.map((b, i) => { const t = clasi ? b.mejor : b.t; return `<li class="${b.yo ? 'yo ' : ''}${!clasi && i >= corte ? 'cae' : ''}"><i>${i + 1}</i><b>${esc(b.n)}</b>${b.yo ? '' : `<em class="${b.tipo}">${TIPOS[b.tipo].nombre}</em>`}<span>${Number.isFinite(t) ? fmt(t) : 'No llegó'}</span></li>`; }).join('');
+    $('#copaR ol').innerHTML = this.orden.map((b, i) => { const t = clasi ? b.mejor : b.t; return `<li class="${b.yo ? 'yo ' : ''}${!clasi && i >= corte ? 'cae' : ''}"><i>${i + 1}</i><b>${esc(b.n)}</b>${b.yo ? '' : `<em>Nivel ${b.nivel}</em>`}<span>${Number.isFinite(t) ? fmt(t) : 'No llegó'}</span></li>`; }).join('');
     $('#cSeguir').textContent = fin ? 'Otra copa' : clasi && this.vuelta < VUELTAS_CLASI ? 'Otra vuelta' : clasi ? 'Empezar eliminación' : this.ronda === 0 ? 'Empezar ronda 1' : 'Siguiente ronda'; $('#cPasar').hidden = !(clasi && this.vuelta < VUELTAS_CLASI);
     $('#hud').hidden = true; $('#tactil').hidden = true; $('#puesto').hidden = true; mostrar('#copaR'); const O = $('#copaR ol'), y = $('#copaR li.yo'); O.scrollTop = Math.max(0, y.offsetTop - O.offsetTop - O.clientHeight / 2 + y.offsetHeight / 2); $('#cSeguir').focus();
   },
   salir() { this.activa = this.corriendo = false; this.fase = ''; $('#puesto').hidden = true; },
+  pintarDif() {
+    const d = datos.copaDif, [lo, hi] = rangoNivel(d), S = datos.copas || {}, s = S[d], g = Object.keys(S).filter((k) => /^\d+$/.test(k) && S[k].ganadas).map(Number); $('#cDif').value = d; if (document.activeElement !== $('#cNum')) $('#cNum').value = d;
+    $('#cInfo').textContent = `Rivales de nivel ${lo} a ${hi}, sorteados en cada copa.` + (s ? ` Con ${d}, tu mejor puesto es ${s.mejor}.º y ganaste ${s.ganadas} de ${s.jugadas}.` : '') + (g.length ? ` La más difícil que ganaste: ${Math.max(...g)}.` : '');
+  },
   menu() {
-    this.salir(); ir('pistas'); const S = datos.copas || {}; if (!DIFICULTADES[datos.copaDif]) datos.copaDif = 'medio';
-    $('#cDif').innerHTML = Object.entries(DIFICULTADES).map(([k, d]) => `<button data-k="${k}" aria-pressed="${k === datos.copaDif}">${d.nombre}</button>`).join('');
-    const d = DIFICULTADES[datos.copaDif], s = S[datos.copaDif], q = d.mezcla.map((x) => Math.round(x * 100)); $('#cInfo').textContent = `De cada 100 rivales, unos ${q[0]} son novatos, ${q[1]} intermedios y ${q[2]} expertos. Se sortean en cada copa.` + (s ? ` Tu mejor puesto: ${s.mejor}.º. Copas ganadas: ${s.ganadas} de ${s.jugadas}.` : '');
+    this.salir(); ir('pistas'); datos.copaDif = dificultad(datos.copaDif); this.pintarDif();
     const hoy = pistaDeHoy(), sel = $('#cPista').value || hoy; $('#cPista').innerHTML = PISTAS.map((p) => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${esc(p.nombre)}${p.id === hoy ? ' (pista de hoy)' : ''}</option>`).join(''); mostrar('#copa');
   },
 };
 clic('#bCopa', () => conNombre(() => Copa.menu())); clic('#bCopa2', () => Copa.menu()); clic('#cVolver', () => ir('pistas')); clic('#cSalir', () => ir('pistas')); clic('#cSeguir', () => Copa.seguir()); clic('#cPasar', () => Copa.aEliminacion());
 clic('#cEmpezar', () => Copa.empezar(datos.copaDif, $('#cPista').value));
-$('#cDif').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; datos.copaDif = b.dataset.k; guardarDatos(); Copa.menu(); $(`#cDif [data-k="${b.dataset.k}"]`).focus(); });
+$('#cDif').addEventListener('input', (e) => { datos.copaDif = dificultad(+e.target.value); $('#cNum').value = datos.copaDif; Copa.pintarDif(); }); $('#cDif').addEventListener('change', guardarDatos);
+$('#cNum').addEventListener('input', (e) => { if (e.target.value === '') return; datos.copaDif = dificultad(+e.target.value); Copa.pintarDif(); }); $('#cNum').addEventListener('change', (e) => { e.target.value = datos.copaDif; guardarDatos(); });
 // ───────────────────────── Arranque ─────────────────────────
 (async () => {
   Sonido.volE = datos.volE; Sonido.volM = datos.volM; 
