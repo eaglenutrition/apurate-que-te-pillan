@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "v1": {
+      "tabla": {
+        ".read": true,
+        "nombres": {
+          "$k": {
+            ".write": "!data.exists() && newData.exists()",
+            ".validate": "$k.matches(/^[a-z0-9_-]+$/) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 14"
+          }
+        },
+        "tiempos": {
+          "$k": {
+            ".write": "newData.exists() && (!data.exists() || newData.child('t').val() < data.child('t').val() || (newData.child('t').val() === data.child('t').val() && data.child('g').val() === false && newData.child('g').val() === true))",
+            ".validate": "$k.matches(/^[a-z0-9]+~[a-z0-9_-]+$/) && newData.child('t').isNumber() && newData.child('t').val() > 3000 && newData.child('t').val() < 600000 && newData.child('g').isBoolean() && newData.child('j').isString() && newData.child('j').val().length < 90000"
+          }
+        },
+        "pistas": {
+          "$k": {
+            ".write": "!data.exists() && newData.exists()",
+            ".validate": "$k.matches(/^[a-z0-9]+$/) && newData.child('j').isString() && newData.child('j').val().length < 8000"
+          }
+        }
+      },
+      "sala": {
+        ".read": true,
+        "$k": {
+          ".write": true,
+          ".validate": "$k.matches(/^[a-z0-9]+$/) && newData.child('e').isString() && newData.child('e').val().length < 6000 && newData.child('t').val() === now"
+        }
+      }
+    }
+  }
+}
