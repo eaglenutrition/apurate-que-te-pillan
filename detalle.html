@@ -37,6 +37,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:800;line-height:.9;margin:0}
 #lista button{display:flex;align-items:center;gap:10px;background:var(--boton);font:800 23px/1 var(--tit);text-align:left;padding:0 10px 0 0;min-height:50px;overflow:hidden}
 #lista i{align-self:stretch;width:50px;display:grid;place-items:center;background:var(--c1);color:var(--c2);font-size:25px;flex:none}
 #lista button[aria-pressed=true]{background:var(--tinta);color:var(--fondo)}
+#editor{justify-content:flex-start;pointer-events:none}#editor>*{pointer-events:auto}#eIzq{width:min(460px,42vw);height:100%;display:flex;flex-direction:column;gap:10px;overflow:auto}#eIzq h1{font-size:44px}#eIzq h3{font-size:21px;margin:4px 0 0;font-weight:600}#eIzq h3 span{font-weight:800}#eIzq p{margin:0;font-size:14px;color:#c9ced4}#eIzq>*{flex:none}#eTipos,#eMotores{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#eMotores{grid-template-columns:repeat(2,1fr)}#eTipos button,#eMotores button{background:var(--boton);font:700 18px/1.05 var(--tit);min-height:44px;padding:4px 6px}#eIzq [aria-pressed=true]{background:var(--tinta);color:var(--fondo)}#eColores{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}#eColores button{min-height:44px;padding:0;border:2px solid #ffffff40;background:linear-gradient(135deg,var(--c1) 68%,var(--c2) 68%)!important}#eColores [aria-pressed=true]{outline:3px solid #fff;outline-offset:1px;border-color:#101216}#eIzq .fila{position:sticky;bottom:-26px;background:#0f1115;padding:8px 0 10px}#bAuto2{margin-top:12px;text-shadow:none;background:#14171cd0}
 #ficha{align-self:flex-end;margin:0 5vw 7vh 0;display:flex;align-items:center;gap:20px;color:#fff;text-shadow:0 2px 14px #000a}
 #ficha .num{font:800 104px/.8 var(--tit);background:var(--c1);color:var(--c2);padding:14px 24px 18px;text-shadow:none;}
 #ficha h2{font-size:clamp(52px,7vw,96px)}#ficha p{margin:8px 0 0;font-size:19px}
@@ -80,9 +81,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
 #inicio .red{margin:0 0 20px;font-size:16px;max-width:46em}#pistas .red{color:#fff;margin:0;padding:8px 4vw;width:100%;background:#0f1115a0;text-shadow:0 1px 8px #000c;}.red::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#8d949c;margin-right:8px}.red.viva::before{background:#46c37b}#fin ol{min-height:74px}#finJuntos,#finRed{margin:0}#finRed{color:#8fd6ac}#finRed.mal{color:#ffc46b}#finJuntos:empty{display:none}
 #llamada{position:fixed;z-index:8;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#0f1115ee;padding:10px 12px 10px 18px;max-width:96vw}#llamada .btn{font-size:20px;padding:8px 14px;flex:none}
 @media(max-width:900px){#tarjetas{display:flex;overflow-x:auto;padding-top:10px;scroll-snap-type:x mandatory}#tarjetas button{flex:0 0 190px;scroll-snap-align:start;min-height:210px}#tarjetas svg{max-height:86px}#pistas .panel{grid-template-columns:minmax(0,1fr);gap:14px}ol{max-height:130px}}
-@media(max-width:760px),(orientation:portrait){#garaje{flex-direction:column-reverse;justify-content:flex-start}#gIzq{width:100%;height:auto;max-height:56%;clip-path:none;padding:16px}#gIzq h1{font-size:34px}#lista button{min-height:44px;font-size:20px}#lista i{width:42px}#ficha{align-self:flex-start;margin:16px 16px auto}#ficha .num{font-size:58px;padding:8px 18px 11px}#ficha h2{font-size:50px}#fin{align-items:flex-end;padding:0}#fin .panel{width:100%}#fin h2{font-size:64px}}
+@media(max-width:760px),(orientation:portrait){#editor{align-items:flex-end}#eIzq{width:100%;height:58%;padding:14px 16px}#eIzq h1{font-size:30px}#eIzq .fila{bottom:-14px}#garaje{flex-direction:column-reverse;justify-content:flex-start}#gIzq{width:100%;height:auto;max-height:56%;clip-path:none;padding:16px}#gIzq h1{font-size:34px}#lista button{min-height:44px;font-size:20px}#lista i{width:42px}#ficha{align-self:flex-start;margin:16px 16px auto}#ficha .num{font-size:58px;padding:8px 18px 11px}#ficha h2{font-size:50px}#fin{align-items:flex-end;padding:0}#fin .panel{width:100%}#fin h2{font-size:64px}}
 @media(max-width:760px),(orientation:portrait){#tIzq{right:0;bottom:auto;width:100%;padding:12px 14px;gap:8px}#tIzq h1{display:none}#tIzq label{font-size:14px}#tPal{display:flex;overflow-x:auto}#tPal button{flex:0 0 78px}#tDer{top:184px;right:12px}#tDer .btn,#tAbajo .btn{font-size:19px;padding:8px 14px}#tAbajo{left:0;padding:10px 14px 14px;border:0}#pistas .arriba{flex-direction:column}#pistas .arriba .btn{font-size:20px;padding:8px 16px}}
-@media(max-height:560px){#taller h1{display:none}#tIzq{gap:6px;padding:10px}#tIzq label{font-size:13px;gap:0}#tAbajo{padding:6px 14px 8px;gap:4px}#tAbajo .btn,#tDer .btn{font-size:18px;padding:6px 14px}#pistas .arriba .btn{font-size:20px;padding:8px 16px}#gIzq{width:52vw;gap:8px;padding-top:12px;padding-bottom:12px}#gIzq h1{font-size:32px}#lista{grid-template-columns:1fr 1fr 1fr}#lista button{min-height:44px;font-size:18px;gap:7px;padding:0}#lista i{width:32px;font-size:18px}#pistas .arriba{padding:10px 4vw}#pistas h1{font-size:34px}#ficha .num{font-size:60px}#tarjetas button{min-height:150px}#tarjetas svg{max-height:50px}#fin h2{font-size:54px}#cuenta{font-size:100px;top:14vh}#inicio p{margin:10px 0;font-size:16px}#inicio .red{margin:0 0 10px;font-size:14px}#inicio .btn{font-size:20px;padding:8px 16px}}
+@media(max-height:560px){#ficha>div+div{display:flex;gap:18px;align-items:center}#ficha p{display:none}#ficha #bAuto2{margin:0}#eIzq{width:54vw;height:100%;padding:12px 16px;gap:7px}#eIzq h1{font-size:28px}#eIzq .fila{bottom:-12px}#taller h1{display:none}#tIzq{gap:6px;padding:10px}#tIzq label{font-size:13px;gap:0}#tAbajo{padding:6px 14px 8px;gap:4px}#tAbajo .btn,#tDer .btn{font-size:18px;padding:6px 14px}#pistas .arriba .btn{font-size:20px;padding:8px 16px}#gIzq{width:52vw;gap:8px;padding-top:12px;padding-bottom:12px}#gIzq h1{font-size:32px}#lista{grid-template-columns:1fr 1fr 1fr}#lista button{min-height:44px;font-size:18px;gap:7px;padding:0}#lista i{width:32px;font-size:18px}#pistas .arriba{padding:10px 4vw}#pistas h1{font-size:34px}#ficha .num{font-size:60px}#tarjetas button{min-height:150px}#tarjetas svg{max-height:50px}#fin h2{font-size:54px}#cuenta{font-size:100px;top:14vh}#inicio p{margin:10px 0;font-size:16px}#inicio .red{margin:0 0 10px;font-size:14px}#inicio .btn{font-size:20px;padding:8px 16px}}
 @media(pointer:coarse){#mapa{bottom:auto;top:12px;width:104px}#vel{bottom:120px}#crono{font-size:38px;bottom:14px;padding:2px 16px 4px}#cp{bottom:66px}}
 @media(pointer:coarse) and (orientation:portrait){#crono{bottom:auto;top:74px}#cp{bottom:auto;top:124px}#delta{top:20vh}#vel{bottom:130px}}
 @media(max-width:760px) and (max-height:560px){#tDer{top:164px}}
@@ -116,10 +117,13 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0}dt{font:800
 </section>
 <section class="pantalla" id="garaje" hidden>
   <div class="panel" id="gIzq"><h1>¿Quién corre?</h1><form id="fNombre"><label for="nombre">Escribe tu nombre</label><input id="nombre" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="nMsg"><p id="nMsg" role="status"></p><div class="fila"><button type="button" class="btn" id="bAtras1">Volver</button><button class="btn fuerte" id="bElegir">Listo</button></div></form><p id="yaHay">O elige el tuyo si ya corriste:</p><div id="lista"></div></div>
-  <div id="ficha"><div class="num"></div><div><h2></h2><p></p></div></div>
+  <div id="ficha"><div class="num"></div><div><h2></h2><p></p><button class="btn" id="bAuto2">Editar auto</button></div></div>
+</section>
+<section class="pantalla" id="editor" hidden>
+  <div class="panel" id="eIzq"><h1>Tu vehículo</h1><h3>Auto: <span id="eA"></span></h3><div id="eTipos"></div><h3>Color: <span id="eC"></span></h3><div id="eColores"></div><h3>Motor: <span id="eM"></span></h3><div id="eMotores"></div><p>Todos los autos corren igual. Cambian la forma, el color y el sonido.</p><div class="fila"><button class="btn" id="eAzar">Al azar</button><button class="btn fuerte" id="eListo">Listo</button></div></div>
 </section>
 <section class="pantalla" id="pistas" hidden>
-  <div class="arriba"><h1>Elige la pista</h1><div class="fila"><button class="btn sol" id="bCopa2">Copa</button><button class="btn" id="bCrear2">Crear pista</button><button class="btn" id="bGrupo2">Tabla del grupo</button><button class="btn" id="bAtras2">Cambiar nombre</button></div></div>
+  <div class="arriba"><h1>Elige la pista</h1><div class="fila"><button class="btn sol" id="bCopa2">Copa</button><button class="btn" id="bCrear2">Crear pista</button><button class="btn" id="bGrupo2">Tabla del grupo</button><button class="btn" id="bAuto">Editar auto</button><button class="btn" id="bAtras2">Cambiar nombre</button></div></div>
   <p class="red"></p>
   <div class="panel"><div id="tarjetas"></div><div><div id="tabla"></div><div class="fila chicos"><button class="btn" id="bEditar"></button><button class="btn" id="bMandar">Compartir pista</button><button class="btn" id="bBorrar">Borrar</button></div><p id="pMsg" role="status"></p></div><div class="pie"><label for="rival">Fantasma rival <select id="rival"></select></label><button class="btn" id="bImp">Pegar código</button><button class="btn sol" id="bJuntos" hidden>Correr juntos</button><button class="btn fuerte" id="bCorrer">Correr</button></div></div>
 </section>
@@ -1091,7 +1095,7 @@ const claveNombre = (n) => n.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase
 const nombreOk = (n) => { if (typeof n !== 'string' || n.length > 60) return ''; const s = n.normalize('NFC').replace(/\s+/g, ' ').trim(); return s.length <= NOMBRE_MAX && /^[\p{Script=Latin}\d -]+$/u.test(s) && /[\p{L}\d]/u.test(s) ? s : ''; }; // solo letras, números, espacio y guion
 const buscarPiloto = (n) => { const s = nombreOk(n), k = s && claveNombre(s); return s ? PILOTOS.find((p) => p.clave === k) : undefined; };
 function crearPinta(nombre) { const clave = claveNombre(nombre); let h = 2166136261; for (const c of clave) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h >>>= 0; return { ...PINTAS[h % PINTAS.length], nombre, clave, num: String(1 + ((h >>> 8) % 99)) }; }
-function sumarPiloto(n) { const ya = buscarPiloto(n); if (ya) return ya; const s = nombreOk(n); if (!s || PILOTOS.length >= 1000) return null; const p = crearPinta(s); PILOTOS.push(p); return p; }
+function sumarPiloto(n) { const ya = buscarPiloto(n); if (ya) return ya; const s = nombreOk(n); if (!s || PILOTOS.length >= 1000) return null; const p = crearPinta(s), a = autoOk(datos.autos[p.clave]); if (a) vestir(p, a); PILOTOS.push(p); return p; }
 const INVITADO = crearPinta('Invitado'); // el auto que se ve antes de que alguien escriba su nombre
 const RUEDA = 0.36, EJE = 1.32, VIA = 0.86;
 const ESC = 0.93, CENTRO = [0.9755, 0.3838, 1.4857], DZ = -0.086;
@@ -1102,9 +1106,9 @@ const tonoAro = (d) => (d.mate ? '#24262b' : ['#ffffff', '#f6ead0', '#8b929e'].i
 // Carrocería de un auto deportivo real escaneado, con la pintura de cada piloto
 function materialesAuto(d, noche, lejos) {
   const f = (k, b) => (lejos ? {} : reflejo(k, b)), env = lejos ? 1 : 0.5, T = THREE.MeshPhysicalMaterial, pin = (c, iri) => mat({ color: C(c).lerp(C('#000'), 0.3), metalness: d.mate ? 0.5 : 0.3, roughness: d.mate ? 0.46 : 0.38, clearcoat: d.mate ? 0.2 : 1, clearcoatRoughness: d.mate ? 0.42 : 0.03, envMapIntensity: env, ...(iri ? { iridescence: 0.7, iridescenceIOR: 1.6, iridescenceThicknessRange: [180, 420] } : {}) }, { ...f(d.mate ? 0.4 : 1, d.mate ? 0.04 : 0.05) }, T);
-  const goma = (n) => mat({ color: '#1b1b1c', roughness: 0.92, normalMap: FOTO[n], normalScale: new THREE.Vector2(1, 1), envMapIntensity: 0.6 });
+  const goma = (n) => mat({ color: '#1b1b1c', roughness: 0.92, ...(d.tipo ? {} : { normalMap: FOTO[n], normalScale: new THREE.Vector2(1, 1) }), envMapIntensity: 0.6 });
   return {
-    pint1: pin(d.c1, d.iri), pint2: pin(d.c2 === '#f4f7ff' || d.mate ? '#16181d' : d.c2, false), vidrio: mat({ color: '#0a0d10', metalness: 0, roughness: 0.03, transparent: true, opacity: 0.62, envMapIntensity: 0.6 }, f(1.6, 0.06), T),
+    pint1: pin(d.c1, d.iri), pint2: pin(d.c2 === '#f4f7ff' || (d.mate && !d.tipo) ? '#16181d' : d.c2, false), vidrio: mat({ color: '#0a0d10', metalness: 0, roughness: 0.03, transparent: true, opacity: d.tipo ? 0.9 : 0.62, envMapIntensity: 0.6 }, f(1.6, 0.06), T),
     negro: mat({ color: '#0d0e10', roughness: 0.55, envMapIntensity: 0.6 }), mec: mat({ color: '#0a0a0b', roughness: 0.8 }), int1: mat({ color: '#1a1a1c', roughness: 0.75 }), int3: mat({ color: C(d.c1).lerp(C('#2a2320'), 0.55), roughness: 0.6 }), metal: mat({ color: '#9a9da2', metalness: 0.95, roughness: 0.3 }),
     placa: mat({ map: lejos ? null : placa(d), color: '#e9e9e4', roughness: 0.5 }), espejo: mat({ color: '#dfe3e8', metalness: 1, roughness: 0.04 }, f(0.7, 0.8)), senal: mat({ color: '#8a3b06', emissive: '#ff7a10', emissiveIntensity: 0.25, roughness: 0.2 }),
     faro: mat({ color: '#e8f1ff', emissive: '#e8f0ff', emissiveIntensity: noche ? 9 : 3, roughness: 0.1 }), freno: mat({ color: '#5a0508', emissive: '#ff1218', emissiveIntensity: 1.2, roughness: 0.2 }),
@@ -1114,21 +1118,27 @@ function materialesAuto(d, noche, lejos) {
 // Las ruedas rápidas se ven borrosas, como en una filmación; el giro dibujado tiene tope para que no parezca ir al revés
 const geoBorroso = new THREE.CircleGeometry(0.292, 48).rotateY(Math.PI / 2); geoBorroso.compartida = true;
 const giroVisible = (v) => 15 * Math.tanh(v / RUEDA / 15);
+// Mallas de cada tipo de auto, una por material; el tipo 0 es el escaneado
+function geoAuto(d, n) {
+  if (!d.tipo) return GEO[n]; const m = modeloDe(d.tipo); if (m.listo) return m.listo; const j = (T) => Object.fromEntries(Object.entries(T).map(([k, q]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(q.p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(q.n, 3, true)); g.setIndex(new THREE.BufferAttribute(q.i, 1)); g.compartida = true; return [k, g]; }));
+  m.listo = { ...j(m.cuerpo), ...j(m.del) }; Object.defineProperties(m.listo, { tras: { value: j(m.tras) }, medidas: { value: m } }); m.cuerpo = m.del = m.tras = null; return m.listo;
+}
 function armarAuto(geo, M, caja, G, sombra) {
-  const pon = (k, padre, m = M[k]) => { const e = new THREE.Mesh(geo[k], m); e.castShadow = sombra && k !== 'vidrio'; e.receiveShadow = true; if (k === 'vidrio') e.renderOrder = 6; padre.add(e); return e; }, ruedas = [];
+  const pon = (k, padre, m = M[k], de = geo) => { const e = new THREE.Mesh(de[k], m); e.castShadow = sombra && k !== 'vidrio'; e.receiveShadow = true; if (k === 'vidrio') e.renderOrder = 6; padre.add(e); return e; }, ruedas = [];
   const cu = new THREE.Group(); cu.scale.setScalar(ESC); cu.position.z = DZ * ESC; caja.add(cu); for (const k in geo) if (!k.startsWith('r_') && k !== 'placa') pon(k, cu);
+  if (geo.medidas) { const [y, z] = geo.medidas.placa, e = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.16), M.placa); e.rotation.y = Math.PI; e.position.set(0, y, z - 0.03); cu.add(e); }
   if (geo.placa) { const b = FICHAS.coche.placa, e = new THREE.Mesh(new THREE.PlaneGeometry(b.mx[0] - b.mn[0], (b.mx[1] - b.mn[1]) * 1.25), M.placa); e.rotation.y = Math.PI; e.position.set(0, (b.mn[1] + b.mx[1]) / 2, b.mn[2] - 0.012); cu.add(e); }
-  for (const [x, y, z] of [[0.9755, 0.3838, 1.4857], [-0.9767, 0.3838, 1.4857], [0.9825, 0.3838, -1.314], [-0.9817, 0.3838, -1.314]]) {
+  const q = geo.tras && geo.medidas; for (const [x, y, z] of q ? [[q.x, q.yD, q.zD], [-q.x, q.yD, q.zD], [q.x, q.yT, q.zT], [-q.x, q.yT, q.zT]] : [[0.9755, 0.3838, 1.4857], [-0.9767, 0.3838, 1.4857], [0.9825, 0.3838, -1.314], [-0.9817, 0.3838, -1.314]]) {
     const p = new THREE.Group(), gi = new THREE.Group(), fijo = new THREE.Group(), lado = new THREE.Group(); lado.scale.setScalar(ESC); if (x < 0) lado.rotation.y = Math.PI; p.add(lado); lado.add(gi, fijo); p.position.set(x * ESC, y * ESC, (z + DZ) * ESC); G.add(p);
-    for (const k of ['r_aro', 'r_aro2', 'r_disco', 'r_lado', 'r_goma', 'r_pinza']) { const e = pon(k, k === 'r_pinza' ? fijo : gi, k === 'r_disco' ? M.disco : M[k]); e.updateMatrix(); }
+    for (const k of ['r_aro', 'r_aro2', 'r_disco', 'r_lado', 'r_goma', 'r_pinza']) { const de = z < 0 && geo.tras ? geo.tras : geo; if (!de[k]) continue; const e = pon(k, k === 'r_pinza' ? fijo : gi, k === 'r_disco' ? M.disco : M[k], de); e.updateMatrix(); }
     if (M.borroso) { const e = new THREE.Mesh(geoBorroso, M.borroso); e.position.x = 0.112; e.renderOrder = 7; lado.add(e); }
-    ruedas.push({ p, gi, del: z > 0, s: x < 0 ? -1 : 1 });
+    ruedas.push({ p, gi, y: y * ESC, del: z > 0, s: x < 0 ? -1 : 1 });
   }
   return ruedas;
 }
 const soltar = (G) => G.traverse((o) => { if (o.geometry && !o.geometry.compartida) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { m.map?.dispose(); m.dispose(); }); });
 function crearModelo(d, noche) {
-  const G = new THREE.Group(), caja = new THREE.Group(), M = materialesAuto(d, noche); M.borroso = mat({ color: C(tonoAro(d)).multiplyScalar(0.55), metalness: 0.7, roughness: 0.5, transparent: true, opacity: 0, depthWrite: false }); G.add(caja); const ruedas = armarAuto(GEO.coche, M, caja, G, true), z0 = 2.2;
+  const G = new THREE.Group(), caja = new THREE.Group(), M = materialesAuto(d, noche); M.borroso = mat({ color: C(tonoAro(d)).multiplyScalar(0.55), metalness: 0.7, roughness: 0.5, transparent: true, opacity: 0, depthWrite: false }); G.add(caja); const ruedas = armarAuto(geoAuto(d, 'coche'), M, caja, G, true), z0 = 2.2;
   const so = new THREE.Mesh(new THREE.PlaneGeometry(3, 5.6).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, uniforms: { k: { value: 1 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 vUv; uniform float k; void main(){ vec2 p = abs(vUv-.5)*vec2(3.,5.6)-vec2(.62,1.75); float d = length(max(p,0.)); gl_FragColor = vec4(0.,0.,0.,smoothstep(.75,.0,d)*.8*k); }' })); so.position.y = 0.03; so.renderOrder = 3; G.add(so);
   let foco; if (noche) { foco = new THREE.SpotLight('#e6eeff', 900 * noche, 130, 0.5, 0.65, 1.7); foco.position.set(0, 0.7, z0 - 0.1); foco.target.position.set(0, -1.2, z0 + 22); G.add(foco, foco.target); }
   const st = { giro: 0, cab: 0, ala: 0, alt: 0, va: 0, dir: 0, calor: 0 };
@@ -1139,7 +1149,7 @@ function crearModelo(d, noche) {
       st.giro += giroVisible(c.vel) * dt; M.borroso.opacity = 0.62 * smooth((Math.abs(c.vel) - 7) / 16); M.borroso.visible = M.borroso.opacity > 0.01; st.dir = damp(st.dir, c.dir * 0.3, 16, dt); const ac = clamp((c.vel - (st.v ?? c.vel)) / Math.max(dt, 0.004), -40, 40); st.v = c.vel;
       st.cab = damp(st.cab, clamp(-ac * 0.0007, -0.022, 0.022), 7, dt); st.ala = damp(st.ala, -c.dir * clamp(Math.abs(c.vel) / 60) * 0.035, 7, dt); if (c.golpe > 0.35 && c.suelo) st.va = -c.golpe * 1.4; st.va += (-st.alt * 190 - st.va * 15) * dt; st.alt = clamp(st.alt + st.va * dt, -0.05, 0.05);
       caja.rotation.set(st.cab, 0, st.ala); caja.position.y = st.alt + (c.suelo ? Math.sin(st.giro * 0.9) * 0.0016 * clamp(Math.abs(c.vel) / 30) : 0.03);
-      for (const r of ruedas) { r.p.rotation.y = r.del ? -st.dir : 0; r.gi.rotation.x = st.giro * r.s; r.p.position.y = damp(r.p.position.y, CENTRO[1] * ESC - (c.suelo ? 0 : 0.09), 14, dt); }
+      for (const r of ruedas) { r.p.rotation.y = r.del ? -st.dir : 0; r.gi.rotation.x = st.giro * r.s; r.p.position.y = damp(r.p.position.y, r.y - (c.suelo ? 0 : 0.09), 14, dt); }
       M.freno.emissiveIntensity = c.freno > 0.1 ? 9 : 1.2; st.calor = damp(st.calor, c.freno > 0.1 && c.vel > 15 ? 3 : 0, c.freno > 0.1 ? 2 : 0.8, dt); M.disco.emissiveIntensity = st.calor;
       so.material.uniforms.k.value = c.suelo ? 1 : 0;
     },
@@ -1149,14 +1159,183 @@ function crearModelo(d, noche) {
 
 // Autos de los demás: `solido` para quien corre en vivo, translúcido para los fantasmas
 function crearFantasma(d, color, solido) {
-  const G = new THREE.Group(), caja = new THREE.Group(), k = d.c1 ? d : { nombre: d.nombre, c1: '#c9a24a', c2: '#17171b', c3: '#1c1c20' }, M = materialesAuto(k, 0, true); G.add(caja); const ruedas = armarAuto(GEO.coche_lejos, M, caja, G, !!solido);
+  const G = new THREE.Group(), caja = new THREE.Group(), k = d.c1 ? d : { nombre: d.nombre, c1: '#c9a24a', c2: '#17171b', c3: '#1c1c20' }, M = materialesAuto(k, 0, true); G.add(caja); const ruedas = armarAuto(geoAuto(d, 'coche_lejos'), M, caja, G, !!solido);
   if (!solido) for (const m of Object.values(M)) { m.transparent = true; m.opacity = 0.42; m.envMapIntensity = 0.7; }
   const et = new THREE.Sprite(new THREE.SpriteMaterial({ map: lienzo(256, 64, (c) => { c.font = '700 40px "Saira Extra Condensed", "Arial Narrow", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 6; c.strokeStyle = 'rgba(15,12,20,.7)'; c.strokeText(d.nombre, 128, 34); c.fillStyle = '#fff'; c.fillText(d.nombre, 128, 34); }), transparent: true, depthWrite: false, fog: false })); et.scale.set(2.4, 0.6, 1); et.position.y = 1.85; G.add(et); et.renderOrder = 12;
   return { G, M, et, ruedas, liberar() { soltar(G); } };
 }
+// ───────────────────────── Los autos ─────────────────────────
+// Diseños propios hechos con fórmulas, sin archivos que descargar. El primero es el auto escaneado de siempre; todos rinden igual.
+// Cada modelo se arma la primera vez que alguien lo usa y se guarda en GEO.
+const AUTOS = ['Deportivo', 'Óvalo', 'Rally', 'Clásico', 'Monoplaza', 'Prototipo', 'Camioneta', 'Todoterreno', 'Arenero', 'Compacto', 'Furgón', 'Hot rod', 'Descapotable', 'Camión', 'Cuña'];
+// Pinturas: nombre, color principal, color de detalles, color del número y si es mate
+const COLORES = [
+  ['Rojo', '#c4161c', '#fff2dc', '#fff2dc'], ['Naranja', '#ff6a00', '#17171b', '#17171b'], ['Amarillo', '#ffc400', '#17171b', '#3a1f12'], ['Lima', '#a4d41c', '#14351a', '#14351a'], ['Verde', '#2f9e3a', '#ffffff', '#ffffff'],
+  ['Verde inglés', '#0d4a33', '#d9b25a', '#f6ead0'], ['Turquesa', '#0a9a94', '#f6ead0', '#ffffff'], ['Celeste', '#5db8ec', '#ffffff', '#10243a'], ['Azul', '#1747d1', '#ffffff', '#ffffff'], ['Azul noche', '#121f45', '#25d6ff', '#25d6ff'],
+  ['Morado', '#6a2bd1', '#b8f03a', '#ffffff'], ['Lila', '#b79be8', '#3b2560', '#2a1a48'], ['Rosado', '#ff8fb4', '#ffffff', '#5b0f3c'], ['Fucsia', '#d6226f', '#ffe3ef', '#ffffff'], ['Burdeo', '#5a0f1f', '#d9b25a', '#f6ead0'],
+  ['Café', '#5a3420', '#f6ead0', '#f6ead0'], ['Arena', '#cdb68a', '#3a2a1a', '#3a2a1a'], ['Blanco', '#f3f1f4', '#c4161c', '#22242c'], ['Plata', '#9aa1aa', '#1c1d20', '#14161a'], ['Negro mate', '#1d2026', '#8b929e', '#e8edf5', 1],
+];
+// El auto que cada persona eligió: [tipo, color, motor, minuto en que lo eligió]. Entre dos equipos vale la elección más nueva.
+const autoOk = (a) => (Array.isArray(a) && a.length === 4 && a.every(Number.isInteger) && a[0] >= 0 && a[0] < AUTOS.length && a[1] >= -1 && a[1] < COLORES.length && a[2] >= 0 && a[2] < MOTORES.length && a[3] >= 0 && a[3] < Date.now() / 60000 + 1500 ? a : null);
+function vestir(p, a) { // color -1: conserva los colores que salen de su nombre
+  const c = COLORES[a[1]]; if (p.auto && p.auto.join() === a.join()) return; if (!p.base) p.base = { c1: p.c1, c2: p.c2, c3: p.c3, txt: p.txt, mate: p.mate, iri: p.iri };
+  Object.assign(p, c ? { c1: c[1], c2: c[2], c3: '#8d9096', txt: c[3], mate: c[4] || 0, iri: 0 } : p.base, { auto: a, tipo: a[0], ver: (p.ver || 0) + 1 });
+}
+function recibirAuto(p, a) { if (!autoOk(a) || !p?.clave || (datos.autos[p.clave]?.[3] ?? -1) >= a[3]) return false; datos.autos[p.clave] = [...a]; vestir(p, a); return true; }
+function modeloDe(tipo) { return (GEO.autos ||= {})[tipo] ||= piezasAuto(tipo); }
+function piezasAuto(tipo) {
+  const cuerpo = {}, del = {}, tras = {}; let D = cuerpo; const R = { yD: 0.3838, yT: 0.3838, zD: 1.4857, zT: -1.314, x: 0.98, placa: [0.4, -2.3] };
+  // Cuadrilátero que mira hacia `f`; con `esp` agrega también el del otro lado del auto
+  const tri = (k, a, b, c, f) => { const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; if (Math.hypot(...n) < 1e-7) return; (D[k] ||= []).push(n[0] * f[0] + n[1] * f[1] + n[2] * f[2] < 0 ? [a, c, b] : [a, b, c]); };
+  const cuad = (k, a, b, c, d, f, esp = true) => { tri(k, a, b, c, f); tri(k, a, c, d, f); if (esp) { const m = (p) => [-p[0], p[1], p[2]]; tri(k, m(a), m(b), m(c), m(f)); tri(k, m(a), m(c), m(d), m(f)); } };
+  const caja = (k, x0, x1, y0, y1, z0, z1, esp = true) => { const p = (i, j, l) => [i ? x1 : x0, j ? y1 : y0, l ? z1 : z0]; for (const [e, f] of [[0, -1], [0, 1], [1, -1], [1, 1], [2, -1], [2, 1]]) { const h = f > 0 ? 1 : 0, q = (i, j) => { const v = [i, j]; v.splice(e, 0, h); return p(...v); }, n = [0, 0, 0]; n[e] = f; cuad(k, q(0, 0), q(1, 0), q(1, 1), q(0, 1), n, esp); } };
+  const tubo = (k, a, b, r, seg = 6, r2 = r, esp = true) => {
+    const e = b.map((v, i) => v - a[i]), L = Math.hypot(...e), z = e.map((v) => v / L), s = Math.abs(z[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], cr = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; let x = cr(s, z); const l = Math.hypot(...x); x = x.map((v) => v / l); const y = cr(z, x), en = (c, R, t) => c.map((v, i) => v + R * (Math.cos(t) * x[i] + Math.sin(t) * y[i]));
+    for (let i = 0; i < seg; i++) { const t0 = (i / seg) * 6.28319, t1 = ((i + 1) / seg) * 6.28319, tm = (t0 + t1) / 2; cuad(k, en(a, r, t0), en(a, r, t1), en(b, r2, t1), en(b, r2, t0), en([0, 0, 0], 1, tm), esp); cuad(k, b, en(b, r2, t0), en(b, r2, t1), b, z, esp); cuad(k, a, en(a, r, t0), en(a, r, t1), a, z.map((v) => -v), esp); }
+  };
+  const curva = (T) => (z) => { let i = 0; while (i < T.length - 2 && z < T[i + 1][0]) i++; const [z0, a] = T[i], [z1, b] = T[i + 1]; return lerp(a, b, smooth((z0 - z) / (z0 - z1))); }; // tabla de adelante hacia atrás
+  // Une secciones: cada una es una lista de puntos [x, y] recorrida desde el centro hacia afuera y abajo
+  const unir = (S, roles, z) => { for (let s = 0; s < S.length - 1; s++) for (let i = 0; i < roles.length; i++) { const a = S[s][i], b = S[s][i + 1], c = S[s + 1][i + 1], d = S[s + 1][i], f = [-(b[1] - a[1]) - (c[1] - d[1]), b[0] - a[0] + c[0] - d[0], 0]; cuad(roles[i], [...a, z[s]], [...b, z[s]], [...c, z[s + 1]], [...d, z[s + 1]], f); } };
+  const tri2 = (k, a, b, c, f) => { const m = (p) => [-p[0], p[1], p[2]]; tri(k, a, b, c, f); tri(k, m(a), m(b), m(c), f); }; // triángulo y su reflejo
+  // Carrocería: seis tablas [z, valor] de adelante hacia atrás dan ancho, hombro (canto lateral), lomo (centro) y ceja (borde de arriba)
+  const casco = (o) => {
+    const fn = (T) => (T ? (Array.isArray(T) ? curva(T) : () => T) : null), an = fn(o.an), ho = fn(o.ho), lo = fn(o.lo), ce = fn(o.ce), za = o.lo[0][0], zb = o.lo.at(-1)[0], ra = o.arco ?? 0.46, pi = o.piso ?? 0.21, arcos = ra ? [[R.zD, R.yD], [R.zT, R.yT]] : [];
+    const bajo = (z) => Math.max(pi, z < zb + 0.45 ? lerp(pi, pi + 0.11, (zb + 0.45 - z) / 0.45) : 0, ...arcos.map(([c, y]) => (Math.abs(z - c) < ra ? y + Math.sqrt(ra * ra - (z - c) ** 2) : 0)));
+    const z = [...new Set([za, zb, ...(o.zs || []), ...o.lo.map((p) => p[0]), ...arcos.flatMap(([c]) => [1, 0.985, 0.92, 0.78, 0.55, 0.28, 0, -0.28, -0.55, -0.78, -0.92, -0.985, -1].map((k) => c + k * ra)), ...Array.from({ length: 9 }, (_, i) => lerp(za, zb, (i + 1) / 10))])].filter((q) => q <= za && q >= zb).sort((a, b) => b - a).filter((q, i, L) => !i || L[i - 1] - q > 0.004);
+    const S = z.map((q) => { const x = an(q), b = bajo(q), h = Math.max(ho(q), b + 0.03), m = Math.min(h - 0.01, Math.max(o.zoc ?? 0.42, b + 0.015)), y = lo(q), i = Math.min(o.ins ?? 0.24, x * 0.4), l = Math.min(o.fr ?? 0.24, x * 0.35); return [[0, y], [l, y], [x - i, y], [x - Math.min(0.07, i * 0.5), Math.max(ce ? ce(q) : y - 0.015, h + 0.02)], [x, h], [x, m], [x - 0.02, b], [Math.min(0.6, x * 0.6), b]]; });
+    const rol = [o.franja || 'pint1', 'pint1', o.k2 || 'pint1', 'pint1', 'pint1', o.zocalo || 'pint2', 'mec']; if (o.hueco) { const [h0, h1] = o.hueco; for (const [a, b, r] of [[0, z.findIndex((q) => q <= h0), rol], [z.findIndex((q) => q <= h0), z.findLastIndex((q) => q >= h1), ['negro', 'negro', 'negro', 'pint1', 'pint1', o.zocalo || 'pint2', 'mec']], [z.findLastIndex((q) => q >= h1), z.length - 1, rol]]) unir(S.slice(a, b + 1), r, z.slice(a, b + 1)); } else unir(S, rol, z);
+    for (const [F, q, f] of [[S[0], za, 1], [S.at(-1), zb, -1]]) { const c = [0, (F[0][1] + F[7][1]) / 2, q]; for (let i = 0; i < 7; i++) tri2('pint1', c, [...F[i], q], [...F[i + 1], q], [0, 0, f]); tri2('pint1', c, [...F[7], q], [0, F[7][1], q], [0, 0, f]); }
+    if (ra) { const alto = Math.min(...arcos.map(([, y]) => y)) + 0.2, q = z.find((k) => lo(k) > alto + 0.06); caja('mec', 0, 0.6, pi - 0.01, alto, Math.max(zb + 0.12, R.zT - 0.6), Math.min(q, R.zD + 0.6)); } // tapa la vista de lado a lado por el hueco de las ruedas
+  };
+  // Cabina: base del parabrisas (zb), techo (zf a zr) y base de la luneta (zd). `ciega` cierra los costados desde esa z hacia atrás
+  const cabina = (o) => {
+    const { zb, zf, zr, zd, yb, yr, xb, xr } = o, yd = o.yd ?? yb, ab = 0.05, a = [xb, yb, zb], b = [xr, yr, zf], c = [xr, yr, zr], d = [xb - 0.01, yd, zd], ac = [0, yb + 0.01, zb + 0.1], bc = [0, yr + 0.035, zf + 0.04], cc = [0, yr + 0.035, zr - 0.02], dc = [0, yd + 0.01, zd - ab], fr = o.fr ?? 0.24, e = [fr, yr + 0.024, zf + 0.027], g = [fr, yr + 0.024, zr - 0.013], pil = o.pil || 0.034, costado = (z) => { const k = clamp((zf - z) / (zf - zr)), y = lerp(yb, yd, (zb - z) / (zb - zd)); return [[lerp(xb, xb - 0.01, k), y, z], [xr, yr, z]]; };
+    cuad('vidrio', ac, a, b, bc, [0, 0.6, 1]); cuad(o.ciega != null ? 'pint1' : 'vidrio', cc, c, d, dc, [0, 0.4, -1]); cuad(o.franja || 'pint1', bc, e, g, cc, [0, 1, 0]); cuad(o.techo || 'pint1', e, b, c, g, [0, 1, 0]);
+    if (o.ciega != null) { const [p, q] = costado(o.ciega); cuad('vidrio', a, b, q, p, [1, 0.3, 0]); cuad('pint1', p, q, c, d, [1, 0.3, 0]); } else cuad('vidrio', a, b, c, d, [1, 0.4, 0]);
+    tubo(o.marco || 'pint1', a, b, pil, 5); tubo(o.techo || 'pint1', b, c, pil, 5); tubo(o.marco || 'pint1', c, d, pil * 1.25, 5); for (const z of o.parantes || []) { const [p, q] = costado(z); tubo(o.marco || 'pint1', p, q, pil, 5); }
+    caja('negro', xb + 0.06, xb + 0.2, yb + 0.03, yb + 0.12, zb - 0.32, zb - 0.22);
+  };
+  const redonda = (k, x, y, z, r, l = 0.06, n = 12) => tubo(k, [x, y, z - l], [x, y, z], r, n, r, x > 0), pierna = (k, L, r, n = 6) => { for (let i = 0; i < L.length - 1; i++) tubo(k, L[i], L[i + 1], r, n); };
+  const alero = (k, x, y, z0, z1, alto = 0.12, pie = null) => { caja(k, 0, x, y, y + 0.025, z0, z1); if (alto) caja('pint1', x, x + 0.025, y - alto, y + 0.05, z0 - 0.02, z1 + 0.02); if (pie != null) caja('negro', x * 0.45, x * 0.45 + 0.03, pie, y, z0 + 0.04, z1 - 0.05); };
+  // Ruedas: goma, llanta honda y `n` rayos (0 = tapa lisa). x crece hacia afuera
+  const rueda = (T, x0, x1, r, n, w = 0.035) => {
+    D = T; const s = 20, perfil = [[x0, 0.3 * r, 'r_lado'], [x0, 0.93 * r, 'r_goma'], [x0 + 0.03, r, 'r_goma'], [x1 - 0.03, r, 'r_goma'], [x1, 0.93 * r, 'r_lado'], [x1, 0.7 * r, 'r_aro'], [x1 - 0.045, 0.64 * r, n ? 'r_aro2' : 'r_aro'], [x1 - (n ? 0.05 : 0.01), 0.3 * r, n ? 'r_aro2' : 'r_aro'], [x1 - (n ? 0.045 : 0), 0, '']], en = (p, t) => [p[0], p[1] * Math.cos(t), p[1] * Math.sin(t)];
+    for (let i = 0; i < perfil.length - 1; i++) for (let j = 0; j < s; j++) { const p = perfil[i], q = perfil[i + 1], t = (j / s) * 6.28319, u = ((j + 1) / s) * 6.28319, dx = q[0] - p[0], dr = q[1] - p[1], m = (t + u) / 2; cuad(p[2], en(p, t), en(p, u), en(q, u), en(q, t), [-dr, dx * Math.cos(m), dx * Math.sin(m)], false); }
+    for (let i = 0; i < n; i++) { const t = (i / n) * 6.28319, c = Math.cos(t), v = Math.sin(t), p = (x, q, l) => [x, q * c - l * v, q * v + l * c]; cuad('r_aro', p(x1 - 0.02, 0.03, -w), p(x1 - 0.02, 0.03, w), p(x1 - 0.02, 0.68 * r, w * 0.75), p(x1 - 0.02, 0.68 * r, -w * 0.75), [1, 0, 0], false); }
+    if (n) tubo('r_aro', [x1 - 0.045, 0, 0], [x1 - 0.008, 0, 0], 0.055, 8, 0.045, false); D = cuerpo;
+  };
+  const ruedas = (n, o = {}) => { rueda(del, -(o.aD ?? 0.17), o.xD ?? 0.14, R.yD, n, o.w); rueda(tras, -(o.aT ?? o.aD ?? 0.17), o.xT ?? o.xD ?? 0.14, R.yT, n, o.w); };
+  const HACER = {
+    1() { // Óvalo: sedán de carreras de tres volúmenes, alerón recto a cuadros y escape lateral
+      casco({ an: [[2.36, 0.9], [2.0, 1.03], [1.4857, 1.13], [0.85, 1.05], [-0.7, 1.05], [-1.314, 1.13], [-1.9, 1.1], [-2.3, 1.0]], ho: [[2.36, 0.62], [1.7, 0.78], [0.85, 0.81], [-0.7, 0.83], [-1.5, 0.88], [-2.3, 0.88]], lo: [[2.36, 0.69], [1.9, 0.79], [0.95, 0.89], [-1.0, 0.92], [-2.3, 0.95]], franja: 'pint2' });
+      cabina({ zb: 0.92, zf: 0.3, zr: -0.62, zd: -1.22, yb: 0.87, yd: 0.9, yr: 1.25, xb: 0.9, xr: 0.7, franja: 'pint2', parantes: [-0.18], pil: 0.036 });
+      for (let i = 0; i < 3; i++) { const z0 = 0.62 - i * 0.36, w = 0.24 - i * 0.05, p = (y, z) => [1.056, y, z]; cuad(i === 1 ? 'pint2' : 'senal', p(0.46, z0), p(0.46, z0 - w), p(0.77, z0 - w - 0.26), p(0.77, z0 - 0.26), [1, 0, 0]); }
+      caja('negro', 0.12, 0.5, 0.36, 0.47, 2.3, 2.372); caja('negro', 0.6, 0.88, 0.5, 0.61, 2.28, 2.37); for (let i = 0; i < 2; i++) caja('faro', 0.625 + i * 0.13, 0.725 + i * 0.13, 0.52, 0.59, 2.3, 2.38); caja('negro', 0, 0.95, 0.17, 0.22, 1.95, 2.48); caja('pint2', 0, 0.42, 0.865, 0.915, 0.98, 1.5);
+      tubo('metal', [1.03, 0.2, 0.75], [1.05, 0.2, -0.35], 0.045, 8); caja('negro', 0.7, 1.02, 0.17, 0.22, -0.8, 0.95); caja('pint1', 0.94, 0.965, 0.93, 1.17, -2.3, -2.02); for (let i = 0; i < 6; i++) for (let k = 0; k < 2; k++) caja((i + k) % 2 ? 'negro' : 'pint2', i * 0.157, (i + 1) * 0.157, 0.95 + k * 0.1, 1.05 + k * 0.1, -2.26, -2.23);
+      caja('negro', 0.5, 0.92, 0.66, 0.82, -2.32, -2.2); for (let i = 0; i < 3; i++) caja('freno', 0.53 + i * 0.13, 0.62 + i * 0.13, 0.685, 0.795, -2.335, -2.3); caja('pint2', 0, 0.95, 0.34, 0.46, -2.37, -2.2); R.placa = [0.56, -2.31]; ruedas(8);
+    },
+    2() { // Rally: dos volúmenes corto, faros extra y alerón de techo
+      casco({ an: [[2.15, 0.92], [1.9, 1.02], [1.4857, 1.14], [0.85, 1.03], [-0.65, 1.03], [-1.314, 1.14], [-1.7, 1.1], [-2.0, 1.0]], ho: [[2.15, 0.66], [1.6, 0.84], [0.6, 0.86], [-2.0, 0.92]], lo: [[2.15, 0.73], [1.7, 0.86], [1.0, 0.94], [-2.0, 0.97]], piso: 0.25, zoc: 0.45 });
+      cabina({ zb: 1.02, zf: 0.42, zr: -1.35, zd: -1.88, yb: 0.92, yd: 0.96, yr: 1.42, xb: 0.88, xr: 0.72, techo: 'pint2', franja: 'pint2', parantes: [-0.1, -0.95] });
+      for (const x of [0.17, 0.47]) redonda('negro', x, 0.62, 2.24, 0.125, 0.1), redonda('faro', x, 0.62, 2.255, 0.1, 0.02); caja('negro', 0.66, 0.9, 0.52, 0.66, 2.1, 2.16); caja('faro', 0.68, 0.88, 0.54, 0.64, 2.12, 2.17); caja('negro', 0, 0.62, 0.3, 0.46, 2.1, 2.17); caja('mec', 0, 0.85, 0.2, 0.26, 1.8, 2.2);
+      alero('pint1', 0.74, 1.47, -1.92, -1.42, 0.1); caja('negro', 0, 0.2, 1.45, 1.54, -0.1, 0.25); caja('negro', 0.12, 0.42, 0.9, 0.93, 1.25, 1.5); caja('senal', 0.86, 1.12, 0.12, 0.42, 0.94, 0.97); caja('senal', 0.86, 1.12, 0.12, 0.42, -1.87, -1.84);
+      { const p = (y, z) => [1.035, y, z]; cuad('pint2', p(0.5, 0.8), p(0.5, -0.1), p(0.84, -0.6), p(0.84, 0.3), [1, 0, 0]); } caja('freno', 0.78, 0.95, 0.62, 0.9, -2.03, -1.97); caja('pint2', 0, 0.96, 0.36, 0.5, -2.06, -1.95); tubo('metal', [0.6, 0.3, -1.8], [0.6, 0.3, -2.1], 0.06, 8, 0.06, false); R.placa = [0.62, -2.01]; ruedas(6, { w: 0.05 });
+    },
+    3() { // Clásico: cupé de capó largo con dos franjas, toma de aire y cola corta
+      R.yT = 0.41; casco({ an: [[2.4, 0.95], [2.0, 1.02], [1.4857, 1.1], [0.7, 1.04], [-0.6, 1.06], [-1.314, 1.15], [-1.9, 1.1], [-2.3, 1.0]], ho: [[2.4, 0.68], [1.6, 0.82], [0.5, 0.82], [-0.7, 0.87], [-1.3, 0.96], [-2.3, 0.9]], lo: [[2.4, 0.76], [2.1, 0.84], [0.6, 0.92], [-1.4, 0.98], [-2.15, 1.0], [-2.3, 0.98]], arco: 0.47, zocalo: 'negro', zoc: 0.3 });
+      cabina({ zb: 0.55, zf: -0.05, zr: -0.72, zd: -1.72, yb: 0.89, yd: 0.98, yr: 1.23, xb: 0.86, xr: 0.68, pil: 0.04, parantes: [-0.62] });
+      for (const [z0, z1] of [[0.7, 2.32]]) for (let i = 0; i < 12; i++) { const a = lerp(z0, z1, i / 12), b = lerp(z0, z1, (i + 1) / 12), y = curva([[2.4, 0.76], [2.1, 0.84], [0.6, 0.92], [-1.4, 0.98]]); cuad('pint2', [0.12, y(a) + 0.016, a], [0.34, y(a) + 0.016, a], [0.34, y(b) + 0.016, b], [0.12, y(b) + 0.016, b], [0, 1, 0]); } cuad('pint2', [0.12, 1.27, -0.02], [0.34, 1.258, -0.02], [0.34, 1.258, -0.74], [0.12, 1.27, -0.74], [0, 1, 0]);
+      caja('pint1', 0, 0.3, 0.9, 1.0, 0.85, 1.55); caja('negro', 0.03, 0.27, 0.92, 0.985, 1.54, 1.565); caja('negro', 0, 0.92, 0.46, 0.68, 2.34, 2.415); for (let i = 0; i < 3; i++) caja('metal', 0, 0.5, 0.5 + i * 0.06, 0.515 + i * 0.06, 2.4, 2.425); for (const x of [0.62, 0.81]) redonda('faro', x, 0.57, 2.43, 0.078, 0.04); caja('metal', 0, 0.97, 0.34, 0.42, 2.34, 2.47);
+      caja('pint1', 0, 0.96, 0.98, 1.06, -2.36, -2.14); caja('negro', 0, 0.94, 0.68, 0.86, -2.32, -2.2); for (let i = 0; i < 3; i++) caja('freno', 0.42 + i * 0.17, 0.56 + i * 0.17, 0.7, 0.84, -2.335, -2.3); caja('metal', 0, 0.98, 0.42, 0.5, -2.37, -2.2); for (const x of [0.45]) tubo('metal', [x, 0.27, -1.9], [x, 0.27, -2.38], 0.05, 8); R.placa = [0.59, -2.31]; ruedas(5, { w: 0.075, aT: 0.2 });
+    },
+    4() { // Monoplaza: ruedas al aire, alas y arco de protección
+      R.yT = 0.42; casco({ an: [[2.5, 0.13], [1.8, 0.2], [0.6, 0.35], [-0.4, 0.38], [-1.2, 0.3], [-2.0, 0.14]], ho: [[2.5, 0.34], [1.5, 0.5], [0.5, 0.62], [-0.4, 0.66], [-2.0, 0.45]], lo: [[2.5, 0.39], [1.5, 0.58], [0.6, 0.72], [0.34, 0.72], [0.33, 0.46], [-0.33, 0.46], [-0.34, 0.92], [-0.7, 1.0], [-1.2, 0.84], [-2.0, 0.52]], arco: 0, piso: 0.15, zoc: 0.24, hueco: [0.34, -0.33], ins: 0.12 });
+      for (const [z0, z1, x] of [[0.4, -0.4, 0.9]]) { const s = (z, w, h) => [[0.3, h, z], [w - 0.08, h, z], [w, h - 0.12, z], [w, 0.15, z]], L = [s(z0, x, 0.52), s(z1, x, 0.56), s(-1.35, 0.42, 0.5)]; for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) cuad('pint1', L[i][j], L[i][j + 1], L[i + 1][j + 1], L[i + 1][j], [[0, 1, 0], [1, 1, 0], [1, 0, 0]][j]); cuad('negro', L[0][0], L[0][1], [x - 0.08, 0.15, z0], [0.3, 0.15, z0], [0, 0, 1]); tri2('negro', L[0][1], L[0][2], [x - 0.08, 0.15, z0], [0, 0, 1]); tri2('negro', L[0][2], L[0][3], [x - 0.08, 0.15, z0], [0, 0, 1]); caja('mec', 0, 0.86, 0.11, 0.155, -1.5, 0.5); }
+      alero('pint2', 1.0, 0.15, 2.3, 2.66, 0.0); caja('pint2', 0.25, 1.0, 0.22, 0.24, 2.24, 2.42); caja('pint1', 1.0, 1.03, 0.1, 0.33, 2.2, 2.68); caja('pint2', 0, 0.78, 0.98, 1.005, -2.28, -2.0); caja('pint2', 0, 0.78, 1.06, 1.08, -2.36, -2.16); caja('pint1', 0.78, 0.81, 0.55, 1.1, -2.4, -1.9); caja('negro', 0.1, 0.13, 0.5, 0.99, -2.1, -1.95); caja('mec', 0, 0.75, 0.16, 0.24, -2.2, -1.9);
+      pierna('negro', [[0, 0.7, 0.62], [0, 0.98, 0.42]], 0.028); pierna('negro', [[0, 0.98, 0.42], [0.24, 0.98, 0.2], [0.27, 0.95, -0.2], [0.26, 0.84, -0.42]], 0.03); tubo('senal', [0, 0.56, -0.06], [0, 0.84, -0.06], 0.14, 10, 0.13, false); tubo('senal', [0, 0.84, -0.06], [0, 0.91, -0.06], 0.13, 10, 0.06, false); caja('negro', 0, 0.1, 0.74, 0.82, 0.03, 0.085); caja('negro', 0, 0.1, 0.9, 1.02, -0.36, -0.33);
+      for (const [z, y, w] of [[R.zD, 0.38, 0.25], [R.zT, 0.42, 0.28]]) for (const s of [0.28, -0.28]) for (const h of [0.1, -0.12]) tubo('negro', [w, y + h * 0.9, z + s], [0.86, y + h, z], 0.018, 4); caja('freno', 0, 0.07, 0.44, 0.58, -2.06, -2.0); for (const x of [0.36]) tubo('negro', [x, 0.72, 0.5], [0.52, 0.82, 0.45], 0.012, 4), caja('pint1', 0.47, 0.63, 0.78, 0.87, 0.42, 0.48); caja('faro', 0.72, 0.9, 0.25, 0.28, 2.42, 2.44);
+      R.placa = [0.34, -2.21]; ruedas(5, { aD: 0.2, aT: 0.24, xD: 0.14, w: 0.03 });
+    },
+    5() { // Prototipo: muy bajo, guardafangos altos, aleta central y ala ancha
+      const cr = [[2.45, 0.44], [1.95, 0.78], [1.4857, 0.92], [0.8, 0.7], [-0.5, 0.74], [-1.314, 0.95], [-2.0, 0.9], [-2.4, 0.8]];
+      casco({ an: [[2.45, 0.95], [1.9, 1.08], [1.4857, 1.13], [0.6, 1.04], [-0.5, 1.06], [-1.314, 1.15], [-2.4, 1.08]], ho: cr.map(([z, y]) => [z, y - 0.09]), ce: cr, lo: [[2.45, 0.36], [1.9, 0.5], [1.2, 0.62], [0.9, 0.7], [-0.5, 0.78], [-1.6, 0.8], [-2.4, 0.7]], ins: 0.42, piso: 0.15, zoc: 0.3, zocalo: 'negro', franja: 'pint2' });
+      cabina({ zb: 0.95, zf: 0.1, zr: -0.5, zd: -1.7, yb: 0.68, yd: 0.79, yr: 1.1, xb: 0.6, xr: 0.42, franja: 'pint2', fr: 0.12 }); caja('pint1', 0, 0.018, 0.75, 1.12, -2.35, -0.75); caja('negro', 0, 0.13, 1.1, 1.22, -0.35, 0.0);
+      alero('pint2', 1.02, 1.06, -2.62, -2.25, 0.18, 0.7); caja('negro', 0, 1.0, 0.1, 0.14, 2.1, 2.62); caja('negro', 0.3, 0.66, 0.24, 0.36, 2.4, 2.47); for (let i = 0; i < 3; i++) caja('faro', 0.72, 0.9, 0.44 + i * 0.075, 0.485 + i * 0.075, 2.28 - i * 0.12, 2.44 - i * 0.12);
+      caja('freno', 0.6, 1.04, 0.66, 0.7, -2.43, -2.38); caja('negro', 0, 0.98, 0.2, 0.42, -2.44, -2.3); for (let i = 0; i < 4; i++) caja('negro', 0.72, 0.95, 0.93, 0.965, -1.1 - i * 0.12, -1.04 - i * 0.12); R.placa = [0.53, -2.41]; ruedas(10, { w: 0.022 });
+    },
+    6() { // Camioneta: caja abierta atrás y barra con luces
+      R.yD = R.yT = 0.44; casco({ an: [[2.35, 1.0], [1.9, 1.08], [1.4857, 1.14], [0.7, 1.05], [-0.6, 1.05], [-1.314, 1.14], [-2.35, 1.05]], ho: [[2.35, 0.86], [1.6, 0.98], [0.5, 1.0], [-2.35, 1.04]], lo: [[2.35, 0.93], [1.9, 1.02], [0.95, 1.07], [-0.46, 1.08], [-0.47, 0.66], [-2.28, 0.66], [-2.29, 1.08], [-2.35, 1.08]], hueco: [-0.46, -2.28], ins: 0.12, arco: 0.53, piso: 0.36, zoc: 0.55, zocalo: 'negro' });
+      cabina({ zb: 0.98, zf: 0.45, zr: -0.3, zd: -0.44, yb: 1.05, yr: 1.55, xb: 0.92, xr: 0.78, parantes: [0.08], pil: 0.04 }); pierna('negro', [[0.86, 1.05, -0.62], [0.72, 1.66, -0.6], [0, 1.66, -0.6]], 0.045, 8); pierna('negro', [[0.72, 1.64, -0.6], [0.86, 1.06, -1.7]], 0.04, 6); for (const x of [0.2, 0.52]) redonda('negro', x, 1.76, -0.55, 0.095, 0.1), redonda('faro', x, 1.76, -0.535, 0.075, 0.02);
+      caja('negro', 0, 0.62, 0.62, 0.88, 2.3, 2.38); for (let i = 0; i < 2; i++) caja('metal', 0, 0.62, 0.69 + i * 0.1, 0.71 + i * 0.1, 2.36, 2.39); caja('faro', 0.68, 0.96, 0.7, 0.86, 2.28, 2.375); caja('negro', 0, 1.05, 0.4, 0.58, 2.25, 2.5); caja('freno', 0.9, 1.04, 0.68, 0.98, -2.38, -2.3); caja('negro', 0, 1.04, 0.42, 0.56, -2.48, -2.3); { const p = (y, z) => [1.056, y, z]; cuad('pint2', p(0.62, 0.8), p(0.62, -0.7), p(0.76, -0.7), p(0.76, 0.8), [1, 0, 0]); } caja('negro', 0.95, 1.12, 0.32, 0.38, -0.65, 0.85); R.placa = [0.72, -2.36]; ruedas(6, { aD: 0.2, w: 0.055 });
+    },
+    7() { // Todoterreno: caja alta, portaequipaje y rueda de repuesto
+      R.yD = R.yT = 0.46; R.zD = 1.36; R.zT = -1.25; casco({ an: [[2.0, 1.0], [1.36, 1.13], [0.6, 1.04], [-0.6, 1.04], [-1.25, 1.13], [-2.0, 1.02]], ho: [[2.0, 0.98], [0.8, 1.05], [-2.0, 1.07]], lo: [[2.0, 1.05], [1.7, 1.09], [0.8, 1.12], [-2.0, 1.13]], ins: 0.14, arco: 0.55, piso: 0.42, zoc: 0.62, zocalo: 'negro' });
+      cabina({ zb: 0.82, zf: 0.58, zr: -1.88, zd: -1.97, yb: 1.11, yr: 1.7, xb: 0.94, xr: 0.86, techo: 'pint2', franja: 'pint2', parantes: [-0.15, -1.05], pil: 0.045 }); pierna('negro', [[0, 1.84, 0.4], [0.74, 1.84, 0.4], [0.74, 1.84, -1.7], [0, 1.84, -1.7]], 0.025, 5); for (let i = 1; i < 5; i++) tubo('negro', [0, 1.84, 0.4 - i * 0.42], [0.74, 1.84, 0.4 - i * 0.42], 0.016, 4); for (const z of [0.3, -0.7, -1.6]) caja('negro', 0.72, 0.76, 1.7, 1.84, z - 0.03, z + 0.03);
+      tubo('negro', [0.12, 1.02, -2.02], [0.12, 1.02, -2.2], 0.4, 16, 0.4, false); tubo('metal', [0.12, 1.02, -2.19], [0.12, 1.02, -2.215], 0.22, 12, 0.2, false); caja('negro', 0, 0.62, 0.72, 0.98, 1.96, 2.03); for (let i = 0; i < 4; i++) caja('pint1', 0.08 + i * 0.14, 0.13 + i * 0.14, 0.73, 0.97, 2.0, 2.045); redonda('faro', 0.8, 0.86, 2.05, 0.12, 0.08); caja('negro', 0, 1.0, 0.44, 0.6, 1.95, 2.2); pierna('negro', [[0.45, 0.58, 2.17], [0.45, 1.0, 2.14], [0, 1.0, 2.14]], 0.035);
+      caja('freno', 0.86, 0.99, 0.74, 1.0, -2.04, -1.96); caja('negro', 0, 1.02, 0.44, 0.58, -2.15, -1.95); caja('negro', 1.0, 1.14, 0.36, 0.42, -0.6, 0.7); R.placa = [0.51, -2.16]; ruedas(5, { aD: 0.2, w: 0.08 });
+    },
+    8() { // Arenero: chasis de tubos, motor atrás y asientos a la vista
+      R.yD = 0.4; R.yT = 0.47; casco({ an: [[2.05, 0.3], [1.5, 0.42], [0.8, 0.55], [0.55, 0.58]], ho: [[2.05, 0.5], [1.3, 0.72], [0.55, 0.82]], lo: [[2.05, 0.56], [1.3, 0.8], [0.55, 0.9]], arco: 0, piso: 0.3, zoc: 0.36, zocalo: 'pint1', franja: 'pint2' }); caja('mec', 0, 0.62, 0.28, 0.34, -1.5, 0.7);
+      const T = (L, r = 0.036) => pierna('pint1', L, r); T([[0.58, 0.86, 0.6], [0.56, 1.5, 0.15], [0.56, 1.52, -0.55], [0.6, 0.95, -1.35], [0.45, 0.6, -1.95]]); T([[0.56, 1.5, 0.15], [0, 1.52, 0.18]]); T([[0.56, 1.52, -0.55], [0, 1.54, -0.55]]); T([[0.66, 0.34, 0.7], [0.72, 0.62, 0.2], [0.72, 0.64, -0.6], [0.6, 0.95, -1.35], [0, 0.95, -1.35]]); T([[0.66, 0.34, 0.7], [0.7, 0.34, -0.8], [0.6, 0.95, -1.35]]); T([[0.56, 1.52, -0.55], [0.7, 0.34, -0.7]]); T([[0.45, 0.6, -1.95], [0, 0.6, -1.95]]); T([[0.45, 0.6, -1.95], [0.5, 0.32, -1.4]]); T([[0.5, 0.45, 1.75], [0.5, 0.75, 2.1], [0, 0.75, 2.12]], 0.03);
+      caja('pint2', 0, 0.58, 1.54, 1.565, -0.55, 0.12); caja('negro', 0.1, 0.5, 0.36, 0.5, -0.45, 0.1); caja('negro', 0.1, 0.5, 0.45, 1.15, -0.6, -0.45); caja('senal', 0.27, 0.33, 0.55, 1.12, -0.455, -0.44); caja('metal', 0, 0.24, 0.42, 0.78, -1.75, -1.0); caja('negro', 0.24, 0.42, 0.5, 0.72, -1.65, -1.1); tubo('negro', [0, 0.78, -1.35], [0, 0.96, -1.35], 0.17, 10, 0.19, false); pierna('metal', [[0.4, 0.55, -1.5], [0.42, 0.5, -1.95], [0.3, 0.85, -2.15]], 0.045, 7); tubo('negro', [0, 0.92, 0.42], [0, 0.98, 0.32], 0.13, 10, 0.13, false);
+      for (const x of [0.15, 0.42]) redonda('negro', x, 1.65, 0.2, 0.085, 0.1), redonda('faro', x, 1.65, 0.215, 0.068, 0.02); redonda('faro', 0.36, 0.7, 2.02, 0.09, 0.14); for (const [z, y, w] of [[R.zD, 0.4, 0.4], [R.zT, 0.47, 0.5]]) { for (const s of [0.24, -0.24]) tubo('negro', [w, y - 0.04, z + s], [0.86, y, z], 0.026, 5); tubo('senal', [0.8, y + 0.02, z], [0.52, y + 0.45, z + (z > 0 ? -0.2 : 0.1)], 0.045, 7); } caja('freno', 0.32, 0.46, 0.62, 0.72, -2.0, -1.95); R.placa = [0.76, -1.98]; ruedas(8, { aD: 0.12, aT: 0.24, w: 0.03 });
+    },
+    9() { // Compacto: corto, alto y de ciudad
+      R.zD = 1.2; R.zT = -1.16; R.x = 0.86; R.yD = R.yT = 0.36; casco({ an: [[1.78, 0.74], [1.55, 0.88], [1.2, 0.99], [0.5, 0.93], [-0.5, 0.93], [-1.16, 0.99], [-1.7, 0.84]], ho: [[1.78, 0.6], [1.4, 0.8], [0.6, 0.86], [-1.7, 0.86]], lo: [[1.78, 0.68], [1.5, 0.84], [1.05, 0.96], [-1.7, 0.96]], arco: 0.43, piso: 0.22, zoc: 0.36, zocalo: 'negro' });
+      cabina({ zb: 1.02, zf: 0.42, zr: -1.05, zd: -1.6, yb: 0.94, yr: 1.48, xb: 0.8, xr: 0.66, techo: 'pint2', franja: 'pint2', parantes: [-0.12], pil: 0.042 }); redonda('metal', 0.6, 0.68, 1.77, 0.135, 0.12, 14); redonda('faro', 0.6, 0.68, 1.785, 0.11, 0.03, 14); caja('negro', 0, 0.3, 0.42, 0.52, 1.72, 1.8); caja('metal', 0, 0.76, 0.3, 0.37, 1.7, 1.84);
+      for (const y of [0.62, 0.78]) redonda('freno', 0.7, y, -1.68, 0.065, 0.06); caja('metal', 0, 0.8, 0.32, 0.39, -1.8, -1.62); caja('pint2', 0, 0.62, 1.49, 1.52, -1.32, -1.0); tubo('metal', [0.4, 0.24, -1.5], [0.4, 0.24, -1.8], 0.04, 7, 0.04, false); for (const p of [[0.93]]) cuad('pint2', [p[0] + 0.006, 0.5, 0.65], [p[0] + 0.006, 0.5, -0.6], [p[0] + 0.006, 0.57, -0.6], [p[0] + 0.006, 0.57, 0.65], [1, 0, 0]); R.placa = [0.56, -1.72]; ruedas(0, { aD: 0.13, xD: 0.12 });
+    },
+    10() { // Furgón: carga cerrada, banda de color a lo largo
+      R.zD = 1.42; R.zT = -1.4; R.yD = R.yT = 0.4; casco({ an: [[2.15, 0.94], [1.9, 1.02], [1.42, 1.09], [0.7, 1.04], [-0.7, 1.04], [-1.4, 1.09], [-2.35, 1.02]], ho: [[2.15, 0.74], [1.6, 0.94], [1.2, 1.0], [-2.35, 1.0]], lo: [[2.15, 0.82], [1.8, 0.97], [1.5, 1.05], [-2.35, 1.05]], ins: 0.12, arco: 0.48, piso: 0.26, zoc: 0.44, zocalo: 'negro' });
+      cabina({ zb: 1.52, zf: 0.92, zr: -2.27, zd: -2.33, yb: 1.03, yr: 1.8, xb: 0.99, xr: 0.9, ciega: 0.22, pil: 0.05 }); for (const [y0, y1, k] of [[0.62, 0.8, 'pint2'], [0.84, 0.9, 'senal']]) cuad(k, [1.048, y0, 0.85], [1.048, y0, -0.85], [1.048, y1, -0.85], [1.048, y1, 0.85], [1, 0, 0]);
+      cuad('vidrio', [0.06, 1.2, -2.42], [0.8, 1.2, -2.42], [0.76, 1.62, -2.38], [0.06, 1.62, -2.38], [0, 0, -1]); caja('negro', 0, 0.62, 0.52, 0.7, 2.1, 2.18); caja('faro', 0.66, 0.92, 0.6, 0.76, 2.06, 2.165); caja('negro', 0, 0.98, 0.3, 0.46, 2.05, 2.26); caja('freno', 0.9, 1.0, 0.62, 1.0, -2.38, -2.3); caja('negro', 0, 1.0, 0.3, 0.44, -2.46, -2.3); caja('negro', 0, 0.01, 0.5, 1.1, -2.365, -2.33); for (const z of [0.5, -0.6, -1.7]) caja('metal', 0, 0.8, 1.86, 1.89, z - 0.03, z + 0.03); R.placa = [0.55, -2.37]; ruedas(7, { w: 0.05 });
+    },
+    11() { // Hot rod: motor descubierto, ruedas traseras enormes y guardafangos sueltos
+      R.yD = 0.37; R.yT = 0.48; casco({ an: [[0.62, 0.5], [0.2, 0.7], [-0.7, 0.74], [-1.5, 0.68], [-1.95, 0.5]], ho: [[0.62, 0.86], [-0.6, 0.9], [-1.4, 0.86], [-1.95, 0.6]], lo: [[0.62, 0.95], [-0.8, 0.98], [-1.4, 0.94], [-1.95, 0.66]], arco: 0, piso: 0.3, zoc: 0.36, zocalo: 'pint1' });
+      cabina({ zb: 0.4, zf: 0.16, zr: -0.72, zd: -1.05, yb: 0.95, yr: 1.36, xb: 0.62, xr: 0.55, pil: 0.045 }); caja('mec', 0.28, 0.38, 0.3, 0.4, -1.8, 1.85); caja('metal', 0, 0.2, 0.45, 0.8, 0.72, 1.45); caja('senal', 0.2, 0.36, 0.6, 0.78, 0.74, 1.42); caja('metal', 0, 0.14, 0.8, 0.92, 0.85, 1.35); for (const z of [0.95, 1.22]) tubo('metal', [0.0, 0.92, z], [0.0, 1.08, z], 0.09, 10, 0.12, false); for (let i = 0; i < 4; i++) pierna('metal', [[0.34, 0.6, 0.82 + i * 0.17], [0.52, 0.5, 0.74 + i * 0.17], [0.56, 0.36, 0.55 + i * 0.12]], 0.035, 6); tubo('metal', [0.6, 0.33, 0.95], [0.66, 0.33, -0.5], 0.05, 8);
+      caja('metal', 0, 0.36, 0.38, 1.0, 1.62, 1.72); caja('negro', 0, 0.3, 0.44, 0.94, 1.7, 1.735); for (let i = 0; i < 4; i++) caja('metal', 0.04 + i * 0.07, 0.055 + i * 0.07, 0.44, 0.94, 1.73, 1.745); tubo('metal', [0.34, 0.72, 1.6], [0.56, 0.76, 1.62], 0.025, 5); redonda('metal', 0.6, 0.78, 1.7, 0.12, 0.16, 12); redonda('faro', 0.6, 0.78, 1.715, 0.1, 0.03, 12);
+      for (const [c, y, r, a, b] of [[R.zD, R.yD, 0.45, 0.8, 1.1], [R.zT, R.yT, 0.56, 0.7, 1.16]]) for (let i = 0; i < 7; i++) { const t = (k) => (0.5 + k * 0.37), q = (x, k) => [x, y + r * Math.sin(t(k)), c + r * Math.cos(t(k))], m = t(i + 0.5); if (i > 6 || t(i + 1) > 3.1) break; cuad('pint2', q(a, i), q(b, i), q(b, i + 1), q(a, i + 1), [0, Math.sin(m), Math.cos(m)]); cuad('negro', q(a, i), q(b, i), q(b, i + 1), q(a, i + 1), [0, -Math.sin(m), -Math.cos(m)]); }
+      tubo('mec', [0, 0.37, R.zD], [0.88, 0.37, R.zD], 0.035, 6); tubo('mec', [0, 0.48, R.zT], [0.86, 0.48, R.zT], 0.06, 6); redonda('freno', 0.36, 0.6, -1.92, 0.07, 0.1); R.placa = [0.47, -1.99]; ruedas(5, { aD: 0.09, xD: 0.1, aT: 0.26, xT: 0.16, w: 0.06 });
+    },
+    12() { // Descapotable: biplaza bajo sin techo, con dos jorobas detrás de los asientos
+      casco({ an: [[2.25, 0.8], [1.95, 0.98], [1.4857, 1.11], [0.6, 1.0], [-0.6, 1.02], [-1.314, 1.13], [-1.9, 1.0], [-2.2, 0.84]], ho: [[2.25, 0.54], [1.6, 0.8], [0.4, 0.78], [-1.3, 0.9], [-2.2, 0.76]], ce: [[2.25, 0.62], [1.5, 0.88], [0.4, 0.86], [-1.3, 0.98], [-2.2, 0.84]], lo: [[2.25, 0.6], [1.7, 0.78], [0.72, 0.88], [0.45, 0.88], [0.44, 0.46], [-0.6, 0.46], [-0.61, 0.96], [-1.4, 0.97], [-2.2, 0.82]], hueco: [0.45, -0.6], ins: 0.2, zoc: 0.3, zocalo: 'negro' });
+      cuad('vidrio', [0, 0.88, 0.72], [0.82, 0.86, 0.6], [0.68, 1.2, 0.2], [0, 1.23, 0.3], [0, 0.5, 1]); pierna('metal', [[0.83, 0.86, 0.6], [0.69, 1.2, 0.2], [0, 1.235, 0.3]], 0.024, 6); for (const x0 of [0.14]) { caja('senal', x0, x0 + 0.46, 0.46, 0.58, -0.45, 0.12); caja('senal', x0, x0 + 0.46, 0.5, 1.02, -0.58, -0.44); caja('senal', x0 + 0.12, x0 + 0.34, 1.02, 1.14, -0.57, -0.46); } tubo('pint1', [0.37, 0.95, -0.62], [0.37, 0.93, -1.75], 0.2, 10, 0.05); pierna('metal', [[0.24, 0.95, -0.64], [0.26, 1.2, -0.64], [0.48, 1.2, -0.64], [0.5, 0.95, -0.64]], 0.028, 6); tubo('negro', [-0.37, 0.86, 0.2], [-0.37, 0.89, 0.24], 0.17, 12, 0.17, false);
+      caja('negro', 0, 0.42, 0.34, 0.5, 2.18, 2.27); redonda('metal', 0.58, 0.5, 2.27, 0.1, 0.1, 14); redonda('faro', 0.58, 0.5, 2.285, 0.082, 0.03, 14);  caja('freno', 0.42, 0.78, 0.66, 0.72, -2.23, -2.15); caja('negro', 0, 0.7, 0.24, 0.4, -2.22, -2.05); for (const x of [0.12]) tubo('metal', [x, 0.36, -2.0], [x, 0.36, -2.28], 0.055, 9); caja('negro', 0.86, 1.0, 0.92, 1.0, 0.4, 0.52); R.placa = [0.54, -2.22]; ruedas(12, { w: 0.016 });
+    },
+    13() { // Camión: cabina de tracto adaptada a la pista
+      R.yD = R.yT = 0.47; casco({ an: [[2.3, 1.02], [2.1, 1.08], [1.4857, 1.13], [0.45, 1.08]], ho: [[2.3, 0.98], [0.45, 1.1]], lo: [[2.3, 1.08], [2.1, 1.14], [0.45, 1.16]], ins: 0.12, arco: 0.55, piso: 0.3, zoc: 0.5, zocalo: 'pint2' }); cabina({ zb: 2.12, zf: 1.92, zr: 0.52, zd: 0.46, yb: 1.13, yr: 1.84, xb: 1.02, xr: 0.95, ciega: 0.95, pil: 0.055 });
+      caja('mec', 0.25, 0.42, 0.42, 0.58, -2.35, 0.5); caja('mec', 0, 0.42, 0.44, 0.54, -2.3, -1.95); caja('negro', 0, 0.42, 0.6, 0.66, -1.75, -0.9); tubo('metal', [0.72, 0.52, 0.3], [0.72, 0.52, -0.55], 0.23, 12); pierna('metal', [[0.86, 0.6, 0.36], [0.86, 2.02, 0.36]], 0.055, 8); caja('negro', 0.76, 0.96, 0.9, 1.5, 0.3, 0.34); cuad('pint1', [0.2, 1.88, 1.7], [0.86, 1.86, 1.7], [0.82, 2.16, 0.62], [0.2, 2.18, 0.62], [0, 1, 0.3]); cuad('pint1', [0, 1.88, 1.7], [0.2, 1.88, 1.7], [0.2, 2.18, 0.62], [0, 2.18, 0.62], [0, 1, 0.3]); cuad('pint1', [0.86, 1.86, 1.7], [0.82, 2.16, 0.62], [0.9, 1.84, 0.62], [0.9, 1.84, 1.7], [1, 0, 0]); cuad('negro', [0, 1.84, 0.62], [0.9, 1.84, 0.62], [0.82, 2.16, 0.62], [0, 2.18, 0.62], [0, 0, -1]);
+      for (let i = 0; i < 8; i++) { const c = R.zT, r = 0.56, t = 0.25 + i * 0.33, u = t + 0.33, q = (x, k) => [x, R.yT + r * Math.sin(k), c + r * Math.cos(k)], m = (t + u) / 2; cuad('pint1', q(0.66, t), q(1.16, t), q(1.16, u), q(0.66, u), [0, Math.sin(m), Math.cos(m)]); cuad('negro', q(0.66, t), q(1.16, t), q(1.16, u), q(0.66, u), [0, -Math.sin(m), -Math.cos(m)]); } alero('pint2', 0.98, 1.35, -2.4, -2.1, 0.12, 0.55);
+      caja('negro', 0, 0.8, 0.62, 1.0, 2.26, 2.33); for (let i = 0; i < 4; i++) caja('metal', 0, 0.78, 0.66 + i * 0.085, 0.69 + i * 0.085, 2.32, 2.345); caja('pint1', 0, 1.06, 0.26, 0.54, 2.2, 2.46); caja('faro', 0.66, 0.96, 0.36, 0.47, 2.4, 2.475); for (const x of [0.2, 0.55]) caja('faro', x, x + 0.14, 1.9, 1.95, 1.86, 1.9); { const p = (y, z) => [1.09, y, z]; cuad('senal', p(0.62, 0.9), p(0.62, 0.5), p(1.0, 0.5), p(1.0, 0.65), [1, 0, 0]); } caja('freno', 0.6, 0.92, 0.52, 0.64, -2.38, -2.32); caja('negro', 0, 0.95, 0.48, 0.68, -2.33, -2.28); tubo('mec', [0, 0.47, R.zT], [0.84, 0.47, R.zT], 0.09, 8); R.placa = [0.58, -2.35]; ruedas(10, { aD: 0.2, aT: 0.28, w: 0.03 });
+    },
+    14() { // Cuña: silueta en flecha, persianas atrás y barra de luz
+      casco({ an: [[2.45, 0.9], [2.0, 1.0], [1.4857, 1.1], [0.6, 1.02], [-0.6, 1.06], [-1.314, 1.15], [-2.2, 1.08]], ho: [[2.45, 0.34], [1.5, 0.62], [0.6, 0.72], [-1.3, 0.92], [-2.2, 0.92]], lo: [[2.45, 0.42], [1.4, 0.68], [0.95, 0.78], [-1.0, 0.98], [-2.2, 1.0]], ins: 0.3, piso: 0.17, zoc: 0.32, zocalo: 'negro' }); cabina({ zb: 1.08, zf: -0.1, zr: -0.62, zd: -1.95, yb: 0.76, yd: 0.99, yr: 1.13, xb: 0.8, xr: 0.62, techo: 'negro', franja: 'negro', pil: 0.03 });
+      for (let i = 0; i < 6; i++) { const k = (i + 0.5) / 6, y = lerp(1.16, 1.02, k), z = lerp(-0.72, -1.9, k); caja('pint1', 0, lerp(0.6, 0.74, k), y, y + 0.02, z - 0.09, z + 0.06); } caja('faro', 0, 0.84, 0.385, 0.405, 2.44, 2.465); caja('negro', 0.15, 0.7, 0.22, 0.31, 2.42, 2.47); caja('negro', 0, 0.96, 0.12, 0.17, 2.0, 2.56); caja('negro', 0, 1.02, 0.7, 0.88, -2.23, -2.15); caja('freno', 0, 1.0, 0.77, 0.81, -2.245, -2.2); caja('negro', 0, 0.9, 0.24, 0.42, -2.28, -2.1); alero('pint1', 0.98, 1.08, -2.36, -2.08, 0.1); { const p = (y, z) => [1.05, y, z]; cuad('negro', p(0.42, -0.25), p(0.5, -0.8), p(0.76, -0.8), p(0.7, -0.45), [1, 0, 0]); } cuad('pint2', [1.03, 0.4, 0.75], [1.05, 0.4, -0.2], [1.05, 0.45, -0.2], [1.03, 0.45, 0.75], [1, 0, 0]); R.placa = [0.56, -2.25]; ruedas(4, { w: 0.11 });
+    },
+  };
+  HACER[tipo]();
+  // Normales: suaves donde la superficie es curva, vivas donde hay un canto
+  const listo = (T) => { const R = {}; for (const [k, L] of Object.entries(T)) { const N = L.map(([a, b, c]) => { const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]); return [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; }), U = N.map((n) => { const l = Math.hypot(...n); return n.map((v) => v / l); }), en = new Map(), cl = (p) => p.map((v) => Math.round(v * 2000)).join(); L.forEach((t, i) => t.forEach((p) => { const q = cl(p); en.has(q) ? en.get(q).push(i) : en.set(q, [i]); }));
+      const p = [], n = [], ix = [], ya = new Map(); L.forEach((t, i) => t.forEach((v) => { const s = [0, 0, 0]; for (const j of en.get(cl(v))) if (U[i][0] * U[j][0] + U[i][1] * U[j][1] + U[i][2] * U[j][2] > 0.8) for (let e = 0; e < 3; e++) s[e] += N[j][e]; const l = Math.hypot(...s), m = s.map((e) => Math.round((e / l) * 127)), q = cl(v) + '|' + m; let id = ya.get(q); if (id === undefined) { ya.set(q, (id = p.length / 3)); p.push(...v); n.push(...m); } ix.push(id); })); R[k] = { p: new Float32Array(p), n: new Int8Array(n), i: new Uint16Array(ix) }; } return R; };
+  return { cuerpo: listo(cuerpo), del: listo(del), tras: listo(tras), ...R };
+}
 // ───────────────────────── Sonido (todo sintetizado) ─────────────────────────
+// Motores: `o` osciladores [forma, múltiplo, volumen], `b` tono en ralentí, `r` cuánto sube, `f` filtro [base, por vueltas, por gas], `q` resonancia,
+// `s` saturación, `t` golpeteo [múltiplo, profundidad], `w` soplido [volumen, tono, múltiplo] y `v` volumen. El primero es el de siempre.
+const MOTORES = [
+  { n: 'Clásico', o: [['sawtooth', 1, 0.34], ['square', 0.5, 0.26], ['sawtooth', 2.01, 0.12], ['triangle', 0.25, 0.4]], b: 48, r: 175, f: [380, 1500, 1500], q: 1.2, s: 3.2, v: 1 },
+  { n: 'V8 ronco', o: [['sawtooth', 0.5, 0.42], ['square', 0.25, 0.4], ['sawtooth', 0.752, 0.22], ['triangle', 1, 0.3]], b: 52, r: 120, f: [260, 900, 900], q: 2.2, s: 5, t: [0.25, 0.45], v: 1.15 },
+  { n: 'V10 agudo', o: [['sawtooth', 2, 0.34], ['sawtooth', 3.01, 0.2], ['square', 1, 0.22], ['triangle', 0.5, 0.2]], b: 74, r: 265, f: [900, 3200, 1800], q: 1.6, s: 2.6, v: 0.72 },
+  { n: 'Rally turbo', o: [['sawtooth', 1, 0.4], ['square', 1.5, 0.2], ['sawtooth', 0.5, 0.3]], b: 50, r: 170, f: [420, 1300, 1900], q: 3, s: 5.5, t: [0.5, 0.3], w: [0.16, 1800, 14], v: 0.92 },
+  { n: 'Diésel', o: [['square', 0.5, 0.4], ['triangle', 0.25, 0.5], ['sawtooth', 1.01, 0.12]], b: 44, r: 74, f: [240, 520, 500], q: 1, s: 7, t: [0.5, 0.7], w: [0.05, 700, 3], v: 1.2 },
+  { n: 'Moto', o: [['sawtooth', 2, 0.32], ['square', 4.02, 0.12], ['sawtooth', 1, 0.3]], b: 62, r: 300, f: [700, 2600, 1600], q: 4, s: 4, t: [1, 0.25], v: 0.7 },
+  { n: 'Eléctrico', o: [['sine', 4, 0.4], ['sine', 6.02, 0.22], ['triangle', 8.05, 0.1], ['sine', 1, 0.3]], b: 40, r: 210, f: [1500, 3500, 800], q: 0.7, s: 1.1, w: [0.03, 3000, 10], v: 1.05 },
+  { n: 'Dos tiempos', o: [['square', 1, 0.34], ['sawtooth', 2.02, 0.28], ['square', 3.03, 0.1]], b: 66, r: 230, f: [800, 1500, 1200], q: 6, s: 6, t: [0.5, 0.6], v: 0.62 },
+  { n: 'Retro 8 bits', o: [['square', 1, 0.5], ['square', 2, 0.25]], b: 55, r: 200, f: [5000, 1000, 0], q: 0.5, s: 1, t: [0.25, 0.9], v: 1.4 },
+  { n: 'Turbina', o: [['sine', 5, 0.24], ['sawtooth', 7.03, 0.1], ['triangle', 0.5, 0.4]], b: 60, r: 190, f: [1200, 3000, 1500], q: 1.4, s: 1.6, w: [0.4, 900, 9], v: 0.85 },
+];
 const Sonido = {
-  ctx: null, volE: 0.7, volM: 0.45,
+  ctx: null, motor: 0, prueba: 0, volE: 0.7, volM: 0.45,
   iniciar() {
     if (this.ctx) { this.ctx.resume?.(); return; }
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return; const x = (this.ctx = new A());
@@ -1164,20 +1343,32 @@ const Sonido = {
     this.fx = x.createGain(); this.fx.connect(co); this.mu = x.createGain(); this.mu.connect(co); this.volumen();
     const nb = (this.ruido = x.createBuffer(1, x.sampleRate * 2, x.sampleRate)), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const G = (v, to) => { const g = x.createGain(); g.gain.value = v; g.connect(to); return g; }, Fi = (t, f, q, to) => { const g = x.createBiquadFilter(); g.type = t; g.frequency.value = f; g.Q.value = q; g.connect(to); return g; };
-    // motor: tres osciladores saturados con filtro que se abre con el gas
-    this.mG = G(0, this.fx); this.mF = Fi('lowpass', 700, 1.2, this.mG); const ws = x.createWaveShaper(), c = new Float32Array(513); for (let i = 0; i < 513; i++) c[i] = Math.tanh((i / 256 - 1) * 3.2); ws.curve = c; ws.connect(this.mF);
-    this.osc = [['sawtooth', 1, 0.34], ['square', 0.5, 0.26], ['sawtooth', 2.01, 0.12], ['triangle', 0.25, 0.4]].map(([t, k, v]) => { const o = x.createOscillator(); o.type = t; o.connect(G(v, ws)); o.start(); return [o, k]; });
+    this.mG = G(0, this.fx); this.mF = Fi('lowpass', 700, 1.2, this.mG); this.mT = G(1, this.mF); this.osc = []; this.montar();
     const rui = (t, f, q) => { const s = x.createBufferSource(); s.buffer = nb; s.loop = true; const g = G(0, this.fx), fi = Fi(t, f, q, g); s.connect(fi); s.start(); return { g: g.gain, f: fi.frequency }; };
     this.viento = rui('bandpass', 700, 0.5); this.goma = rui('bandpass', 1500, 5); this.roce = rui('highpass', 2600, 1); this.piso = rui('lowpass', 160, 0.8); this.marcha = 1; this.rpm = 0.2;
     this.musica();
   },
+  // Cambia el motor en uso: suelta los osciladores del anterior y arma los del nuevo
+  montar() {
+    const x = this.ctx, E = MOTORES[this.motor], G = (v, a) => { const g = x.createGain(); g.gain.value = v; g.connect(a); return g; }; this.piezas?.forEach((o) => { try { o.stop?.(); } catch {} o.disconnect(); }); this.piezas = [];
+    const ws = x.createWaveShaper(), c = new Float32Array(513); for (let i = 0; i < 513; i++) c[i] = Math.tanh((i / 256 - 1) * E.s); ws.curve = c; ws.connect(this.mT); this.mF.Q.value = E.q; this.mT.gain.value = 1 - (E.t ? E.t[1] / 2 : 0); const giro = (t, k, a) => { const o = x.createOscillator(); o.type = t; o.frequency.value = E.b * k; o.connect(a); o.start(); this.piezas.push(o, a); return [o, k]; };
+    this.osc = E.o.map(([t, k, v]) => giro(t, k, G(v, ws))); if (E.t) this.osc.push(giro('sine', E.t[0], G(E.t[1] / 2, this.mT.gain))); this.piezas.push(ws); this.sop = null;
+    if (E.w) { const s = x.createBufferSource(), f = x.createBiquadFilter(), g = G(0, this.mG); s.buffer = this.ruido; s.loop = true; f.type = 'bandpass'; f.Q.value = 3; s.connect(f); f.connect(g); s.start(); this.sop = [f.frequency, g.gain, E.w]; this.piezas.push(s, f, g); }
+  },
+  elegir(i) { if (i === this.motor || !MOTORES[i]) return; this.motor = i; if (this.ctx) this.montar(); },
+  probar(i) { this.elegir(i); this.iniciar(); this.prueba = 2.4; }, // acelerada corta para escucharlo en el editor
+  girar(gas, corte) { // lleva el sonido a las vueltas actuales
+    const t = this.ctx.currentTime, s = (p, v, k = 0.04) => p.setTargetAtTime(v, t, k), E = MOTORES[this.motor], f = E.b + this.rpm * E.r;
+    this.osc.forEach(([o, k]) => s(o.frequency, f * k, 0.02)); s(this.mF.frequency, E.f[0] + this.rpm * E.f[1] + gas * E.f[2], 0.05); s(this.mG.gain, (corte ? 0.05 : 0.1 + gas * 0.11) * E.v, 0.03); if (this.sop) { s(this.sop[0], this.sop[2][1] + f * this.sop[2][2], 0.05); s(this.sop[1], this.sop[2][0] * (0.3 + gas * 0.7) * (0.3 + this.rpm)); }
+  },
   volumen() { if (!this.ctx) return; this.fx.gain.value = this.volE; this.mu.gain.value = this.volM * 0.55; },
   auto(c, dt, on) {
     if (!this.ctx) return; const t = this.ctx.currentTime, s = (p, v, k = 0.04) => p.setTargetAtTime(v, t, k);
+    if (!on && this.prueba > 0) { this.prueba -= dt; const k = 2.4 - this.prueba, gas = k > 0.3 && k < 1.5 ? 1 : 0; this.rpm = damp(this.rpm, gas ? 1 : 0.15, gas ? 2.6 : 4, dt); return this.girar(gas); }
     if (!on) { for (const g of [this.mG.gain, this.viento.g, this.goma.g, this.roce.g, this.piso.g]) s(g, 0, 0.12); return; }
     const v = Math.abs(c.vel), lim = [0, 8, 15, 23, 31, 39, 80]; let m = 1; while (m < 6 && v > lim[m]) m++; if (m < this.marcha && v > lim[m] * 0.93) m = this.marcha; if (m !== this.marcha) { this.marcha = m; this.cambio = 0.09; }
     this.cambio = Math.max(0, (this.cambio || 0) - dt); const r = clamp((v - lim[m - 1] * 0.62) / (Math.min(lim[m], 50) - lim[m - 1] * 0.62)); this.rpm = damp(this.rpm, c.suelo ? 0.24 + r * 0.76 : 0.24 + r * 0.6 + c.gas * 0.3, 14, dt);
-    const f = 48 + this.rpm * 175; this.osc.forEach(([o, k]) => s(o.frequency, f * k, 0.02)); s(this.mF.frequency, 380 + this.rpm * 1500 + c.gas * 1500, 0.05); s(this.mG.gain, (this.cambio > 0 ? 0.05 : 0.1 + c.gas * 0.11), 0.03);
+    this.girar(c.gas, this.cambio > 0);
     s(this.viento.g, (v / 52) ** 2 * 0.24); s(this.viento.f, 400 + v * 19); const de = c.suelo ? clamp((Math.abs(c.desliz) - 1.5) / 12) + (c.derrape ? 0.25 : 0) : 0, blando = c.q?.m.surf !== 'asfalto'; s(this.goma.g, de * (blando ? 0.08 : 0.24)); s(this.goma.f, blando ? 500 : 1150 + v * 7);
     s(this.roce.g, c.roce * 0.28); s(this.piso.g, c.suelo ? clamp(v / 60) * (blando ? 0.8 : 0.3) : 0);
   },
@@ -1230,7 +1421,7 @@ const guardarMias = () => { datos.mias = PISTAS.filter((p) => p.mia).map((p) => 
 function agregarMia(def) { if (datos.ocultas) datos.ocultas = datos.ocultas.filter((x) => x !== def.id); const i = PISTAS.findIndex((p) => p.id === def.id); if (i >= 0) { if (PISTAS[i].mia) PISTAS[i].nombre = def.nombre; guardarMias(); return i; } if (PISTAS.filter((p) => p.mia).length >= 40) return -1; PISTAS.push(def); guardarMias(); return PISTAS.length - 1; }
 function borrarMia(id) { const i = PISTAS.findIndex((p) => p.id === id && p.mia); if (i < 0) return; PISTAS.splice(i, 1); delete datos.rec[id]; delete datos.opt?.[id]; datos.ocultas = [...(datos.ocultas || []).filter((x) => x !== id), id].slice(-200); if (datos.pista >= i) datos.pista = Math.max(0, datos.pista - 1); guardarMias(); }
 for (const m of Array.isArray(datos.mias) ? datos.mias : []) if (m && m.c && codValido(m.c) && Object.hasOwn(LUGARES, m.t)) { const d = crearDef(m.n, m.t, m.c.split(' ')); if (!PISTAS.some((p) => p.id === d.id)) PISTAS.push(d); }
-delete datos.piloto; if (!datos.rec || typeof datos.rec !== 'object') datos.rec = {};
+if (!datos.autos || typeof datos.autos !== 'object') datos.autos = {}; delete datos.piloto; if (!datos.rec || typeof datos.rec !== 'object') datos.rec = {};
 for (const id in datos.rec) { const R = datos.rec[id], N = {}; for (const n in R) { const p = sumarPiloto(n); if (p && !(N[p.nombre]?.t <= R[n].t)) N[p.nombre] = R[n]; } datos.rec[id] = N; }
 datos.nombre = datos.nombre ? sumarPiloto(datos.nombre)?.nombre ?? null : null; const miPiloto = () => (datos.nombre && buscarPiloto(datos.nombre)) || INVITADO;
 if (!PISTAS[datos.pista]) datos.pista = 0; if (!LIMITES.includes(datos.limFps)) datos.limFps = 0; if (datos.cal !== 'auto' && !CALIDADES[datos.cal]) datos.cal = 'auto';
@@ -1320,7 +1511,7 @@ const alPonerMundo = () => { escena.environment = mundo.env; escena.environmentI
 const precalentar = () => {};
 // Los 12 carteles de la pista muestran a los mejores de esa pista y, si faltan, a otros del grupo y el nombre del juego
 function enCarteles() { const L = [miPiloto(), ...orden(PISTAS[datos.pista].id).map(([n]) => buscarPiloto(n)), ...PILOTOS].filter((p) => p !== INVITADO), U = [...new Set(L)].slice(0, 12), lema = ['Apúrate', 'Que te pillan']; for (let i = 0; U.length < 12; i++) U.push({ ...PINTAS[(i * 5) % 12], nombre: lema[i % 2], num: '!' }); return U; }
-function ponerModelo() { if (modelo) { escena.remove(modelo.G); modelo.liberar(); } modelo = crearModelo(miPiloto(), mundo.t.noche || 0); escena.add(modelo.G); if (mundo.t.noche) modelo.G.traverse((o) => { if (o.material?.envMapIntensity) o.material.envMapIntensity *= 1.2; }); }
+function ponerModelo() { if (modelo) { escena.remove(modelo.G); modelo.liberar(); } modelo = crearModelo(miPiloto(), mundo.t.noche || 0); modelo.ver = miPiloto().ver; escena.add(modelo.G); if (mundo.t.noche) modelo.G.traverse((o) => { if (o.material?.envMapIntensity) o.material.envMapIntensity *= 1.2; }); }
 let construida = null;
 async function cargarPista(i, forzar) {
   datos.pista = i; guardarDatos(); const clave = PISTAS[i].id + datos.cal; if (construida === clave && !forzar) return;
@@ -1378,7 +1569,7 @@ const Sectores = {
 // Los sectores de vueltas sin terminar se guardan al salir, no en plena carrera, para no provocar tirones
 addEventListener('visibilitychange', () => { if (document.hidden) guardarDatos(); }); addEventListener('pagehide', guardarDatos);
 function correr() { modo = 'carrera'; ponerModeloSi(); preparar(); if (fantasmas.length) precalentar(); mostrar(null); $('#hud').hidden = false; $('#tactil').hidden = !esTactil; reiniciar(); lienzoGL.focus?.(); }
-let modeloDe = -1; const ponerModeloSi = () => { if (modelo.d !== miPiloto()) ponerModelo(); };
+const ponerModeloSi = () => { if (modelo.d !== miPiloto() || modelo.ver !== miPiloto().ver) ponerModelo(); Sonido.elegir(miPiloto().auto?.[2] || 0); };
 function reiniciar() { if (Copa.sinReinicio()) { if (modo === 'pausa') pausa(false); return Copa.alPunto(); } if (Copa.activa && modo === 'fin') return Copa.multi ? undefined : Copa.seguir(); if (car.juntos && car.cuenta > 1.5) return; modo = 'carrera'; mostrar(null); $('#hud').hidden = false; ponerEn(auto, P, P.inicio, 0); copiar(antes, auto); Object.assign(car, { t: 0, ticks: 0, cuenta: 1.5, sig: 0, cps: [], punto: null, graba: [], final: 0, juntos: null, luz: 3 }); huellas.borrar(); camReset(); piloto = null; aviso(''); $('#delta').textContent = ''; Sectores.partir(); mundo.puertas.forEach((g) => { g.vel.visible = true; }); luzSalida(3); }
 function luzSalida(n) { const e = $('#cuenta'); e.textContent = n > 0 ? n : '¡YA!'; e.className = ''; void e.offsetWidth; e.className = n > 0 ? 'on' : 'on ya'; Sonido.luz(n); }
 function volver() { if (car.cuenta > 0 || car.final) return; if (!car.punto) return reiniciar(); restaurar(auto, car.punto, P); copiar(antes, auto); camReset(); }
@@ -1397,7 +1588,7 @@ function tickCarrera(e) {
 }
 function terminar(t) {
   car.t = t; car.final = 0.001; piloto = crearPiloto(P, 0.6); Sonido.meta(); car.graba.push({ p: auto.p.clone(), f: auto.f.clone(), u: auto.u.clone() }); const def = P.def, n = miPiloto().nombre, R = recs(def.id), ant = R[n]?.t, nuevo = ant == null || t < ant; const refs = car.ref;
-  if (nuevo) { if (Copa.activa) Copa.marca = { t, ant }; R[n] = { t, c: car.cps, f: codificar(car.graba) }; guardarDatos(); Red.subir(def.id, n); } else guardarDatos();
+  if (nuevo) { if (Copa.activa) Copa.marca = { t, ant }; R[n] = { t, c: car.cps, f: codificar(car.graba), ...(datos.autos[miPiloto().clave] ? { a: datos.autos[miPiloto().clave] } : {}) }; guardarDatos(); Red.subir(def.id, n); } else guardarDatos();
   const cs = [C('#ff4a35'), C('#ffb52e'), C('#12b8a6'), C('#ffffff')]; for (let i = 0; i < Math.min(260, cal().part); i++) part.emitir(auto.p.clone().addScaledVector(auto.f, 14 + Math.random() * 30).add(V((Math.random() - 0.5) * 16, 6 + Math.random() * 7, (Math.random() - 0.5) * 16)), V((Math.random() - 0.5) * 9, 3 + Math.random() * 6, (Math.random() - 0.5) * 9), { tipo: 'papel', vida: 2.5 + Math.random() * 2, t0: 0.34, t1: 0.34, c: cs[i % 4], g: 5, r: 0.8 });
   setTimeout(() => { if (car.final && modo === 'carrera') Copa.activa ? Copa.cerrar(t) : resultados(t, ant, nuevo, refs); }, 1300);
 }
@@ -1430,7 +1621,7 @@ function camDemo(s, dt) { // tomas de cine para el menú
   else if (k === 1 || k === 3) { cam.position.copy(cc.fijo); cam.lookAt(s.p); cam.fov = clamp(900 / Math.max(12, cam.position.distanceTo(s.p)), 16, 62); }
   else { cam.up.copy(s.u); cam.position.copy(s.p).addScaledVector(s.f, 4.6).addScaledVector(r, 3.4).addScaledVector(s.u, 0.9); cam.lookAt(_a.copy(s.p).addScaledVector(s.u, 0.5).addScaledVector(r, -0.9)); cam.fov = 58; }
 }
-function camGaraje(s, dt) { cc.ang = (cc.ang ?? 0.7) + dt * 0.16 + (cc.giro || 0); cc.giro = (cc.giro || 0) * 0.9; const ancho = innerWidth / innerHeight > 1.05, r = V().crossVectors(s.f, s.u), d = ancho ? 5.9 : 9.8; cam.up.set(0, 1, 0); cam.fov = 42; cam.position.copy(s.p).addScaledVector(s.f, Math.cos(cc.ang) * d).addScaledVector(r, Math.sin(cc.ang) * d).add(V(0, 1.35, 0)); cam.lookAt(_a.copy(s.p).add(V(0, ancho ? 0.45 : -1, 0))); if (ancho) cam.setViewOffset(innerWidth, innerHeight, innerWidth * -0.16, 0, innerWidth, innerHeight); }
+function camGaraje(s, dt) { cc.ang = (cc.ang ?? 0.7) + dt * 0.16 + (cc.giro || 0); cc.giro = (cc.giro || 0) * 0.9; const ancho = innerWidth / innerHeight > 1.05, r = V().crossVectors(s.f, s.u), d = ancho ? 5.9 : Math.max(9.8, (6.7 * innerHeight) / innerWidth); cam.up.set(0, 1, 0); cam.fov = 42; cam.position.copy(s.p).addScaledVector(s.f, Math.cos(cc.ang) * d).addScaledVector(r, Math.sin(cc.ang) * d).add(V(0, 1.35, 0)); cam.lookAt(_a.copy(s.p).add(V(0, ancho ? 0.45 : -d * 0.11, 0))); if (ancho) cam.setViewOffset(innerWidth, innerHeight, innerWidth * -0.16, 0, innerWidth, innerHeight); }
 { let x0 = null; lienzoGL.addEventListener('pointerdown', (e) => { x0 = e.clientX; }); addEventListener('pointermove', (e) => { if (x0 != null && modo === 'garaje') { cc.giro = (x0 - e.clientX) * 0.006; x0 = e.clientX; } }); addEventListener('pointerup', () => { x0 = null; }); }
 
 // ───────────────────────── Efectos del auto ─────────────────────────
@@ -1486,6 +1677,7 @@ function mostrar(id) { document.querySelectorAll('.pantalla').forEach((p) => { p
 function ir(m) { if (Copa.activa || Sala.id) Copa.salir(); if (m === 'pistas' && !datos.nombre) m = 'garaje'; modo = m; if (bajarNivel && P && m !== 'taller') cargarPista(datos.pista); if (m === 'inicio' || m === 'pistas') { mostrar('#' + m); if (P) demo(); } if (m === 'garaje') { mostrar('#garaje'); huellas.borrar(); pintarGaraje(); } if (m === 'pistas') pintarPistas(); quitarFantasmas(); cc.corte = true; }
 function pintarGaraje() {
   const d = miPiloto(); $('#ficha').style.setProperty('--c1', d.c1); $('#ficha').style.setProperty('--c2', d.txt); $('#ficha .num').textContent = d.num; $('#ficha h2').textContent = datos.nombre || 'Tu nombre'; $('#ficha .num').hidden = !datos.nombre; $('#nMsg').textContent = '';
+  $('#bAuto2').hidden = !datos.nombre;
   if (document.activeElement !== $('#nombre')) $('#nombre').value = datos.nombre || ''; pintarLista();
 }
 function pintarLista() {
@@ -1534,6 +1726,16 @@ clic('#bAtras1', () => { despues = null; ir('inicio'); }); $('#fNombre').addEven
 $('#lista').addEventListener('click', (e) => { const b = e.target.closest('button'), p = b && PILOTOS.find((x) => x.clave === b.dataset.k); if (p) { Sonido.iniciar(); Sonido.clic(); elegir(p.nombre); $('#nombre').value = p.nombre; pintarGaraje(); $(`#lista [data-k="${p.clave}"]`)?.focus(); } });
 function avisarRepetido() { const p = buscarPiloto($('#nombre').value); $('#nMsg').textContent = p && p !== miPiloto() ? `${p.nombre} ya está en la tabla. Si no eres tú, agrega tu apellido.` : ''; }
 $('#nombre').addEventListener('input', avisarRepetido);
+// Editor del vehículo: el auto se ve al lado y cada cambio queda guardado
+let desdeEditor = 'pistas'; const miAuto = () => datos.autos[miPiloto().clave] || [0, -1, 0, 0];
+function abrirEditor(de) { desdeEditor = de; conNombre(() => { modo = 'garaje'; huellas.borrar(); quitarFantasmas(); cc.corte = true; ponerModeloSi(); pintarEditor(); mostrar('#editor'); }); }
+function pintarEditor() {
+  const [t, c, m] = miAuto(), L = (id, N, k) => { $(id).innerHTML = N.map((n, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${n}</button>`).join(''); }; L('#eTipos', AUTOS, t); L('#eMotores', MOTORES.map((x) => x.n), m);
+  $('#eColores').innerHTML = COLORES.map(([n, a, b], i) => `<button type="button" data-i="${i}" title="${n}" aria-label="${n}" aria-pressed="${i === c}" style="--c1:${a};--c2:${b}"></button>`).join(''); $('#eA').textContent = AUTOS[t]; $('#eC').textContent = c < 0 ? 'el de tu nombre' : COLORES[c][0]; $('#eM').textContent = MOTORES[m].n;
+}
+function cambiarAuto(k, i) { const p = miPiloto(), a = [...miAuto()]; if (k === 'todo') a.splice(0, 3, ...i); else a[k] = i; a[3] = Math.max(a[3] + 1, Math.floor(Date.now() / 60000)); datos.autos[p.clave] = a; vestir(p, a); guardarDatos(); ponerModeloSi(); pintarEditor(); }
+for (const [id, k] of [['#eTipos', 0], ['#eColores', 1], ['#eMotores', 2]]) $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cambiarAuto(k, +b.dataset.i); Sonido.iniciar(); if (k === 2) Sonido.probar(+b.dataset.i); else Sonido.clic(); $(`${id} [data-i="${b.dataset.i}"]`).focus({ preventScroll: true }); });
+clic('#eAzar', () => { const al = (n) => Math.floor(Math.random() * n); cambiarAuto('todo', [al(AUTOS.length), al(COLORES.length), al(MOTORES.length)]); Sonido.probar(miAuto()[2]); }); clic('#eListo', () => ir(desdeEditor)); clic('#bAuto', () => abrirEditor('pistas')); clic('#bAuto2', () => abrirEditor('garaje'));
 $('#tarjetas').addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; Sonido.iniciar(); Sonido.clic(); datos.pista = i; pintarPistas(); $(`#tarjetas [data-i="${i}"]`).focus(); await cargarPista(i); });
 $('#rival').addEventListener('change', (e) => { datos.rival = e.target.value; guardarDatos(); });
 clic('#bOtra', reiniciarNuevo); function reiniciarNuevo() { preparar(); reiniciar(); $('#tactil').hidden = !esTactil; }
@@ -1687,7 +1889,7 @@ const Nube = {
     addEventListener('pagehide', () => { try { fetch(this.dir(ficha), { method: 'DELETE', keepalive: true }); } catch {} }); addEventListener('pageshow', (e) => { if (e.persisted) mandar(); });
     return {
       onPeers: (g) => { f = g; contar(); },
-      presence: async (p) => { mio = Object.fromEntries(Object.entries({ ...mio, ...p }).filter(([, v]) => v !== null)); const q = JSON.stringify([mio.n, mio.pi, mio.m, mio.j, mio.fin, mio.inv?.id, mio.cp]); const ya = q !== firma; firma = q; if (ya || (junto && !reloj)) programar(ya); },
+      presence: async (p) => { mio = Object.fromEntries(Object.entries({ ...mio, ...p }).filter(([, v]) => v !== null)); const q = JSON.stringify([mio.n, mio.pi, mio.m, mio.j, mio.fin, mio.inv?.id, mio.cp, mio.au]); const ya = q !== firma; firma = q; if (ya || (junto && !reloj)) programar(ya); },
     };
   },
 };
@@ -1711,18 +1913,18 @@ const Red = {
   oculta: (id) => (datos.ocultas || []).includes(id),
   valido(x) { // un tiempo que vino de afuera
     if (!x || typeof x !== 'object' || !nombreOk(x.p) || typeof x.pista !== 'string' || !tiempoOk(+x.t) || !Array.isArray(x.c) || x.c.length > 62 || !x.c.every(Number.isFinite)) return null;
-    const quien = sumarPiloto(x.p); if (!quien) return null; const r = { p: quien.nombre, pista: x.pista, t: Math.round(+x.t), c: x.c.map(Math.round) }; if (typeof x.f === 'string' && x.f.length < 60000) { try { if (decodificar(x.f).length >= 20) r.f = x.f; } catch {} } return r;
+    const quien = sumarPiloto(x.p); if (!quien) return null; const r = { p: quien.nombre, pista: x.pista, t: Math.round(+x.t), c: x.c.map(Math.round) }; if (typeof x.f === 'string' && x.f.length < 60000) { try { if (decodificar(x.f).length >= 20) r.f = x.f; } catch {} } if (autoOk(x.a)) r.a = [...x.a]; return r;
   },
   recibir(x) {
-    const r = this.valido(x); if (!r) return 0; const k = claveT(r.pista, r.p), v = this.nube.get(k); if (!v || r.t < v.t || (r.t === v.t && r.f)) this.nube.set(k, { t: r.t, f: !!r.f }); if (this.oculta(r.pista)) return 0;
-    const i = traerPista(r.pista, x.d); if (i < 0) return 0; const R = recs(r.pista), ya = R[r.p]; if (ya && (ya.t < r.t || (ya.t === r.t && (ya.f || !r.f)))) return 0; R[r.p] = { t: r.t, c: r.c, ...(r.f ? { f: r.f } : {}) }; return 1;
+    const r = this.valido(x); if (!r) return 0; if (r.a) recibirAuto(buscarPiloto(r.p), r.a); const k = claveT(r.pista, r.p), v = this.nube.get(k); if (!v || r.t < v.t || (r.t === v.t && r.f)) this.nube.set(k, { t: r.t, f: !!r.f }); if (this.oculta(r.pista)) return 0;
+    const i = traerPista(r.pista, x.d); if (i < 0) return 0; const R = recs(r.pista), ya = R[r.p]; if (ya && (ya.t < r.t || (ya.t === r.t && (ya.f || !r.f)))) return 0; R[r.p] = { t: r.t, c: r.c, ...(r.f ? { f: r.f } : {}), ...(r.a ? { a: r.a } : {}) }; return 1;
   },
   // Sube lo que este equipo sabe y la tabla no
   faltantes() { if (!this.listo) return; for (const d of PISTAS) for (const [n] of orden(d.id)) this.subir(d.id, n); },
   subir(id, n) {
     const r = datos.rec[id]?.[n], k = claveT(id, n), v = this.nube.get(k); if (!r || !this.db || !this.listo || (v && (v.t < r.t || (v.t === r.t && (v.f || !r.f))))) return;
     if (this.escribe === false) { this.pend.set(k, { p: n, pista: id, t: r.t, c: (r.c || []).slice(0, 62), d: pistaMini(PISTAS.find((p) => p.id === id)) }); return; }
-    if (!this.cola.some((q) => q[0] === 'tiempos/' + k)) this.cola.push(['tiempos/' + k, () => { const q = datos.rec[id]?.[n]; return q && { p: n, pista: id, t: q.t, c: q.c || [], ...(q.f ? { f: q.f } : {}), ...(pistaMini(PISTAS.find((p) => p.id === id)) ? { d: pistaMini(PISTAS.find((p) => p.id === id)) } : {}) }; }, k]); this.vaciar();
+    if (!this.cola.some((q) => q[0] === 'tiempos/' + k)) this.cola.push(['tiempos/' + k, () => { const q = datos.rec[id]?.[n]; return q && { p: n, pista: id, t: q.t, c: q.c || [], ...(q.f ? { f: q.f } : {}), ...(q.a ? { a: q.a } : {}), ...(pistaMini(PISTAS.find((p) => p.id === id)) ? { d: pistaMini(PISTAS.find((p) => p.id === id)) } : {}) }; }, k]); this.vaciar();
   },
   subirPista(def) { if (this.db && def?.mia && this.escribe !== false) { this.cola.push(['pistas/' + def.id, () => pistaMini(def)]); this.vaciar(); } },
   subirNombre(n) { const k = n && claveNombre(n); if (!k || !this.db || !this.nombres || this.nombres.has(k) || this.escribe === false || this.cola.some((q) => q[0] === 'nombres/' + k)) return; this.cola.push(['nombres/' + k, () => ({ n })]); this.vaciar(); },
@@ -1739,7 +1941,7 @@ const Red = {
   oir(peers) {
     const vivos = new Set(), g = [], ahora = performance.now();
     for (const p of peers) {
-      if (p.isMe) continue; const e = p.presence; if (!e || typeof e !== 'object') continue; const d = sumarPiloto(e.n); if (!d) continue; const id = String(p.peer); vivos.add(id);
+      if (p.isMe) continue; const e = p.presence; if (!e || typeof e !== 'object') continue; const d = sumarPiloto(e.n); if (!d) continue; if (e.au) recibirAuto(d, e.au); const id = String(p.peer); vivos.add(id);
       const x = { id, d, pi: String(e.pi || ''), m: String(e.m || ''), t: Number.isFinite(e.t) ? e.t : 0, j: e.j ? String(e.j) : '', fin: Number.isFinite(e.fin) ? e.fin : 0, cp: e.cp && typeof e.cp === 'object' ? e.cp : null }; g.push(x);
       if (Array.isArray(e.a) && e.a.length === 9 && e.a.every(Number.isFinite)) { let A = this.autos.get(id); if (!A) this.autos.set(id, (A = { L: [] })); A.x = x; if (A.k !== e.k) { A.k = e.k; const a = e.a; A.L.push({ h: ahora, p: V(a[0], a[1], a[2]), f: V(a[3], a[4], a[5]).normalize(), u: V(a[6], a[7], a[8]).normalize() }); if (A.L.length > 8) A.L.shift(); } } else if (this.autos.has(id)) this.autos.get(id).x = x;
       const v = e.inv; if (v && typeof v.id === 'string' && v.r > 1500 && v.r < 20000 && !this.vistas.has(v.id)) { this.vistas.add(v.id); if (Sala.id) continue; const i = this.oculta(v.pi) ? -1 : traerPista(String(v.pi), v.d); if (i >= 0) this.llamar({ id: v.id, i, q: d.nombre, hora: ahora + v.r }); }
@@ -1752,7 +1954,7 @@ const Red = {
   cuadro(dt) {
     const ahora = performance.now(), corre = modo === 'carrera' || modo === 'pausa' || modo === 'fin';
     if (this.sala && (this.tEnv += dt) > (corre && modo !== 'fin' ? 0.07 : 0.4)) {
-      this.tEnv = 0; const e = { n: miPiloto().nombre, pi: P.def.id, m: modo === 'taller' ? 'taller' : corre ? 'carrera' : 'menu', j: car.juntos || null, fin: car.final && car.juntos ? Math.round(car.t) : null, a: null, k: null, inv: null, rec: null };
+      this.tEnv = 0; const e = { n: miPiloto().nombre, pi: P.def.id, m: modo === 'taller' ? 'taller' : corre ? 'carrera' : 'menu', j: car.juntos || null, fin: car.final && car.juntos ? Math.round(car.t) : null, a: null, k: null, inv: null, rec: null, au: datos.autos[miPiloto().clave] || null };
       if (corre) { const r = (v, n) => Math.round(v * n) / n; e.a = [auto.p.x, auto.p.y, auto.p.z].map((v) => r(v, 100)).concat([...auto.f.toArray(), ...auto.u.toArray()].map((v) => r(v, 1000))); }
       if (this.inv) { const q = this.inv.hora - ahora; if (q > 1500) e.inv = { id: this.inv.id, pi: this.inv.pi, r: Math.round(q / 500) * 500, ...(this.inv.d ? { d: this.inv.d } : {}) }; else this.inv = null; }
       if (this.escribe === false && this.pend.size) { for (const [k, r] of this.pend) if (this.nube.get(k)?.t <= r.t) this.pend.delete(k); const L = [...this.pend.values()]; if (L.length) e.rec = L[Math.floor(ahora / 4000) % L.length]; if (!e.rec?.d) e.rec = e.rec && { ...e.rec, d: null }; }
@@ -1761,7 +1963,7 @@ const Red = {
     const L = [...this.autos.values()], h = ahora - (this.web ? 380 : 170); // por la web llegan menos posiciones por segundo
     L.forEach((A, i) => {
       const v = corre && (!Copa.activa || Sala.mostrarCar(A.x)) && A.x.m === 'carrera' && A.x.pi === P.def.id && A.L.length && ahora - A.L.at(-1).h < 4000; if (!v) { if (A.o) A.o.G.visible = false; return; }
-      if (A.o && A.o.d !== A.x.d) this.quitar(A); if (!A.o) { A.o = crearFantasma(A.x.d, null, true); A.o.d = A.x.d; escena.add(A.o.G); }
+      if (A.o && (A.o.d !== A.x.d || A.o.ver !== A.x.d.ver)) this.quitar(A); if (!A.o) { A.o = crearFantasma(A.x.d, null, true); A.o.d = A.x.d; A.o.ver = A.x.d.ver; escena.add(A.o.G); }
       let b = A.L.findIndex((q) => q.h >= h); if (b < 0) b = A.L.length - 1; const q1 = A.L[b], q0 = A.L[Math.max(0, b - 1)], k = q1 === q0 ? 1 : clamp((h - q0.h) / Math.max(1, q1.h - q0.h), 0, 1.6), s = { p: V(), f: V(), u: V() };
       if (q0.p.distanceTo(q1.p) > 40) copiar(s, q1); else { s.p.lerpVectors(q0.p, q1.p, k); s.f.lerpVectors(q0.f, q1.f, k).normalize(); s.u.lerpVectors(q0.u, q1.u, k).normalize(); }
       const lej = Math.max(0, V().subVectors(s.p, this.salida()).dot(s.f)), car1 = (i % 2 ? -1 : 1) * (1 + (i >> 1)) * 2.5 * clamp(1 - lej / 70); s.p.addScaledVector(V().crossVectors(s.f, s.u), car1); // en la largada se dibujan en carriles
@@ -2045,7 +2247,7 @@ clic('#cAmigos', () => Sala.crear()); clic('#sEmpezar', () => Sala.seguir()); cl
 (async () => {
   Sonido.volE = datos.volE; Sonido.volM = datos.volM; 
   await Promise.race([Promise.all(['800 40px "Saira Extra Condensed"', '700 20px "Saira Extra Condensed"'].map((f) => document.fonts.load(f))).catch(() => {}), new Promise((r) => setTimeout(r, 2500))]);
-  await cargarMaterial(renderer); tamano(); await cargarPista(datos.pista); ir('inicio'); try { if (sessionStorage.getItem('volver')) { sessionStorage.removeItem('volver'); origen = 'inicio'; pintarAjustes(); mostrar('#ajustes'); } } catch {} Red.iniciar(); Sala.porLink(); window.__listo = true; if (!window.__prueba) requestAnimationFrame(bucle); else window.__j = { cuadro, ir, correr, cargarPista, elegir, get auto() { return auto; }, get P() { return P; }, ritmo, precalentar, cal, nivel, tamano, get escalaDin() { return escalaDin; }, get mundo() { return mundo; }, car, cam, cc, datos, setP(n) { piloto = crearPiloto(P, n); return piloto; }, tick: tickCarrera, copiar, antes, dib, renderer, escena, ponerEn, PISTAS, THREE, set modo(m) { modo = m; }, get modo() { return modo; }, codigo, importar, taller, agregarPieza, abrirTaller, codigoTiempos, codigoPista, guardarTaller, CATALOGO, tiempoRef, choque, construirPista, crearDef, Red, Copa, Sala, FICHAS, get modeloActual() { return modelo; } };
+  await cargarMaterial(renderer); tamano(); await cargarPista(datos.pista); ir('inicio'); try { if (sessionStorage.getItem('volver')) { sessionStorage.removeItem('volver'); origen = 'inicio'; pintarAjustes(); mostrar('#ajustes'); } } catch {} Red.iniciar(); Sala.porLink(); window.__listo = true; if (!window.__prueba) requestAnimationFrame(bucle); else window.__j = { cuadro, ir, correr, cargarPista, elegir, get auto() { return auto; }, get P() { return P; }, ritmo, precalentar, cal, nivel, tamano, get escalaDin() { return escalaDin; }, get mundo() { return mundo; }, car, cam, cc, datos, setP(n) { piloto = crearPiloto(P, n); return piloto; }, tick: tickCarrera, copiar, antes, dib, renderer, escena, ponerEn, PISTAS, THREE, set modo(m) { modo = m; }, get modo() { return modo; }, codigo, importar, taller, agregarPieza, abrirTaller, codigoTiempos, codigoPista, guardarTaller, CATALOGO, tiempoRef, choque, construirPista, crearDef, Red, Copa, Sala, Sonido, MOTORES, AUTOS, COLORES, cambiarAuto, miPiloto, FICHAS, get modeloActual() { return modelo; } };
 })().catch((e) => { console.error(e); $('#carga').hidden = false; $('#carga b').textContent = 'No se pudo iniciar el juego'; $('#carga span').textContent = 'Necesitas un navegador con WebGL 2 (Chrome, Edge, Firefox o Safari al día) y la aceleración por hardware activada.'; });
 </script>
 </body>
