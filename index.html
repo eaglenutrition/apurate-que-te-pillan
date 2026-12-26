@@ -953,14 +953,12 @@ const PINTAS = [
   { c1: '#5cb531', c2: '#ffffff', c3: '#14351a', txt: '#ffffff', forma: 'gt', ala: 'aleta', aro: 12, dib: 'circulo' },
   { c1: '#ff4d8d', c2: '#ffb300', c3: '#3cf0d0', txt: '#ffffff', forma: 'rally', ala: 'doble', aro: 7, dib: 'espiral', iri: 1 },
 ];
-// Autos pedidos para una persona en particular, por su clave de nombre
-const ESPECIALES = { benjamaniac: { c1: '#2b2c30', c2: '#1b1c1f', c3: '#1c1c20', txt: '#ffa53a', forma: 'musculo', ala: 'aleta', aro: 6, dib: 'corte', mate: 1, faro: '#ff7412' } };
 const PILOTOS = [], NOMBRE_MAX = 14;
 // Dos escrituras del mismo nombre («José», «jose») son la misma persona. La clave sirve de id en la base de datos.
 const claveNombre = (n) => n.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9-]/g, (c) => (c === ' ' ? '_' : `_${c.charCodeAt(0).toString(16)}_`));
 const nombreOk = (n) => { if (typeof n !== 'string' || n.length > 60) return ''; const s = n.normalize('NFC').replace(/\s+/g, ' ').trim(); return s.length <= NOMBRE_MAX && /^[\p{Script=Latin}\d -]+$/u.test(s) && /[\p{L}\d]/u.test(s) ? s : ''; }; // solo letras, números, espacio y guion
 const buscarPiloto = (n) => { const s = nombreOk(n), k = s && claveNombre(s); return s ? PILOTOS.find((p) => p.clave === k) : undefined; };
-function crearPinta(nombre) { const clave = claveNombre(nombre); let h = 2166136261; for (const c of clave) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h >>>= 0; return { ...(ESPECIALES[clave] || PINTAS[h % PINTAS.length]), nombre, clave, num: String(1 + ((h >>> 8) % 99)) }; }
+function crearPinta(nombre) { const clave = claveNombre(nombre); let h = 2166136261; for (const c of clave) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h >>>= 0; return { ...PINTAS[h % PINTAS.length], nombre, clave, num: String(1 + ((h >>> 8) % 99)) }; }
 function sumarPiloto(n) { const ya = buscarPiloto(n); if (ya) return ya; const s = nombreOk(n); if (!s || PILOTOS.length >= 1000) return null; const p = crearPinta(s); PILOTOS.push(p); return p; }
 const INVITADO = crearPinta('Invitado'); // el auto que se ve antes de que alguien escriba su nombre
 const RUEDA = 0.36, EJE = 1.32, VIA = 0.86;
@@ -969,33 +967,32 @@ const placa = (d) => lienzo(256, 128, (c) => { c.scale(0.5, 0.5); c.fillStyle = 
 const tonoAro = (d) => (d.mate ? '#24262b' : ['#ffffff', '#f6ead0', '#8b929e'].includes(d.c3) ? '#c9ccd1' : ['#1c1c20', '#22242c', '#14351a', '#5b0f3c'].includes(d.c3) ? '#2a2c31' : '#8d9096');
 // Pintura de cada piloto: una paleta con color y brillo por pieza. Cambiar de piloto no crea mallas nuevas.
 function paleta(d) {
-  const o = (c, b) => { const k = C(c); return new THREE.Vector4(k.r, k.g, k.b, b); }, pin = (c) => '#' + C(c).lerp(C('#000'), 0.12).getHexString(), br = d.mate ? 0.25 : 0.8, L = { pint1: o(pin(d.c1), br), pint2: o(pin(d.c2 === '#f4f7ff' || d.mate ? '#16181d' : d.c2), br), negro: o('#0f1012', 0.2), vidrio: o('#07090c', 1), mec: o('#0a0a0b', 0.05), metal: o('#8d9095', 0.6), senal: o('#c4560a', 0.2), freno: o('#5a0508', 0.2), faro: d.faro ? o('#3a1604', 0.1) : o('#e8f1ff', 0.4), espejo: o('#9aa0a6', 1), r_aro: o(tonoAro(d), 0.6), r_aro2: o('#1c1d20', 0.3), r_lado: o('#1b1b1c', 0), r_goma: o('#161617', 0), r_disco: o('#77797e', 0.5) };
+  const o = (c, b) => { const k = C(c); return new THREE.Vector4(k.r, k.g, k.b, b); }, pin = (c) => '#' + C(c).lerp(C('#000'), 0.12).getHexString(), br = d.mate ? 0.25 : 0.8, L = { pint1: o(pin(d.c1), br), pint2: o(pin(d.c2 === '#f4f7ff' || d.mate ? '#16181d' : d.c2), br), negro: o('#0f1012', 0.2), vidrio: o('#07090c', 1), mec: o('#0a0a0b', 0.05), metal: o('#8d9095', 0.6), senal: o('#c4560a', 0.2), freno: o('#5a0508', 0.2), faro: o('#e8f1ff', 0.4), espejo: o('#9aa0a6', 1), r_aro: o(tonoAro(d), 0.6), r_aro2: o('#1c1d20', 0.3), r_lado: o('#1b1b1c', 0), r_goma: o('#161617', 0), r_disco: o('#77797e', 0.5) };
   return ROLES.map((k) => L[k]);
 }
 let cieloAuto = null; // cielo del paisaje actual, para los reflejos de la carrocería
 function materialAuto(d, noche, params = {}) {
-  const u = { uPal: { value: paleta(d) }, uFreno: { value: 0.5 }, uNo: { value: noche }, uLuzF: { value: d.faro ? V(...C(d.faro).toArray()).multiplyScalar(1.1) : V(1, 1.1, 1.25) }, ...cieloAuto };
-  const m = mat({ ...params }, { sinFoco: true, u, vp: `attribute float aR; uniform vec4 uPal[${ROLES.length}]; uniform float uFreno, uNo; uniform vec3 uLuzF; varying vec4 vC4; varying vec3 vEm;`,
-    v: `{ int r = int(aR+.5); vC4 = uPal[r]; vEm = r == ${ROLES.indexOf('freno')} ? vec3(1.,.03,.04)*uFreno : r == ${ROLES.indexOf('faro')} ? uLuzF*(1.+uNo*2.) : vec3(0.); }`,
+  const u = { uPal: { value: paleta(d) }, uFreno: { value: 0.5 }, uNo: { value: noche }, ...cieloAuto };
+  const m = mat({ ...params }, { sinFoco: true, u, vp: `attribute float aR; uniform vec4 uPal[${ROLES.length}]; uniform float uFreno, uNo; varying vec4 vC4; varying vec3 vEm;`,
+    v: `{ int r = int(aR+.5); vC4 = uPal[r]; vEm = r == ${ROLES.indexOf('freno')} ? vec3(1.,.03,.04)*uFreno : r == ${ROLES.indexOf('faro')} ? vec3(1.,1.1,1.25)*(1.+uNo*2.) : vec3(0.); }`,
     fp: `varying vec4 vC4; varying vec3 vEm; uniform float uNo; uniform vec3 uSol; ${GLSL_CIELO}`, color: 'diffuseColor.rgb = vC4.rgb;',
     luz: `{ vec3 I = -normalize(vViewPosition), R = (vec4(reflect(I,normal),0.)*viewMatrix).xyz; float f = 1.-max(dot(-I,normal),0.); f *= f; float F = vC4.a*(.06+.6*f*f); vec3 e = mix(vec3(.05,.05,.055), cieloBase(R), smoothstep(-.06,.12,R.y)); e += uNo*vec3(1.,.72,.42)*smoothstep(.93,1.,sin(R.x*5.+(uCar.x+uCar.z)*.17))*smoothstep(.05,.4,R.y)*5.; totalEmissiveRadiance += vEm + min(e,vec3(4.))*F + vec3(1.,.95,.85)*pow(max(dot(R,uSol),0.),90.)*vC4.a*(1.-uNo)*1.3; }`,
   }); m.uFreno = u.uFreno; return m;
 }
 const geoBorroso = new THREE.CircleGeometry(0.292, 24).rotateY(Math.PI / 2); geoBorroso.compartida = true;
 const giroVisible = (v) => 15 * Math.tanh(v / RUEDA / 15); // tope para que las ruedas no parezcan ir al revés
-const geoAuto = (d, n) => { if (d.forma !== 'musculo') return GEO[n]; if (!GEO.musculo) { const m = piezasMusculo(), j = (T) => juntarPartes(Object.entries(T)); GEO.musculo = { cuerpo: j(m.cuerpo), rueda: j(m.del), tras: j(m.tras), yT: MUSCULO.y }; } return GEO.musculo; };
 function armarAuto(geo, m, caja, G, borroso) {
   const ruedas = [], cu = new THREE.Mesh(geo.cuerpo, m); cu.scale.setScalar(ESC); cu.position.z = DZ * ESC; caja.add(cu);
-  for (const [x, y, z] of [[0.9755, 0.3838, 1.4857], [-0.9767, 0.3838, 1.4857], [0.9825, geo.yT || 0.3838, -1.314], [-0.9817, geo.yT || 0.3838, -1.314]]) {
-    const p = new THREE.Group(), lado = new THREE.Group(), gi = new THREE.Mesh(z < 0 && geo.tras ? geo.tras : geo.rueda, m); lado.scale.setScalar(ESC); if (x < 0) lado.rotation.y = Math.PI; p.add(lado); lado.add(gi); p.position.set(x * ESC, y * ESC, (z + DZ) * ESC); G.add(p);
+  for (const [x, y, z] of [[0.9755, 0.3838, 1.4857], [-0.9767, 0.3838, 1.4857], [0.9825, 0.3838, -1.314], [-0.9817, 0.3838, -1.314]]) {
+    const p = new THREE.Group(), lado = new THREE.Group(), gi = new THREE.Mesh(geo.rueda, m); lado.scale.setScalar(ESC); if (x < 0) lado.rotation.y = Math.PI; p.add(lado); lado.add(gi); p.position.set(x * ESC, y * ESC, (z + DZ) * ESC); G.add(p);
     if (borroso) { const e = new THREE.Mesh(geoBorroso, borroso); e.position.x = 0.112; e.renderOrder = 7; lado.add(e); }
-    ruedas.push({ p, gi, y: y * ESC, del: z > 0, s: x < 0 ? -1 : 1 });
+    ruedas.push({ p, gi, del: z > 0, s: x < 0 ? -1 : 1 });
   }
   return ruedas;
 }
 const soltar = (G) => G.traverse((o) => { if (o.geometry && !o.geometry.compartida) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { m.map?.dispose(); m.dispose(); }); });
 function crearModelo(d, noche) {
-  const G = new THREE.Group(), caja = new THREE.Group(), M = materialAuto(d, noche); M.borroso = mat({ color: C(tonoAro(d)).multiplyScalar(0.55), transparent: true, opacity: 0, depthWrite: false }, { sinFoco: true }); G.add(caja); const ruedas = armarAuto(geoAuto(d, 'coche'), M, caja, G, M.borroso);
+  const G = new THREE.Group(), caja = new THREE.Group(), M = materialAuto(d, noche); M.borroso = mat({ color: C(tonoAro(d)).multiplyScalar(0.55), transparent: true, opacity: 0, depthWrite: false }, { sinFoco: true }); G.add(caja); const ruedas = armarAuto(GEO.coche, M, caja, G, M.borroso);
   { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.359 * ESC, 0.128 * ESC), mat({ map: placa(d) }, { sinFoco: true })); e.rotation.y = Math.PI; e.position.set(0, 0.315 * ESC, (-1.9287 + DZ) * ESC); caja.add(e); }
   const so = new THREE.Mesh(new THREE.PlaneGeometry(3, 5.6).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, uniforms: { k: { value: 1 } }, vertexShader: VS, fragmentShader: 'varying vec2 vUv; uniform float k; void main(){ vec2 p = abs(vUv-.5)*vec2(3.,5.6)-vec2(.62,1.75); float d = length(max(p,0.)); gl_FragColor = vec4(0.,0.,0.,smoothstep(.8,.0,d)*.72*k); }' })); so.position.y = 0.03; so.renderOrder = 3; G.add(so);
   const st = { giro: 0, cab: 0, ala: 0, alt: 0, va: 0, dir: 0 };
@@ -1006,7 +1003,7 @@ function crearModelo(d, noche) {
       st.giro += giroVisible(c.vel) * dt; M.borroso.opacity = 0.62 * smooth((Math.abs(c.vel) - 7) / 16); M.borroso.visible = M.borroso.opacity > 0.01; st.dir = damp(st.dir, c.dir * 0.3, 16, dt); const ac = clamp((c.vel - (st.v ?? c.vel)) / Math.max(dt, 0.004), -40, 40); st.v = c.vel;
       st.cab = damp(st.cab, clamp(-ac * 0.0007, -0.022, 0.022), 7, dt); st.ala = damp(st.ala, -c.dir * clamp(Math.abs(c.vel) / 60) * 0.035, 7, dt); if (c.golpe > 0.35 && c.suelo) st.va = -c.golpe * 1.4; st.va += (-st.alt * 190 - st.va * 15) * dt; st.alt = clamp(st.alt + st.va * dt, -0.05, 0.05);
       caja.rotation.set(st.cab, 0, st.ala); caja.position.y = st.alt + (c.suelo ? Math.sin(st.giro * 0.9) * 0.0016 * clamp(Math.abs(c.vel) / 30) : 0.03);
-      for (const r of ruedas) { r.p.rotation.y = r.del ? -st.dir : 0; r.gi.rotation.x = st.giro * r.s; r.p.position.y = damp(r.p.position.y, r.y - (c.suelo ? 0 : 0.09), 14, dt); }
+      for (const r of ruedas) { r.p.rotation.y = r.del ? -st.dir : 0; r.gi.rotation.x = st.giro * r.s; r.p.position.y = damp(r.p.position.y, CENTRO[1] * ESC - (c.suelo ? 0 : 0.09), 14, dt); }
       M.uFreno.value = c.freno > 0.1 ? 5 : 0.5;
       so.material.uniforms.k.value = c.suelo ? 1 : 0;
     },
@@ -1016,55 +1013,9 @@ function crearModelo(d, noche) {
 
 // Autos de los demás: `solido` para quien corre en vivo, translúcido para los fantasmas
 function crearFantasma(d, color, solido) {
-  const G = new THREE.Group(), caja = new THREE.Group(), k = d.c1 ? d : { nombre: d.nombre, c1: '#c9a24a', c2: '#17171b', c3: '#1c1c20' }, M = materialAuto(k, 0, solido ? {} : { transparent: true, opacity: 0.45 }); G.add(caja); const ruedas = armarAuto(geoAuto(k, 'coche_lejos'), M, caja, G);
+  const G = new THREE.Group(), caja = new THREE.Group(), k = d.c1 ? d : { nombre: d.nombre, c1: '#c9a24a', c2: '#17171b', c3: '#1c1c20' }, M = materialAuto(k, 0, solido ? {} : { transparent: true, opacity: 0.45 }); G.add(caja); const ruedas = armarAuto(GEO.coche_lejos, M, caja, G);
   const et = new THREE.Sprite(new THREE.SpriteMaterial({ map: lienzo(256, 64, (c) => { c.font = '700 40px "Saira Extra Condensed", "Arial Narrow", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 6; c.strokeStyle = 'rgba(15,12,20,.7)'; c.strokeText(d.nombre, 128, 34); c.fillStyle = '#fff'; c.fillText(d.nombre, 128, 34); }), transparent: true, depthWrite: false, fog: false })); et.scale.set(2.4, 0.6, 1); et.position.y = 1.85; G.add(et); et.renderOrder = 12;
   return { G, M, ruedas, et, liberar() { soltar(G); } };
-}
-// ───────────────────────── Auto «músculo» ─────────────────────────
-// Diseño propio hecho con fórmulas, sin archivos que descargar: cupé ancho negro mate, aletas traseras, motor a la vista y barras.
-// Devuelve triángulos sueltos por pieza (con los mismos nombres que el auto escaneado) y cada motor los convierte a sus mallas.
-const MUSCULO = { y: 0.45 }; // altura del centro de las ruedas de atrás, que son más grandes
-function piezasMusculo() {
-  const cuerpo = {}, del = {}, tras = {}; let D = cuerpo;
-  // Cuadrilátero que mira hacia `f`; con `esp` agrega también el del otro lado del auto
-  const tri = (k, a, b, c, f) => { const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; if (Math.hypot(...n) < 1e-7) return; (D[k] ||= []).push(n[0] * f[0] + n[1] * f[1] + n[2] * f[2] < 0 ? [a, c, b] : [a, b, c]); };
-  const cuad = (k, a, b, c, d, f, esp = true) => { tri(k, a, b, c, f); tri(k, a, c, d, f); if (esp) { const m = (p) => [-p[0], p[1], p[2]]; tri(k, m(a), m(b), m(c), m(f)); tri(k, m(a), m(c), m(d), m(f)); } };
-  const caja = (k, x0, x1, y0, y1, z0, z1, esp = true) => { const p = (i, j, l) => [i ? x1 : x0, j ? y1 : y0, l ? z1 : z0]; for (const [e, f] of [[0, -1], [0, 1], [1, -1], [1, 1], [2, -1], [2, 1]]) { const h = f > 0 ? 1 : 0, q = (i, j) => { const v = [i, j]; v.splice(e, 0, h); return p(...v); }, n = [0, 0, 0]; n[e] = f; cuad(k, q(0, 0), q(1, 0), q(1, 1), q(0, 1), n, esp); } };
-  const tubo = (k, a, b, r, seg = 6, r2 = r, esp = true) => {
-    const e = b.map((v, i) => v - a[i]), L = Math.hypot(...e), z = e.map((v) => v / L), s = Math.abs(z[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], cr = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; let x = cr(s, z); const l = Math.hypot(...x); x = x.map((v) => v / l); const y = cr(z, x), en = (c, R, t) => c.map((v, i) => v + R * (Math.cos(t) * x[i] + Math.sin(t) * y[i]));
-    for (let i = 0; i < seg; i++) { const t0 = (i / seg) * 6.28319, t1 = ((i + 1) / seg) * 6.28319, tm = (t0 + t1) / 2; cuad(k, en(a, r, t0), en(a, r, t1), en(b, r2, t1), en(b, r2, t0), en([0, 0, 0], 1, tm), esp); cuad(k, b, en(b, r2, t0), en(b, r2, t1), b, z, esp); cuad(k, a, en(a, r, t0), en(a, r, t1), a, z.map((v) => -v), esp); }
-  };
-  const curva = (T) => (z) => { let i = 0; while (i < T.length - 2 && z < T[i + 1][0]) i++; const [z0, a] = T[i], [z1, b] = T[i + 1]; return lerp(a, b, smooth((z0 - z) / (z0 - z1))); }; // tabla de adelante hacia atrás
-  // Une secciones: cada una es una lista de puntos [x, y] recorrida desde el centro hacia afuera y abajo
-  const unir = (S, roles, z) => { for (let s = 0; s < S.length - 1; s++) for (let i = 0; i < roles.length; i++) { const a = S[s][i], b = S[s][i + 1], c = S[s + 1][i + 1], d = S[s + 1][i], f = [-(b[1] - a[1]) - (c[1] - d[1]), b[0] - a[0] + c[0] - d[0], 0]; cuad(roles[i], [...a, z[s]], [...b, z[s]], [...c, z[s + 1]], [...d, z[s + 1]], f); } };
-  const ZD = 1.4857, ZT = -1.314, ancho = curva([[2.42, 0.98], [2.1, 1.05], [1.45, 1.15], [0.75, 1.06], [0, 1.03], [-0.65, 1.09], [-1.3, 1.21], [-1.9, 1.21], [-2.38, 1.13]]), hombro = curva([[2.42, 0.78], [1.5, 0.89], [0.6, 0.82], [-0.2, 0.83], [-1.3, 0.99], [-1.9, 1.03], [-2.38, 1.12]]), cresta = curva([[2.42, 0.85], [1.95, 0.95], [1.4, 1.0], [0.7, 0.93], [-0.2, 0.92], [-1.2, 1.07], [-1.85, 1.15], [-2.38, 1.2]]), capo = curva([[2.42, 0.83], [1.5, 0.89], [0.9, 0.91], [-0.95, 0.92]]);
-  const bajo = (z) => { const arco = (c, y, R) => (Math.abs(z - c) < R ? y + Math.sqrt(R * R - (z - c) ** 2) : 0); return Math.max(z > 2.05 ? lerp(0.24, 0.3, (z - 2.05) / 0.37) : 0.24, arco(ZD, 0.3838, 0.45), arco(ZT, 0.45, 0.51), z < -1.8 ? lerp(0.6, 1.08, (-1.8 - z) / 0.58) : 0); };
-  const arcoZ = (c, R) => [1, 0.985, 0.92, 0.78, 0.55, 0.28, 0, -0.28, -0.55, -0.78, -0.92, -0.985, -1].map((k) => c + k * R), orden = (L) => [...new Set(L)].sort((a, b) => b - a);
-  // Carrocería de la nariz al final de la cabina, y aletas de ahí para atrás
-  { const z = orden([2.42, 2.3, 2.12, ...arcoZ(ZD, 0.45), 0.8, 0.45, 0, -0.4, -0.7, ...arcoZ(ZT, 0.51).filter((q) => q > -0.95), -0.95]); unir(z.map((q) => { const x = ancho(q), b = bajo(q), h = hombro(q), m = Math.max(0.5, b + 0.015); return [[0, capo(q)], [x - 0.4, capo(q)], [x - 0.16, cresta(q)], [x, h], [x - 0.015, Math.min(h - 0.01, m)], [x - 0.06, b], [0.6, b]]; }), ['pint1', 'pint1', 'pint1', 'pint1', 'pint1', 'mec'], z); }
-  { const z = orden([-0.95, ...arcoZ(ZT, 0.51).filter((q) => q < -0.95), -1.9, -2.05, -2.2, -2.38]), dentro = curva([[-0.95, 0.68], [-1.8, 0.76], [-2.38, 1.02]]), S = z.map((q) => { const x = ancho(q), b = bajo(q), h = Math.max(hombro(q), b + 0.02), xi = dentro(q); return [[xi, Math.max(0.46, b)], [xi + 0.02, cresta(q) - 0.07], [x - 0.13, cresta(q)], [x, h], [x - 0.015, Math.min(h - 0.01, Math.max(0.5, b + 0.015))], [x - 0.05, b], [xi, Math.max(0.46, b)]]; }); unir(S, ['pint2', 'pint1', 'pint1', 'pint1', 'pint1', 'mec'], z); const F = S.at(-1), q = z.at(-1); for (let i = 1; i < 5; i++) cuad('pint1', [...F[0], q], [...F[i], q], [...F[i + 1], q], [...F[0], q], [0, 0, -1]); }
-  // Frente: parrilla ancha hundida con luces chicas en las puntas
-  caja('pint1', 0, 0.93, 0.745, 0.835, 2.28, 2.45); caja('pint2', 0, 0.95, 0.27, 0.5, 2.26, 2.46); caja('pint1', 0.92, 0.98, 0.29, 0.8, 2.26, 2.44); caja('negro', 0, 0.93, 0.49, 0.76, 2.24, 2.33); for (let i = 0; i < 4; i++) caja('mec', 0, 0.7, 0.535 + i * 0.052, 0.55 + i * 0.052, 2.3, 2.41); caja('negro', 0.71, 0.91, 0.565, 0.7, 2.3, 2.4); for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) caja('faro', 0.735 + i * 0.055, 0.777 + i * 0.055, 0.59 + j * 0.05, 0.628 + j * 0.05, 2.39, 2.415);
-  caja('negro', 0, 0.8, 0.2, 0.28, 2.15, 2.4); caja('pint2', 0, 0.36, 0.86, 0.945, 1.12, 1.98); for (let i = 0; i < 5; i++) caja('mec', 0.04, 0.32, 0.94, 0.955, 1.22 + i * 0.15, 1.29 + i * 0.15);
-  caja('negro', 0, 0.64, 0.45, 0.8, 0.9, 2.2); // tapa la vista de lado a lado por el hueco de las ruedas
-  // Cabina baja
-  const a = [0.86, 0.9, 1.02], b = [0.64, 1.19, 0.42], c = [0.62, 1.18, -0.5], d = [0.84, 0.93, -1.1], ac = [0, 0.92, 1.1], bc = [0, 1.235, 0.46], cc = [0, 1.225, -0.52], dc = [0, 0.95, -1.12];
-  cuad('vidrio', ac, a, b, bc, [0, 0.6, 1]); cuad('vidrio', a, b, c, d, [1, 0.6, 0]); cuad('vidrio', cc, c, d, dc, [0, 1, -0.6]); cuad('pint1', bc, b, c, cc, [0, 1, 0]); for (const [p, q, r] of [[a, b, 0.032], [b, c, 0.03], [c, d, 0.036], [[0.875, 0.9, -0.12], [0.632, 1.185, -0.1], 0.026]]) tubo('pint1', p, q, r, 5); tubo('negro', [0, bc[1] - 0.012, bc[2]], b, 0.022, 5); cuad('pint1', [0.638, 1.18, -0.5], [0.862, 0.93, -1.1], [0.872, 0.915, -0.62], [0.862, 0.93, -1.1], [1, 0.6, 0]);
-  caja('negro', 0.9, 1.06, 0.93, 1.0, 0.72, 0.84); caja('negro', 0.8, 0.99, 0.2, 0.3, -0.75, 0.98); caja('mec', 0, 0.62, 0.18, 0.5, -1.9, 2.2);
-  // Atrás: motor, barras, salida de gases y luces rojas
-  caja('negro', 0, 0.76, 0.3, 0.93, -1.0, -0.92); caja('metal', 0, 0.17, 0.48, 0.72, -1.68, -1.08); caja('negro', 0.17, 0.35, 0.52, 0.76, -1.66, -1.1); for (let i = 0; i < 4; i++) tubo('metal', [0.1, 0.7, -1.18 - i * 0.135], [0.17, 0.88, -1.18 - i * 0.135], 0.042, 7, 0.052); tubo('mec', [0.34, 0.6, -1.15], [0.58, 0.52, -1.8], 0.05, 7);
-  tubo('negro', [0.5, 1.2, -0.48], [0.78, 0.98, -1.85], 0.032, 6); tubo('negro', [0, 0.96, -1.85], [0.8, 0.96, -1.85], 0.03, 6); tubo('negro', [0.55, 0.96, -1.85], [0.5, 0.45, -1.82], 0.028, 6);
-  tubo('metal', [0, 0.64, -1.66], [0, 0.64, -2.06], 0.15, 12, 0.185, false); tubo('mec', [0, 0.64, -2.0], [0, 0.64, -2.065], 0.15, 12, 0.155, false); tubo('freno', [0, 0.64, -2.05], [0, 0.64, -2.07], 0.09, 10, 0.09, false);
-  caja('negro', 0, 0.74, 0.2, 0.45, -1.92, -1.72); caja('freno', 0, 0.2, 1.205, 1.232, -0.575, -0.53); caja('negro', 0.82, 1.08, 0.76, 0.95, -2.14, -1.88); for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) caja('freno', 0.85 + j * 0.11, 0.94 + j * 0.11, 0.785 + i * 0.052, 0.822 + i * 0.052, -2.155, -2.13);
-  // Ruedas: goma ancha y tapa lisa con pernos. x crece hacia afuera
-  const rueda = (T, x0, x1, R) => { D = T; const n = 22, perfil = [[x0, 0.3 * R, 'r_lado'], [x0, 0.93 * R, 'r_goma'], [x0 + 0.03, R, 'r_goma'], [x1 - 0.03, R, 'r_goma'], [x1, 0.93 * R, 'r_lado'], [x1, 0.68 * R, 'r_aro'], [x1 - 0.035, 0.62 * R, 'r_aro2'], [x1 - 0.005, 0.3 * R, 'r_aro2'], [x1 + 0.005, 0, '']], en = (p, t) => [p[0], p[1] * Math.cos(t), p[1] * Math.sin(t)];
-    for (let i = 0; i < perfil.length - 1; i++) for (let j = 0; j < n; j++) { const p = perfil[i], q = perfil[i + 1], t = (j / n) * 6.28319, u = ((j + 1) / n) * 6.28319, dx = q[0] - p[0], dr = q[1] - p[1], m = (t + u) / 2; cuad(p[2], en(p, t), en(p, u), en(q, u), en(q, t), [-dr, dx * Math.cos(m), dx * Math.sin(m)], false); }
-    for (let i = 0; i < 6; i++) { const t = (i / 6) * 6.28319, y = 0.46 * R * Math.cos(t), z = 0.46 * R * Math.sin(t); caja('r_aro', x1 - 0.03, x1 - 0.006, y - 0.022, y + 0.022, z - 0.022, z + 0.022, false); } D = cuerpo; };
-  rueda(del, -0.16, 0.13, 0.3838); rueda(tras, -0.29, 0.15, MUSCULO.y);
-  // Normales: suaves donde la superficie es curva, vivas donde hay un canto
-  const listo = (T) => { const R = {}; for (const [k, L] of Object.entries(T)) { const N = L.map(([a, b, c]) => { const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]); return [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; }), U = N.map((n) => { const l = Math.hypot(...n); return n.map((v) => v / l); }), en = new Map(), cl = (p) => p.map((v) => Math.round(v * 2000)).join(); L.forEach((t, i) => t.forEach((p) => { const q = cl(p); en.has(q) ? en.get(q).push(i) : en.set(q, [i]); }));
-      const p = [], n = [], ix = [], ya = new Map(); L.forEach((t, i) => t.forEach((v) => { const s = [0, 0, 0]; for (const j of en.get(cl(v))) if (U[i][0] * U[j][0] + U[i][1] * U[j][1] + U[i][2] * U[j][2] > 0.8) for (let e = 0; e < 3; e++) s[e] += N[j][e]; const l = Math.hypot(...s), m = s.map((e) => Math.round((e / l) * 127)), q = cl(v) + '|' + m; let id = ya.get(q); if (id === undefined) { ya.set(q, (id = p.length / 3)); p.push(...v); n.push(...m); } ix.push(id); })); R[k] = { p: new Float32Array(p), n: new Int8Array(n), i: new Uint16Array(ix) }; } return R; };
-  return { cuerpo: listo(cuerpo), del: listo(del), tras: listo(tras) };
 }
 // ───────────────────────── Sonido (todo sintetizado) ─────────────────────────
 const Sonido = {
