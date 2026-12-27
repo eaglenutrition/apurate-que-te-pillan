@@ -123,6 +123,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0;font-size:1
 @media(max-height:700px){#gp{width:250px}#gp ol.dos{columns:2;column-gap:12px}#gp ol.dos li{break-inside:avoid;margin:0;padding:1px 3px;gap:4px}#gp .gpR{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:baseline;margin-top:4px;padding-top:3px}#gp .gpR p{text-align:right}#gp .gpS{grid-column:1/-1;display:flex;gap:0 10px}}
 @media(max-height:700px) and (pointer:fine){#gp{width:300px;font-size:15px}}
 @media(pointer:coarse) and (orientation:portrait){#gp{top:126px;left:12px;right:12px;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#gp .gpP,#gp ol{grid-column:1/-1}#gp ol.dos{columns:2;column-gap:14px}#gp ol.dos li{break-inside:avoid;margin:0;padding:1px 4px}#gp .gpS{display:flex;gap:0 8px}.gp #crono{top:auto;bottom:128px;left:14px;transform:none;min-width:0;padding:0;text-align:left}.gp #cp{top:auto;bottom:174px;left:14px;transform:none}.gp #sectores{top:auto;right:auto;bottom:206px;left:12px}.gp #delta{top:372px}.gp #aviso{top:466px}}
+#gp li u{min-width:3.1em;text-align:right;flex:none;font-variant-numeric:tabular-nums}#gp ol.dos u{min-width:0}#gp li .bien{color:#7fe0ab}#gp li .mal{color:#ff9a8c}#delta .riv:empty{display:none}#delta .riv span{white-space:nowrap}#delta .riv span+span{margin-left:14px}@media(pointer:coarse){#delta .riv span{display:block}#delta .riv span+span{margin:0}}
 @media(pointer:coarse) and (orientation:landscape){#gp .gpR{margin-top:2px;padding-top:2px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js"}}</script>
@@ -2281,7 +2282,7 @@ const Gp = {
     const bots = Copa.crearBots(this.dif, n - L.length, az, L.map((x) => x[1])).map((b, i) => { const d = crearPinta(b.n); vestir(d, [Math.floor(az() * AUTOS.length), Math.floor(az() * COLORES.length), 0, 0]); return { n: b.n, nivel: b.nivel, d, bot: i, sem: Math.floor(az() * 1e9) }; });
     this.soltar(); this.A = [...hum, ...bots]; const lugar = this.A.map((_, i) => i); for (let i = lugar.length - 1; i > 0; i--) { const j = Math.floor(az() * (i + 1)); [lugar[i], lugar[j]] = [lugar[j], lugar[i]]; }
     this.A.forEach((Q, i) => {
-      const p = lugar.indexOf(i); Object.assign(Q, { i, s: P.largo - 10 - p * 7, x: p % 2 ? -3.3 : 3.3, v: 0, v0: 0, v0x: 0, vta: 0, k: 0, t0: 0, cps: [], sec: [], mej: 0, ult: 0, fin: 0, ido: false, fuera: false, r: null, tot: [], a: V(), pos: V(), gi: 0, im: 0, fijo: !Q.yo && (Q.hum || (this.multi && !this.anf)) });
+      const p = lugar.indexOf(i); Object.assign(Q, { i, s: P.largo - 10 - p * 7, x: p % 2 ? -3.3 : 3.3, v: 0, v0: 0, v0x: 0, vta: 0, k: 0, t0: 0, cps: [], sec: [], mej: 0, ult: 0, fin: 0, ido: false, fuera: false, r: null, tot: [], paso: [], a: V(), pos: V(), gi: 0, im: 0, fijo: !Q.yo && (Q.hum || (this.multi && !this.anf)) });
       if (Q.yo) { this.yo = Q; Q.c = auto; ponerEn(auto, P, Q.s, 0, Q.x); } else { if (!Q.fijo) this.manejado(Q); Q.o = crearFantasma(Q.d, null, true); escena.add(Q.o.G); this.dibujar(Q, 0, 1); }
     });
     if (!this.sombra) { this.sombra = new THREE.InstancedMesh(new THREE.PlaneGeometry(3, 5.6).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 vUv; void main(){ vec2 p = abs(vUv-.5)*vec2(3.,5.6)-vec2(.62,1.75); gl_FragColor = vec4(0.,0.,0.,smoothstep(.8,.0,length(max(p,0.)))*.72); }' }), GP_MAX); this.sombra.frustumCulled = false; this.sombra.renderOrder = 3; }
@@ -2291,7 +2292,7 @@ const Gp = {
   soltar() { for (const Q of this.A) if (Q.o) { escena.remove(Q.o.G); Q.o.liberar(); Q.o = null; } this.A = []; if (this.sombra) escena.remove(this.sombra); },
   largar(L, semilla, t0) {
     this.def = P.def; if (this.ses?.id !== P.def.id) this.ses = { id: P.def.id, v: null, S: [] }; this.activa = this.corriendo = true; this.serie++; modo = 'carrera'; ponerModeloSi(); this.armar(L, semilla);
-    Object.assign(this, { ticks: 0, cuenta: t0 ? (t0 - this.hora()) / 1000 : 4, t0: t0 || 0, luz: 9, html: '', reves: 0, nuevo: false, marca: null, cerrada: false }); this.yo.b = null;
+    Object.assign(this, { ticks: 0, cuenta: t0 ? (t0 - this.hora()) / 1000 : 4, t0: t0 || 0, luz: 9, html: '', reves: 0, nuevo: false, marca: null, pasada: -1e9, cerrada: false }); this.yo.b = null;
     Object.assign(car, { t: 0, ticks: 0, cuenta: 0, sig: 0, cps: [], punto: null, graba: [], final: 0, juntos: null }); copiar(antes, auto); copiar(dib, auto); huellas.borrar(); camReset(); aviso(''); $('#delta').textContent = ''; $('#cuenta').className = ''; Sectores.partir();
     precalentar2(); mostrar(null); document.body.classList.add('gp'); $('#hud').hidden = false; $('#gp').hidden = false; $('#tactil').hidden = !esTactil; $('#tR').textContent = this.multi ? 'A la pista' : 'Reiniciar'; this.pintar(); lienzoGL.focus?.();
     if (this.multi) this.publicar();
@@ -2311,14 +2312,21 @@ const Gp = {
   },
   puertas(Q, ms) {
     if (Q.fin) return; const g = P.puertas[Q.k]; if (!cruza(P, g, Q.a, Q.c.p)) return; const m = P.M[g.i], da = V().subVectors(Q.a, m.p).dot(m.f), db = V().subVectors(Q.c.p, m.p).dot(m.f), t = Math.round(ms - PASO * 1000 * (1 - -da / (db - da))), tl = t - Q.t0, k = Q.k;
-    const se = tl - (k ? Q.cps[k - 1] : 0); Q.cps.push(tl); if (!(Q.sec[k] <= se)) Q.sec[k] = se; Q.k++; const cps = Q.cps; if (g.meta) { Q.tot.push(t); Q.vta++; Q.ult = tl; if (!Q.mej || tl < Q.mej) Q.mej = tl; Q.k = 0; Q.cps = []; Q.t0 = t; if (Q.vta >= this.vueltas) { Q.fin = t; Q.fuera = Q.yo; } Q.b?.vuelta(); }
-    this.anotarSes(Q); if (Q.yo) this.miControl(k, se, tl, cps, g.meta); if (this.multi) this.publicar();
+    const se = tl - (k ? Q.cps[k - 1] : 0); Q.cps.push(tl); Q.paso[Q.vta * P.puertas.length + k] = t; if (!(Q.sec[k] <= se)) Q.sec[k] = se; Q.k++; const cps = Q.cps; if (g.meta) { Q.tot.push(t); Q.vta++; Q.ult = tl; if (!Q.mej || tl < Q.mej) Q.mej = tl; Q.k = 0; Q.cps = []; Q.t0 = t; if (Q.vta >= this.vueltas) { Q.fin = t; Q.fuera = Q.yo; } Q.b?.vuelta(); }
+    this.anotarSes(Q); if (Q.yo) this.miControl(k, se, tl, cps, g.meta); else this.vecinos(); if (this.multi) this.publicar();
+  },
+  // Diferencia con un rival en el último control por el que pasamos los dos: + voy detrás, − voy delante
+  hueco(Q) { const a = this.yo.paso, b = Q.paso; let i = Math.min(a.length, b.length) - 1; while (i >= 0 && !(a[i] && b[i])) i--; return i < 0 ? null : a[i] - b[i]; },
+  // En el cartel del control: el rival que pasó justo antes que yo y, en cuanto pasa, el que viene justo detrás
+  vecinos() {
+    const e = $('#delta .riv'), m = this.yo.paso, i = m.length - 1; if (!e || i < 0 || !$('#delta').classList.contains('on')) return; let a = null, b = null; for (const Q of this.A) { const t = Q.paso[i]; if (Q.yo || !t) continue; if (t <= m[i]) { if (!a || t > a.paso[i]) a = Q; } else if (!b || t < b.paso[i]) b = Q; }
+    e.innerHTML = [a, b].filter(Boolean).map((Q) => `<span>${esc(Q.n)} ${fmtDelta(m[i] - Q.paso[i])}</span>`).join('');
   },
   anotarSes(Q) { const S = this.ses; if (Q.mej && !(S.v?.t <= Q.mej)) S.v = { t: Q.mej, n: Q.n }; Q.sec.forEach((t, k) => { if (t && !(S.S[k]?.t <= t)) S.S[k] = { t, n: Q.n }; }); },
   // Mi paso por un control: sectores, diferencias y récords, igual que en las pistas contra el reloj
   miControl(k, se, tl, cps, meta) {
     const id = P.def.id, n = miPiloto().nombre; car.cps = cps.slice(); car.sig = meta ? 0 : k + 1; const ref = recs(id)[n]?.c?.[k], d = ref != null ? tl - ref : null; Sectores.pasar();
-    $('#delta').innerHTML = `${meta ? fmt(tl) : d == null ? fmt(tl) : fmtDelta(d)}<small>${meta ? `Vuelta ${this.yo.vta}${d == null ? '' : ` (${fmtDelta(d)})`}` : `Sector ${k + 1}: ${Sectores.tiempo(se)}`}</small>`; $('#delta').className = 'on ' + (d == null ? '' : d <= 0 ? 'bien' : 'mal'); clearTimeout(car.dt); car.dt = setTimeout(() => { $('#delta').className = ''; }, 2600);
+    $('#delta').innerHTML = `${meta ? fmt(tl) : d == null ? fmt(tl) : fmtDelta(d)}<small>${meta ? `Vuelta ${this.yo.vta}${d == null ? '' : ` (${fmtDelta(d)})`}` : `Sector ${k + 1}: ${Sectores.tiempo(se)}`}</small><small class="riv"></small>`; $('#delta').className = 'on ' + (d == null ? '' : d <= 0 ? 'bien' : 'mal'); this.pasada = this.ticks; this.vecinos(); clearTimeout(car.dt); car.dt = setTimeout(() => { $('#delta').className = ''; }, 3500);
     const R = recs(idSector(id, k)); if (tiempoOk(se) && !(R[n]?.t <= se)) { R[n] = { t: se, c: [se] }; Red.subir(idSector(id, k), n); }
     if (meta) { const T = recs(id); if (tiempoOk(tl) && !(T[n]?.t <= tl)) { T[n] = { t: tl, c: cps.slice(), ...(datos.autos[miPiloto().clave] ? { a: datos.autos[miPiloto().clave] } : {}) }; this.nuevo = true; Red.subir(id, n); } Sectores.mejor = []; Sectores.ref = T[n]?.c?.slice() || null; car.cps = []; }
     if (this.yo.fin) { this.anotarTotal(n); return this.llegue(); } Sonido.control(d == null || d <= 0); this.html = ''; this.pintar();
@@ -2362,8 +2370,9 @@ const Gp = {
   },
   recuadro(titulo, R, corto) { const S = R.S.filter(Boolean).length; return `<div class="gpR"><h4>${titulo}</h4><p>${R.v ? `<b>${fmt(R.v.t)}</b> <span>${esc(R.v.n)}</span>` : '<span>Sin tiempo todavía</span>'}</p>${S ? `<div class="gpS">${R.S.map((x, k) => (x ? `<span><i>S${k + 1}</i>${Sectores.tiempo(x.t)}${corto ? '' : ` <em>${esc(x.n)}</em>`}</span>` : '')).join('')}</div>` : ''}</div>`; },
   pintar() {
-    const O = this.orden(), p = O.indexOf(this.yo), n = O.length, chico = innerHeight <= 700 || (esTactil && innerHeight > innerWidth); let L = O.map((Q, i) => [Q, i]); this.puesto = p + 1; const top = Math.min(...O.map((Q) => Q.mej || Infinity));
-    const html = `<div class="gpP"><b>${p + 1}.º</b> de ${n}<small>Vuelta ${Math.min(this.yo.vta + 1, this.vueltas)} de ${this.vueltas}</small></div><ol class="${chico && n > 5 ? 'dos' : ''}">${L.map(([Q, i]) => `<li class="${Q.yo ? 'yo' : Q.hum ? 'amigo' : ''}"><i>${i + 1}</i><b>${esc(Q.n)}</b><span class="${Q.mej && Q.mej === top ? 'top' : ''}">${Q.ido ? 'Se fue' : Q.mej ? fmt(Q.mej) : '–'}</span></li>`).join('')}</ol>${this.recuadro('Récord de la sesión', this.ses, chico)}${this.recuadro('Récord histórico', this.historico(P.def), chico)}${this.cajaTotal(P.def, this.vueltas)}`;
+    const O = this.orden(), p = O.indexOf(this.yo), n = O.length, chico = innerHeight <= 700 || (esTactil && innerHeight > innerWidth); let L = O.map((Q, i) => [Q, i]); this.puesto = p + 1; const top = Math.min(...O.map((Q) => Q.mej || Infinity)), dos = chico && n > 5, turno = dos && this.ticks - this.pasada < 6 / PASO; // en pantallas chicas las diferencias toman el lugar de la mejor vuelta por 6 s después de cada sector
+    const dif = (Q) => { const d = Q.yo || Q.ido ? null : this.hueco(Q); return d == null ? '<u></u>' : `<u class="${d <= 0 ? 'bien' : 'mal'}">${fmtDelta(d)}</u>`; }, mejor = (Q) => `<span class="${Q.mej && Q.mej === top ? 'top' : ''}">${Q.ido ? 'Se fue' : Q.mej ? fmt(Q.mej) : '–'}</span>`;
+    const html = `<div class="gpP"><b>${p + 1}.º</b> de ${n}<small>Vuelta ${Math.min(this.yo.vta + 1, this.vueltas)} de ${this.vueltas}</small></div><ol class="${dos ? 'dos' : ''}">${L.map(([Q, i]) => `<li class="${Q.yo ? 'yo' : Q.hum ? 'amigo' : ''}"><i>${i + 1}</i><b>${esc(Q.n)}</b>${turno && !Q.yo && !Q.ido ? dif(Q) : mejor(Q) + (dos ? '' : dif(Q))}</li>`).join('')}</ol>${this.recuadro('Récord de la sesión', this.ses, chico)}${this.recuadro('Récord histórico', this.historico(P.def), chico)}${this.cajaTotal(P.def, this.vueltas)}`;
     if (html !== this.html) { this.html = html; $('#gp').innerHTML = html; }
   },
   resultados() { if (!this.activa) return; modo = 'fin'; $('#hud').hidden = true; $('#tactil').hidden = true; this.html = ''; mostrar('#gpR'); this.pintarResultados(); if (!$('#rOtra').hidden) $('#rOtra').focus({ preventScroll: true }); },
@@ -2407,7 +2416,7 @@ const Gp = {
   info: (Q) => [Q.vta, Q.k, Q.mej, Q.fin, Q.ult, Q.t0, Array.from({ length: P.puertas.length }, (_, k) => Q.sec[k] || 0), Q.cps],
   aplicarInfo(Q, I) {
     const ent = (x) => Number.isInteger(x) && x >= 0 && x < 1e8, n = P.puertas.length; if (!Array.isArray(I) || I.length !== 8 || !I.slice(0, 6).every(ent) || I[1] >= n || !Array.isArray(I[6]) || I[6].length !== n || !I[6].every(ent) || !Array.isArray(I[7]) || I[7].length > n || !I[7].every(ent)) return;
-    if (I[0] * n + I[1] < Q.vta * n + Q.k) return; [Q.vta, Q.k, Q.mej, Q.fin, Q.ult, Q.t0] = I; Q.sec = I[6].map((t) => t || undefined); Q.cps = [...I[7]]; this.anotarSes(Q);
+    if (I[0] * n + I[1] < Q.vta * n + Q.k) return; [Q.vta, Q.k, Q.mej, Q.fin, Q.ult, Q.t0] = I; Q.sec = I[6].map((t) => t || undefined); Q.cps = [...I[7]]; if (Q.vta) Q.paso[Q.vta * n - 1] = Q.t0; Q.cps.forEach((t, i) => { Q.paso[Q.vta * n + i] = Q.t0 + t; }); this.anotarSes(Q); this.vecinos();
   },
   publicar() { const h = this.h; try { Promise.resolve(Red.sala?.presence(this.id ? { gp: { id: this.id, u: this.u, s: h?.s, ...(this.corriendo && this.multi ? { I: this.info(this.yo) } : {}), ...(this.anf ? { h, ...(this.corriendo ? { B: this.A.filter((Q) => !Q.hum).map(this.info) } : {}) } : {}) } } : { gp: null, g: null, gb: null })).catch(() => {}); } catch {} },
   // Lugar de mi auto y, si soy el anfitrión, el de los bots
